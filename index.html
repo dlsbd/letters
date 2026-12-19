@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v8.9 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v9.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="icon-192.png">
@@ -398,6 +398,32 @@ header .brand small { font-size:15px; opacity:.92; }
 #tab-home .hero .hstat b { font-size:21px; }
 #tab-home .home-head { margin-bottom:8px; }
 @media (max-width:720px) { .dgrid { grid-template-columns:1fr 1fr; gap:8px; } .dcard { padding:9px 10px; gap:8px; } .dcard .sc-n { width:32px; height:32px; font-size:17px; } .dcard b { font-size:15px; } .dcard span.muted { font-size:12px; } #tab-home .hero .hstat { display:none; } }
+
+/* ---------- ৯.০ ---------- */
+.grp-item { display:grid; grid-template-columns:minmax(180px, 1.1fr) 2fr auto; gap:16px; align-items:center; }
+.gi-name .gi-title { font-size:19px; }
+.gi-mid { text-align:center; border-left:1px dashed var(--line); border-right:1px dashed var(--line); padding:0 12px; }
+.gi-mid .gi-memo { font-size:15px; }
+.gi-open { font-size:19px; padding:12px 30px; border-radius:12px; min-width:130px; }
+@media (max-width:720px) { .grp-item { grid-template-columns:1fr; text-align:left; } .gi-mid { text-align:left; border:0; padding:0; } .gi-open { width:100%; } }
+.cards-ed .cd-row { display:flex; gap:6px; align-items:flex-start; margin:6px 0; }
+.cards-ed .cd-n { flex:none; width:1.8em; padding-top:8px; text-align:right; }
+.cards-ed textarea { flex:1; min-height:58px; }
+.cards-ed .cd-tools { flex:none; display:flex; gap:2px; padding-top:4px; }
+.lt-btns button.choice, button.choice { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 18px; margin:2px 6px 2px 0; }
+button.choice.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+button.choice.small { padding:3px 10px; font-size:14px; }
+.tv-cell .tv-btns { display:flex; gap:3px; margin-bottom:3px; flex-wrap:wrap; }
+td textarea.grow { min-height:72px; width:100%; resize:vertical; }
+.ins-btn { margin-top:3px; font-size:12px !important; }
+.pick-bar { display:block; margin-top:4px; }
+#pickModal { display:none; position:fixed; inset:0; background:rgba(20,30,40,.55); z-index:95; align-items:center; justify-content:center; padding:16px; }
+#pickModal.on { display:flex; }
+#pickModal .pk-card { background:var(--card, #fff); color:var(--ink); border-radius:14px; width:min(760px, 100%); max-height:88vh; display:flex; flex-direction:column; gap:8px; padding:14px; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+#pickModal .pk-head { display:flex; align-items:center; gap:8px; font-size:18px; }
+#pickModal .pk-list { overflow:auto; flex:1; border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
+#pickModal .pk-row { display:flex; gap:8px; align-items:flex-start; padding:5px 2px; border-bottom:1px dashed var(--line); font-size:16px; }
+#pickModal .pk-foot { display:flex; gap:8px; align-items:center; }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -407,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <body>
 <header>
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ৮.৯</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ৯.০</small>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
 </header>
@@ -595,7 +621,8 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   </details>
 
   <div class="actions">
-    <button id="btnWord" class="primary">Word ফাইল তৈরি করুন</button>
+    <button id="btnPreview">চিঠিটা দেখে নিন</button>
+    <button id="btnWord" class="primary">ওয়ার্ড ফাইল ডাউনলোড করুন</button>
     <button id="btnFinal">আদেশ চূড়ান্ত — তালিকায় নতুন কর্মস্থল বসান</button>
     <button id="btnClear" class="danger">খসড়া খালি করুন</button>
   </div>
@@ -608,7 +635,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <datalist id="replList"><option value="(একই স্মারক ও তারিখের স্থলাভিষিক্ত)"><option value="(একই স্মারক ও তারিখে স্থলাভিষিক্ত)"><option value="(একই নম্বর ও তারিখের স্থলাভিষিক্ত)"><option value="(একই তারিখ ও স্মারকে প্রতিস্থাপিত)"></datalist>
 <div id="pvModal" role="dialog" aria-modal="true" aria-label="পত্রের পূর্ণ দৃশ্য">
   <div class="pv-bar"><b>ডাউনলোডের আগে দেখে নিন</b><span class="muted" id="pvInfo"></span><span style="flex:1"></span>
-    <button id="pvBack">ফিরে গিয়ে সংশোধন করুন</button><button id="pvGo" class="primary">ঠিক আছে, Word নামান</button></div>
+    <button id="pvBack">ফিরে গিয়ে সংশোধন করুন</button><button id="pvGo" class="primary">ঠিক আছে, ওয়ার্ড ফাইল ডাউনলোড করুন</button></div>
   <div class="pv-scroll"><div id="pvBody"></div></div>
 </div>
 <div id="toast"></div>
@@ -623,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ৮.৯ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ৯.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -838,7 +865,7 @@ function TO_lines(arr, o) {
 
 /* ---------------- আদেশের অংশগুলো ---------------- */
 
-function TO_letterhead(order, S, hasImage, pageBreak) {
+function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
   // গ্রিড: সারি ১ = শ্লোগান | শিরোনাম | ছবি ; সারি ২-৩ = স্মারক | তারিখঃ | তারিখ
   var grid = [2718, 2610, 887, 557, 2450];   // ৮.৫: তারিখের ঘর সরু, দাগ ছোট, তারিখ ডানে
   var head = TO_lines(S.headerLines || [], { jc: 'center' });
@@ -883,6 +910,7 @@ function TO_letterhead(order, S, hasImage, pageBreak) {
       TO_tc(TO_p(dl.en, { jc: 'center', sz: TO_DATE_SZ }), { w: 2450, borders: { top: 'dashed' } })
     ], { h: 148 })
   ];
+  if (headOnly) rows = rows.slice(0, 1);   /* ৯.০: কার্যবিবরণী: স্মারক-তারিখ ছাড়া শুধু স্লোগান | শিরোনাম | ছবি */
   var top = TO_p('', { pageBreakBefore: !!pageBreak });
   return top + TO_tbl(grid, rows, { ind: -115 });
 }
@@ -988,8 +1016,12 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
  *        {t:'kv', items:[[k,v]]} | {t:'sigs', names:[...]} | {t:'blank'}
  */
 function TO_letterXml(L, S, hasImage, pageBreak) {
-  var x = L.noHead ? TO_p('', { pageBreakBefore: !!pageBreak }) : TO_letterhead(L, S, hasImage, pageBreak);
-  if (L.noHead && L.headLines) x += TO_lines(S.headerLines || [], { jc: 'center' });
+  var x;
+  if (L.noHead && L.headLines && L.headCorner && (!L.noSlogan || (!L.noLogo && hasImage))) x = TO_letterhead(L, S, hasImage, pageBreak, true);
+  else {
+    x = L.noHead ? TO_p('', { pageBreakBefore: !!pageBreak }) : TO_letterhead(L, S, hasImage, pageBreak);
+    if (L.noHead && L.headLines) x += TO_lines(S.headerLines || [], { jc: 'center' });
+  }
   TO_LATIN_SMALL = true;
   try { x += TO_letterBody(L); } finally { TO_LATIN_SMALL = false; }
   return x;
@@ -1145,7 +1177,8 @@ function TO_letterBody(L) {
     if (L.noCopyMemo) x += TO_p('');
     x += TO_p(L.copyHeading || 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি :', { u: true, b: !!L.copyHeadingBold, keepNext: true });
     copies.forEach(function (c, i) {
-      x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
+      if (L.copyNoNum) x += TO_lines(String(c).split('\n'), { sz: TO_COPY_SIZE });   /* ৯.০: নমুনার মতো নম্বর ছাড়া, কয়েক লাইনে */
+      else x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
     });
   }
   if (L.sign2Last) x += infoXml() + sign2Xml();
@@ -1780,7 +1813,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '8.9';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '9.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2336,7 +2369,8 @@ function download(blob, name) {
 
 function safeName(s) { return String(s || 'আদেশ').replace(/[\\\/:*?"<>|]+/g, '_').trim(); }
 
-function generateWord() {
+function generateWord(e) {
+  var direct = !(e && e.currentTarget && e.currentTarget.id === 'btnPreview');
   var rows = DB.draft.rows.filter(function (r) { return r.name; });
   if (!rows.length) { toast('অন্তত একজন কর্মকর্তা যোগ করুন', true); return; }
   var missing = rows.filter(function (r) { return !r.newDesig && !r.newOffice; });
@@ -2357,7 +2391,8 @@ function generateWord() {
   var who = function (os) { var nm = []; os.forEach(function (o) { o.officers.forEach(function (x) { if (x.name) nm.push(String(x.name).replace(/^(ডাঃ|ডা\.|জনাব|বেগম)\s*/, '').trim()); }); }); return nm.length ? (nm[0] + (nm.length > 1 ? ' ও আরও ' + bn(nm.length - 1) + ' জন' : '')) : ''; };
   var fname = function (os) { return safeName((name0 + '_' + os.map(function (o) { return o.grade; }).join('-') + '_গ্রেড_' + who(os)).slice(0, 90)).replace(/_+$/, '') + '_' + stamp + '.docx'; };
   var files = (DB.settings.separateFiles && orders.length > 1) ? orders.map(function (o) { return { orders: [o], name: fname([o]) }; }) : [{ orders: orders, name: fname(orders) }];
-  LT_previewThenDownload(orders, files, 'Word ফাইল তৈরি হয়েছে: ' + orders.map(function (o) { return o.grade + ' গ্রেড ' + bn(o.officers.length) + ' জন'; }).join(', '));
+  var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + orders.map(function (o) { return o.grade + ' গ্রেড ' + bn(o.officers.length) + ' জন'; }).join(', ');
+  if (direct) LT_downloadFiles(files, dmsg); else LT_previewThenDownload(orders, files, dmsg);
 }
 
 /* ---------------- চূড়ান্ত করা: তালিকা হালনাগাদ ---------------- */
@@ -2865,6 +2900,7 @@ function bindEvents() {
     saveSoon(); renderRows();
   });
   $('#btnWord').addEventListener('click', generateWord);
+  $('#btnPreview').addEventListener('click', generateWord);
   $('#btnFinal').addEventListener('click', finalizeOrder);
   $('#btnClear').addEventListener('click', function () {
     if (confirm('খসড়ার সব কর্মকর্তার সারি মুছবেন?')) { DB.draft.rows = []; DB.draft.copySel = {}; DB.draft.extraCopies = []; saveDB(); renderRows(); }
@@ -3063,7 +3099,7 @@ function LT_off(o) {
 /** ভুল করে লেখা ক্রমিক (ক. খ) (গ) ১. ২) (৩) 1. a)) বাদ; অ্যাপ নিজে নম্বর দেয় (৮.৫) */
 function LT_noSerial(x) { return String(x || '').replace(/^\s*(?:\(\s*(?:[০-৯0-9]{1,2}|[কখগঘঙচছজঝঞ]|[a-zA-Z]|[ivxIVX]{1,4})\s*\)|(?:[০-৯0-9]{1,2}|[কখগঘঙচছজঝঞ]|[a-zA-Z]|[ivxIVX]{1,4})\s*[.)।:]\s)\s*/, '').trim(); }
 function LT_lines(s) {
-  if (Array.isArray(s)) return s.map(function (r) { return LT_noSerial(Array.isArray(r) ? r[0] : r); }).filter(Boolean);
+  if (Array.isArray(s)) return s.map(function (r) { return LT_noSerial(String((Array.isArray(r) ? r[0] : r) || '').replace(/\s*\n\s*/g, ' ').trim()); }).filter(Boolean);
   return String(s || '').split(/\r?\n/).map(function (x) { return LT_noSerial(x.trim()); }).filter(Boolean);
 }
 function LT_join(parts) { return parts.filter(Boolean).join(' '); }
@@ -3098,7 +3134,7 @@ function LT_lastPart(s) { var a = String(s || '').split(',').map(function (x) { 
 
 /* ---------- কমিটির সাধারণ কাঠামো (নমুনা: অফিস আদেশ-২২৮৫) ---------- */
 function LT_committee(id, name, intro, tor, report, sample) {
-  var mcols = [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', k: 'person', w: 6.3 }, { h: 'কমিটিতে পদবি', k: 'role', keep: true, w: 2, c: true }];
+  var mcols = [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', k: 'person', w: 6.3 }, { h: 'কমিটিতে পদবি', k: 'role', keep: true, w: 2, c: true, roleBtns: ['আহ্বায়ক', 'সভাপতি'] }];
   return {
     id: id, name: name, sample: sample || false, swa: true, signDesig: 'পরিচালক, প্রশাসন',
     copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি প্রেরণ করা হলো (জ্যেষ্ঠতার ক্রমানুসারে নহে) ঃ', copyHeadingBold: true,
@@ -3240,12 +3276,14 @@ function LT_placeInfo(pl) {
     if (p.dist) { if (dists.indexOf(p.dist) < 0) dists.push(p.dist); } else if (p.div && divOnly.indexOf(p.div) < 0) divOnly.push(p.div);
     if (p.div && divs.indexOf(p.div) < 0) divs.push(p.div);
   });
-  var text = LT_joinOr([dists.length ? LT_joinOr(dists) + ' জেলা' : '', divOnly.length ? LT_joinOr(divOnly) + ' বিভাগ' : '']);
+  var uzOf = {}; pl.forEach(function (p) { if (p.dist && p.uz) { (uzOf[p.dist] = uzOf[p.dist] || []); if (uzOf[p.dist].indexOf(p.uz) < 0) uzOf[p.dist].push(p.uz); } });
+  var dtxt = dists.map(function (d) { return uzOf[d] ? d + ' জেলার ' + LT_joinOr(uzOf[d]) + ' উপজেলা' : d + ' জেলা'; });
+  var text = LT_joinOr([dtxt.length ? (dists.some(function (d) { return uzOf[d]; }) ? LT_joinOr(dtxt) : LT_joinOr(dists) + ' জেলা') : '', divOnly.length ? LT_joinOr(divOnly) + ' বিভাগ' : '']);
   pl.forEach(function (p) {
     if (p.dist && p.dlo !== false) { var a = 'জেলা প্রাণিসম্পদ কর্মকর্তা, ' + p.dist; if (mg.indexOf(a) < 0) mg.push(a); }
     if (p.div && p.dd) { var b = 'পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ' + p.div + ' বিভাগ, ' + p.div; if (mg.indexOf(b) < 0) mg.push(b); }
   });
-  dists.forEach(function (d) { cp.push('জেলা প্রাণিসম্পদ কর্মকর্তা, ' + d + '।'); });
+  dists.forEach(function (d) { cp.push('জেলা প্রাণিসম্পদ কর্মকর্তা, ' + d + '।'); (uzOf[d] || []).forEach(function (u) { cp.push('উপজেলা প্রাণিসম্পদ কর্মকর্তা, ' + u + ', ' + d + '।'); }); });
   divs.forEach(function (d) { cp.push('পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ' + d + ' বিভাগ, ' + d + '।'); });
   return { text: text, mg: mg, copies: cp };
 }
@@ -3262,8 +3300,11 @@ var LT_DG_PERSON = 'মহাপরিচালক জনাব মোঃ শা
 var LT_TOUR_RET = 'নিজ বাসভবনে/কর্মস্থলে প্রত্যাবর্তন';
 /** সফরসূচির এক সারির ব্যবস্থাপনার টিক → লেখা */
 function LT_mgText(keys) {
-  return LT_joinOr(String(keys || '').split('|').filter(Boolean).map(function (k) {
-    var t = k.slice(2); return k.charAt(0) === 'd' ? 'জেলা প্রাণিসম্পদ কর্মকর্তা, ' + t : 'বিভাগীয় পরিচালক, ' + t;
+  var rank = { v: 0, d: 1, u: 2 };
+  var ks = String(keys || '').split('|').filter(Boolean).sort(function (a, b) { return (rank[a.charAt(0)] || 0) - (rank[b.charAt(0)] || 0); });
+  return LT_joinOr(ks.map(function (k) {
+    var t = k.slice(2), c = k.charAt(0);
+    return c === 'd' ? 'জেলা প্রাণিসম্পদ কর্মকর্তা, ' + t : c === 'u' ? 'উপজেলা প্রাণিসম্পদ কর্মকর্তা, ' + t : 'পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ' + t + ' বিভাগ, ' + t;
   }), ' ও ');
 }
 /** সফরের জেলা/বিভাগ থেকে ব্যবস্থাপনার টিকের তালিকা */
@@ -3272,11 +3313,13 @@ function LT_mgOpts(places) {
   (places || []).forEach(function (p) {
     if (p && p.dist && !seen['d:' + p.dist]) { seen['d:' + p.dist] = 1; out.push({ key: 'd:' + p.dist, label: 'জেলা: ' + p.dist }); }
     if (p && p.div && !seen['v:' + p.div]) { seen['v:' + p.div] = 1; out.push({ key: 'v:' + p.div, label: 'বিভাগ: ' + p.div }); }
+    if (p && p.uz && !seen['u:' + p.uz]) { seen['u:' + p.uz] = 1; out.push({ key: 'u:' + p.uz, label: 'উপজেলা: ' + p.uz }); }
   });
-  return out;
+  var rk = { v: 0, d: 1, u: 2 };
+  return out.sort(function (a, b) { return rk[a.key.charAt(0)] - rk[b.key.charAt(0)]; });
 }
 function LT_tourPerson(v, dg) {
-  if (dg) return String(v.person || '').trim();
+  if (dg) return String(v.person || '').trim() || 'মহাপরিচালক জনাব ' + TO_DG_NAME;
   var sel = LT_TOUR_PERSONS.filter(function (p) { return (v.persons || []).indexOf(p.k) >= 0; });
   var arr = sel.map(function (p) { return p.desig + ' ' + p.name; });
   if (String(v.person || '').trim()) arr.push(String(v.person).trim().replace(/[।,]\s*$/, ''));
@@ -3292,8 +3335,8 @@ var LT_TOUR_MEMO = '৩৩.০১.০০০০.১০১.১৯.৩১১.২৫
 function LT_tour(id, name, dg) {
   var cols = [{ h: 'তারিখ ও বার', w: 1.6, c: true, merge: true, b: true, k: 'tdate' }, { h: 'সময়', w: 1.3 }, { h: 'বিবরণ', w: 4.4 },
     { h: 'যাতায়াত', w: 1.2, c: true }, { h: 'মন্তব্য/ব্যবস্থাপনা', w: 1.9, c: true, mergeSame: true }];
-  var pcols = [{ h: 'তারিখ', inp: 'date', cw: '9.5em' }, { h: 'বার', inp: 'weekday', cw: '8.5em' }, { h: 'সময়', cw: '8em' }, { h: 'বিবরণ' }, { h: 'যাতায়াত', cw: '7em' }, { h: 'মন্তব্য/ব্যবস্থাপনা', inp: 'mgmt' }];
-  var personF = dg ? { k: 'person', label: 'যিনি সফর করবেন (তালিকা থেকে বাছুন বা লিখুন)', t: 'text', list: [LT_DG_PERSON], def: '' } :
+  var pcols = [{ h: 'তারিখ', inp: 'date', cw: '9.5em' }, { h: 'বার', inp: 'weekday', cw: '8.5em' }, { h: 'সময়', cw: '8em' }, { h: 'বিবরণ', ta: true }, { h: 'যাতায়াত', inp: 'travel', cw: '8.5em' }, { h: 'মন্তব্য/ব্যবস্থাপনা', inp: 'mgmt' }];
+  var personF = dg ? { k: 'person', label: 'যিনি সফর করবেন (ফাঁকা রাখলে মহাপরিচালকের নাম নিজে বসবে; অন্য কেউ হলে লিখুন)', t: 'text', list: [LT_DG_PERSON], def: '' } :
     { k: 'persons', label: 'যিনি সফর করবেন (একজন বা দুজনই বাছাই করা যায়)', t: 'ticks', opts: LT_TOUR_PERSONS.map(function (p) { return { k: p.k, label: p.name + ', ' + p.desig }; }), def: [] };
   var fields = [
     { k: 'open', label: 'শুরু যেভাবে', t: 'select', opts: ['অনুচ্ছেদ দিয়ে', 'শিরোনাম দিয়ে (…-এর ভ্রমণ সূচি)'], def: 'অনুচ্ছেদ দিয়ে' },
@@ -3303,13 +3346,13 @@ function LT_tour(id, name, dg) {
     { k: 'purposes', label: 'পরিদর্শনের উদ্দেশ্য (প্রতি সারিতে একটি; কমা ও "ও" দিয়ে জুড়বে, শেষেরটিতে "-এর উদ্দেশ্যে" নিজে বসবে)', t: 'rows', cols: [{ h: 'উদ্দেশ্য' }], def: dg ? [[''], ['']] : [['পরিদর্শন'], [''], ['']] },
     { k: 'dFrom', label: 'সফরের তারিখ (শুরু; সফরসূচির প্রথম সারিতে নিজে বসবে)', t: 'date', def: '' },
     { k: 'dTo', label: 'শেষ তারিখ বা ফেরার দিন (সফরসূচির শেষ সারিতে নিজে বসবে; এক দিনের সফরে ফাঁকা)', t: 'date', def: '' },
-    { k: 'places', label: 'কোথায় যাবেন: বিভাগ ও জেলা (ব্যবস্থাপনার টিক নিচের সফরসূচির প্রতিটি সারিতে)', t: 'places', def: [{ div: '', dist: '' }] },
+    { k: 'places', label: 'কোথায় যাবেন: বিভাগ → জেলা → উপজেলা (প্রতি গন্তব্য আলাদা সারিতে; উপজেলা বাছলে নিচের সফরসূচিতে বিবরণ ও ব্যবস্থাপনার খসড়া নিজে বসবে, পরে বদলানো যায়)', t: 'places', uz: true, def: [{ div: '', dist: '' }] },
     { k: 'who', label: dg ? 'সূচি কার (যেমন: মহাপরিচালক মহোদয়ের)' : 'সূচি কার (ফাঁকা রাখলে ওপরের টিক থেকে নিজে বসবে)', t: 'text', def: dg ? 'মহাপরিচালক মহোদয়ের' : '' },
-    { k: 'plan2', label: 'সফরসূচি (একই দিনের পরের সারিতে তারিখ ফাঁকা রাখুন, ঘর জুড়ে যাবে; নতুন সারি শেষ সারির ওপরে বসবে; পরপর একই ব্যবস্থাপনা হলে ঘর জুড়ে যাবে)', t: 'rows', cols: pcols, addBeforeLast: true,
+    { k: 'plan2', label: 'সফরসূচি (একই দিনের পরের সারিতে তারিখ ফাঁকা রাখুন, ঘর জুড়ে যাবে; নতুন সারি শেষ সারির ওপরে বসবে; পরপর একই ব্যবস্থাপনা হলে ঘর জুড়ে যাবে)', t: 'rows', cols: pcols, addBeforeLast: true, insert: true,
       def: [['', '', 'সকাল ০৬.০০', 'নিজ বাসভবন ঢাকা হতে ............ এর উদ্দেশ্যে যাত্রা', 'সড়ক পথে', ''],
         ['', '', 'সকাল ১০.০০', '............', '', ''], ['', '', 'দুপুর ০১.৩০', 'নামাজ ও মধ্যাহ্ন বিরতি', '', ''],
         ['', '', 'বিকাল ০৪.৩০', '............ হতে ঢাকার উদ্দেশ্যে যাত্রা', 'সড়ক পথে', ''], ['', '', 'সন্ধ্যা ০৭.০০', LT_TOUR_RET, '', '']] },
-    { k: 'comp', label: 'সফরসঙ্গী (যত জন দরকার; ↑↓ দিয়ে ক্রম বদলান; অনুলিপিতেও এই ক্রমে)', t: 'rows', order: true, cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি' }, { h: 'দপ্তর/ঠিকানা' }], def: [['', '', '']] },
+    { k: 'comp', label: 'সফরসঙ্গী (যত জন দরকার; ↑↓ দিয়ে ক্রম বদলান; অনুলিপিতেও এই ক্রমে)', t: 'rows', order: true, addLabel: '+ আরও সফরসঙ্গী যোগ করুন', cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি' }, { h: 'দপ্তর/ঠিকানা' }], def: [['', '', '']] },
     { k: 'compRole', label: 'সফরসঙ্গীর ভূমিকা (ঐচ্ছিক; না বাছলে বসবে না)', t: 'select', opts: ['', 'সাহায্যকারী হিসেবে', 'সহকারী হিসেবে', 'সহযোগী হিসেবে', 'প্রতিনিধি হিসেবে'], def: '' }
   ]);
   return {
@@ -3327,6 +3370,19 @@ function LT_tour(id, name, dg) {
       var P = v.plan2; if (Array.isArray(P) && P.length && /^নিজ বাসভবনে উপস্থিতি$/.test(String(P[P.length - 1][3] || '').trim())) P[P.length - 1][3] = LT_TOUR_RET;
       if (Array.isArray(v.purposes) && v.purposes[0] && v.purposes[0][0] === 'পরিদর্শনের') v.purposes[0][0] = 'পরিদর্শন';
     },
+    /* ৯.০: উপজেলা বাছলে সফরসূচিতে সেই উপজেলার সারি (বিবরণ ও ব্যবস্থাপনার খসড়া) */
+    autoPlan: function (v, p) {
+      if (!p || !p.uz) return;
+      var P = v.plan2 = Array.isArray(v.plan2) ? v.plan2 : [];
+      if (P.some(function (r) { return String(r[3] || '').indexOf(p.uz) >= 0; })) return;
+      var keys = []; if (p.div) keys.push('v:' + p.div); if (p.dist) keys.push('d:' + p.dist); keys.push('u:' + p.uz);
+      var row = ['', '', '', p.uz + ' উপজেলা প্রাণিসম্পদ দপ্তর ও ভেটেরিনারি হাসপাতাল, ' + (p.dist || '') + ' পরিদর্শন', '', '', keys.join('|')];
+      var ph = P.findIndex(function (r, i) { return i > 0 && i < P.length - 1 && /^\.{4,}$/.test(String(r[3] || '').trim()); });
+      if (ph >= 0) { row[2] = P[ph][2] || ''; P[ph] = row; return; }
+      var ret = -1; P.forEach(function (r, i) { if (i > 0 && /উদ্দেশ্যে যাত্রা/.test(String(r[3] || ''))) ret = i; });
+      var at = ret > 0 ? ret : Math.max(P.length - 1, 0);
+      P.splice(at, 0, row);
+    },
     /* শুরু/শেষ তারিখ বদলালে সফরসূচির প্রথম ও শেষ সারি */
     onField: function (v, k) {
       if (k !== 'dFrom' && k !== 'dTo') return false;
@@ -3342,9 +3398,14 @@ function LT_tour(id, name, dg) {
     },
     build: function (v) {
       var P = LT_placeInfo(v.places);
-      var prevMg = null;
-      var plan = LT_rowsFilled(v.plan2).map(function (r) {
-        var d = String(r[0] || '').trim(), dt = isoToDate(d), wd = String(r[1] || '').trim();
+      var prevMg = null, prevD = null, PR = LT_rowsFilled(v.plan2);
+      var plan = PR.map(function (r, ri) {
+        var d = String(r[0] || '').trim();
+        /* ৯.০: প্রথম সারিতে শুরুর তারিখ, শেষ সারিতে শেষ তারিখ নিজে; পরপর একই তারিখ দুবার নয় */
+        if (!d && ri === 0) d = String(v.dFrom || '').trim();
+        if (!d && ri === PR.length - 1 && ri > 0) d = String(v.dTo || '').trim();
+        if (d && d === prevD) d = ''; if (d) prevD = d;
+        var dt = isoToDate(d), wd = dt ? '' : String(r[1] || '').trim();
         var cell = dt ? TO_dmy(dt) + '\n(' + (wd || LT_WEEKDAYS[dt.getDay()]) + ')' : (wd ? '(' + wd + ')' : '');
         var mg = [LT_mgText(r[6]), String(r[5] || '').trim()].filter(Boolean).join('\n');
         var mcell = mg && mg === prevMg ? '\u0002' : mg; prevMg = mg || null;
@@ -3365,7 +3426,7 @@ function LT_tour(id, name, dg) {
       blocks.push({ t: 'table', cols: cols, rows: plan, sz: 21 });
       var cs = LT_rowsFilled(v.comp).map(function (r) { return r.slice(0, 3).map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(', ').replace(/[।.]\s*$/, ''); });
       if (cs.length) {
-        var list = cs.length === 1 ? cs[0] : LT_joinOr(cs.map(function (c, i) { return '(' + TO_bnDigits(String(i + 1)) + ') ' + c; }));
+        var list = LT_joinOr(cs, '; ');
         blocks.push(LT_paraN(n++, 'উক্ত সফরে ' + list + ' ' + (String(v.compRole || '').trim() ? v.compRole.trim() + ' ' : '') + who + ' সফরসঙ্গী হবেন।'));
       }
       blocks.push(LT_paraN(n, 'ইহা ' + who + ' সরকারি ভ্রমণ সূচি।'));
@@ -3622,12 +3683,13 @@ var LT_TYPES = [
       { k: 'place', label: 'স্থান', t: 'text', list: ['প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে', 'প্রাণিসম্পদ অধিদপ্তর, ঢাকা এর সম্মেলন কক্ষে', 'মহাপরিচালক মহোদয়ের অফিস কক্ষে'], def: 'প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে' },
       { k: 'chair', label: 'সভাপতিত্ব করবেন (টিপ দিয়ে বাছুন)', t: 'radio', opts: [{ k: '', label: 'এখনো বাছা হয়নি (লাইনটি বসবে না)' }, { k: 'dg', label: 'মহাপরিচালক জনাব মোঃ শাহজামান খান' }, { k: 'boy', label: 'পরিচালক (প্রশাসন) ডাঃ মোঃ বয়জার রহমান' }, { k: 'other', label: 'অন্য কেউ (নিচের ঘরে লিখুন)' }], def: '' },
       { k: 'chairOther', label: 'অন্য সভাপতির নাম ও পদবি (শুধু "অন্য কেউ" বাছলে)', t: 'text', def: '' },
+{ k: 'chairWord', label: 'সভাপতি না আহ্বায়ক (যেটি চাপবেন, পত্রের সব জায়গায় সেটি বসবে)', t: 'btns', opts: ['সভাপতি', 'আহ্বায়ক'], def: 'সভাপতি' },
       { k: 'chairRole', label: 'সভাপতির কমিটিতে পদ (ঐচ্ছিক; যেমন: সাংগঠনিক কমিটির আহ্বায়ক)', t: 'text', def: '' },
       { k: 'who', label: 'কাদের উপস্থিত থাকতে অনুরোধ (যেমন: সংশ্লিষ্ট সকলকে)', t: 'text', list: ['সংশ্লিষ্ট সকলকে', 'কমিটির সকল সদস্যকে', 'বিভাগীয় সকল পরিচালক ও ঢাকাস্থ পরিচালক/সমান পর্যায়ের সকল কর্মকর্তাগণকে'], def: 'সংশ্লিষ্ট সকলকে' },
       { k: 'reqOn', label: 'অতিরিক্ত অনুরোধ', t: 'ticks', opts: [{ k: 'on', label: 'অতিরিক্ত অনুরোধের লাইন যোগ করুন (টিক দিলে তবেই পত্রে আসবে)' }], def: [] },
       { k: 'req', label: 'অতিরিক্ত অনুরোধের লেখা (তালিকা থেকে বাছুন বা নিজে লিখুন/বদলান; "…থাকার জন্য অনুরোধ করা হলো" নিজে মিলবে)', t: 'text', list: ['হালনাগাদ প্রতিবেদনসহ উপস্থিত থাকা', 'নিজ নিজ অগ্রগতি প্রতিবেদন প্রস্তুত করে উপস্থিত থাকা', 'প্রয়োজনীয় তথ্য-উপাত্তসহ উপস্থিত থাকা', 'সম্ভাব্য বাজেট প্রাক্কলন প্রস্তুত করে উপস্থিত থাকা'], def: '' },
       { k: 'reqWho', label: 'অতিরিক্ত অনুরোধ কাদের (ঐচ্ছিক; যেমন: সকল উপ কমিটির সদস্য সচিবগণকে)', t: 'text', def: '' },
-      { k: 'agenda', label: 'আলোচ্যসূচি (ঐচ্ছিক, প্রতি লাইনে একটি)', t: 'lines', def: '' }, LT_ATTACH],
+      { k: 'agenda', label: 'আলোচ্যসূচি (ঐচ্ছিক; প্রতিটি আলাদা ঘরে)', t: 'cards', def: [''] }, LT_ATTACH],
       copies: ['পরিচালক, প্রশাসন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, সম্প্রসারণ, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, উৎপাদন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
         'পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, পরিকল্পনা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, কৃত্রিম প্রজনন দপ্তর, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
         'পরিচালক, গবেষণা, প্রশিক্ষণ ও মূল্যায়ন, প্রাণিসম্পদ গবেষণা প্রতিষ্ঠান, মহাখালী, ঢাকা।', 'পরিচালক, প্রাণিসম্পদ ঔষধাগার, ৪৮, কাজী আলাউদ্দিন রোড, ঢাকা।',
@@ -3651,6 +3713,7 @@ var LT_TYPES = [
         var chair = v.chair === 'dg' ? 'প্রাণিসম্পদ অধিদপ্তরের মহাপরিচালক জনাব মোঃ শাহজামান খান' : v.chair === 'boy' ? 'প্রাণিসম্পদ অধিদপ্তরের পরিচালক (প্রশাসন) ডাঃ মোঃ বয়জার রহমান' :
           v.chair === 'other' ? String(v.chairOther || '').trim().replace(/[।.]\s*$/, '') : '';
         var cr = String(v.chairRole || '').trim();
+        if (!cr && v.chairWord === 'আহ্বায়ক') cr = (com ? LT_gen(com) : 'কমিটির') + ' আহ্বায়ক';
         if (chair && cr) chair = cr + ' এবং ' + chair;
         var b = [
           { t: 'para', text: (lead.length ? lead.join(' ') + ' ' : '') + meet + ' আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.time) + ' ঘটিকায় ' + LT_v(v.place) + ' অনুষ্ঠিত হবে।' + (chair ? ' উক্ত সভায় সভাপতিত্ব করবেন ' + chair + '।' : '') },
@@ -3665,24 +3728,32 @@ var LT_TYPES = [
         var att = LT_lines(v.attach); if (att.length) b.push({ t: 'list', heading: 'সংযুক্তিঃ', items: att, numFmt: att.length === 1 ? 'none' : '' });
         return { title: v.title === '(শিরোনাম নেই)' ? '' : v.title, blocks: b };
       } },
-    { id: 'mt-record', name: 'সভার কার্যবিবরণী/রেজুলেশন', sample: true, noSign: true, fields: [
+    { id: 'mt-record', name: 'সভার কার্যবিবরণী/রেজুলেশন', sample: true, noSign: true, headCorner: true, fields: [
       { k: 'head', label: 'উপরের অংশ', t: 'select', opts: ['তিন লাইনের শিরোনাম (সরকার, অধিদপ্তর, ঠিকানা)', 'কিছু নেই'], def: 'তিন লাইনের শিরোনাম (সরকার, অধিদপ্তর, ঠিকানা)' },
       { k: 'signMode', label: 'স্বাক্ষর (টিপ দিয়ে বাছুন)', t: 'radio', opts: [{ k: 'শুধু সভাপতির স্বাক্ষর', label: 'শুধু সভাপতির স্বাক্ষর (নিচের তালিকার "সভাপতি/আহ্বায়ক" সারি থেকে)' }, { k: 'কমিটির সবার স্বাক্ষর (সদস্য সচিব আগে, সভাপতি শেষে)', label: 'উপস্থিত সবার স্বাক্ষর, নাম-পদবিসহ (সদস্য সচিব আগে, সভাপতি শেষে)' }], def: 'শুধু সভাপতির স্বাক্ষর' },
       { k: 'title', label: 'শিরোনাম', t: 'text', def: '............ কমিটির ............ সভার কার্যবিবরণী' },
       { k: 'committee', label: 'কমিটির নাম (তালিকা থেকে বাছুন বা লিখুন; স্বাক্ষরের নিচে বসবে)', t: 'text', list: 'committees', def: '' },
-      { k: 'chair', label: 'সভাপতি (পদবি ও দপ্তর)', t: 'text', def: '' },
+{ k: 'chairWord', label: 'সভাপতি না আহ্বায়ক (যেটি চাপবেন, পত্রের সব জায়গায় সেটি বসবে)', t: 'btns', opts: ['সভাপতি', 'আহ্বায়ক'], def: 'সভাপতি' },
+      { k: 'chair', label: 'সভাপতি/আহ্বায়ক (পদবি ও দপ্তর)', t: 'text', def: '' },
       { k: 'place', label: 'সভার স্থান', t: 'text', def: 'সম্মেলন কক্ষ, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।' },
       { k: 'date', label: 'তারিখ', t: 'date' }, { k: 'time', label: 'সময় (যেমন: বিকাল ৩.০০)', t: 'text', def: '' },
       { k: 'order', label: 'কমিটি গঠনের আদেশ (ঐচ্ছিক: স্মারক নং ও তারিখ)', t: 'text', def: '' },
       { k: 'agendaHead', label: '২.০ এর শিরোনাম', t: 'text', def: 'সভার আলোচ্যসূচি' },
-      { k: 'agenda', label: '২.০ আলোচ্যসূচি (প্রতি লাইনে একটি)', t: 'lines', def: '' },
-      { k: 'talk', label: '৩.০ আলোচনা (প্রতি লাইনে একটি অনুচ্ছেদ)', t: 'lines', def: 'সভাপতি স্বাগত জানিয়ে সভা শুরু করেন; সদস্য সচিব গঠন আদেশ ও কার্যপরিধি পাঠ করে শোনান।' },
-      { k: 'decide', label: '৪.০ সিদ্ধান্ত (প্রতি লাইনে একটি)', t: 'lines', def: '' },
+      { k: 'agenda', label: '২.০ আলোচ্যসূচি (প্রতিটি আলাদা ঘরে)', t: 'cards', def: ['', ''] },
+      { k: 'talk', label: '৩.০ আলোচনা (প্রতিটি অনুচ্ছেদ আলাদা ঘরে; ঘরের ভেতরে Enter দিলেও একই অনুচ্ছেদ)', t: 'cards', def: ['সভাপতি সবাইকে স্বাগত জানিয়ে সভা শুরু করেন।', 'সদস্য সচিব কমিটি গঠনের আদেশ ও কার্যপরিধি পাঠ করে শোনান।', ''] },
+      { k: 'decide', label: '৪.০ সিদ্ধান্ত (প্রতিটি আলাদা ঘরে)', t: 'cards', def: ['', ''] },
       { k: 'people', label: 'সভাপতি ও সদস্য (শুধু সভাপতির স্বাক্ষর হলে "সভাপতি/আহ্বায়ক" সারিটি নেওয়া হবে)', t: 'rows',
-        cols: [{ h: 'নাম', k: 'name', w: 3 }, { h: 'পদবি', k: 'desig', w: 3 }, { h: 'কর্মস্থল', k: 'office', w: 3 }, { h: 'কমিটিতে পদবি', k: 'role', keep: true, w: 2 }],
+        syncKey: 'chairWord', cols: [{ h: 'নাম', k: 'name', w: 3 }, { h: 'পদবি', k: 'desig', w: 3 }, { h: 'কর্মস্থল', k: 'office', w: 3 }, { h: 'কমিটিতে পদবি', k: 'role', keep: true, w: 2, roleBtns: ['সভাপতি', 'আহ্বায়ক'] }],
         def: [['', '', '', 'সভাপতি'], ['', '', '', 'সদস্য'], ['', '', '', 'সদস্য সচিব']] }],
       copies: [],
+      onField: function (v, k) {
+        if (k !== 'chairWord') return false;
+        (v.people || []).forEach(function (r) { if (/^(সভাপতি|আহ্বায়ক)$/.test(String(r[3] || '').trim())) r[3] = v.chairWord; });
+        return true;
+      },
       build: function (v) {
+        var CWd = v.chairWord === 'আহ্বায়ক' ? 'আহ্বায়ক' : 'সভাপতি';
+        var cwx = function (arr) { return arr.map(function (x) { return CWd === 'আহ্বায়ক' ? String(x).replace(/সভাপতি(?!ত্ব)/g, 'আহ্বায়ক') : x; }); };
         var dt = LT_d(v.date) + ' খ্রিস্টাব্দ, ' + LT_wd(v.date) + (String(v.time || '').trim() ? ' ' + v.time.trim().replace(/\s*ঘটিকা\s*$/, '') + ' ঘটিকা' : '') + '।';
         var rank = function (r) { var s = String(r[3] || ''); return /সচিব/.test(s) ? 0 : /সভাপতি|আহ্বায়ক/.test(s) ? 2 : 1; };
         var rows = LT_rowsFilled(v.people).filter(function (r) { return String(r[0] || '').trim() || String(r[1] || '').trim(); });
@@ -3691,18 +3762,18 @@ var LT_TYPES = [
           return [String(r[0] || '').trim() ? '(' + String(r[0]).trim().replace(/^\(|\)$/g, '') + ')' : '', r[1], String(r[2] || '').trim() ? String(r[2]).replace(/[।.]\s*$/, '') + ' ও' : '',
             String(r[3] || '').trim() + ',', String(v.committee || '').trim() ? v.committee.trim().replace(/[।.]\s*$/, '') + '।' : ''];
         };
-        var kv = [['সভাপতি', LT_v(v.chair)], ['সভার স্থান', LT_v(v.place)], ['তারিখ ও সময়', dt]];
+        var kv = [[CWd, LT_v(v.chair)], ['সভার স্থান', LT_v(v.place)], ['তারিখ ও সময়', dt]];
         if (String(v.order || '').trim()) kv.push(['কমিটি গঠনের আদেশ', v.order.trim()]);
         kv.push(['উপস্থিতির তালিকা', 'পরিশিষ্ট \'ক\'']);
         var L = { ind: { left: 1080, hanging: 540 } };
         var blocks = [
           { t: 'kv', colon: true, kb: false, grid: [2600, 7323], items: kv },
           { t: 'list', heading: '২.০ ' + LT_v(v.agendaHead) + ':', items: LT_lines(v.agenda).length ? LT_lines(v.agenda) : ['............'], numFmt: 'paren', ind: L.ind },
-          { t: 'list', heading: '৩.০ আলোচনা:', items: LT_lines(v.talk).length ? LT_lines(v.talk) : ['............'], prefix: '3', ind: L.ind },
-          { t: 'list', heading: '৪.০ সভায় বিস্তারিত আলোচনা শেষে নিম্নবর্ণিত সিদ্ধান্তসমূহ গৃহীত হয়:', items: LT_lines(v.decide).length ? LT_lines(v.decide) : ['............'], prefix: '4', ind: L.ind },
-          { t: 'para', text: only ? 'আর কোনো আলোচনা না থাকায় সভাপতি সভার সমাপ্তি ঘোষণা করেন।' : 'সভায় আর কোন আলোচনা না থাকায় উপস্থিত সকল সদস্যকে ধন্যবাদ জানিয়ে সভার সমাপ্তি ঘোষণা করেন।' }];
+          { t: 'list', heading: '৩.০ আলোচনা:', items: LT_lines(v.talk).length ? cwx(LT_lines(v.talk)) : ['............'], prefix: '3', ind: L.ind },
+          { t: 'list', heading: '৪.০ সভায় বিস্তারিত আলোচনা শেষে নিম্নবর্ণিত সিদ্ধান্তসমূহ গৃহীত হয়:', items: LT_lines(v.decide).length ? cwx(LT_lines(v.decide)) : ['............'], prefix: '4', ind: L.ind },
+          { t: 'para', text: only ? 'আর কোনো আলোচনা না থাকায় ' + CWd + ' সভার সমাপ্তি ঘোষণা করেন।' : 'সভায় আর কোন আলোচনা না থাকায় উপস্থিত সকল সদস্যকে ধন্যবাদ জানিয়ে ' + CWd + ' সভার সমাপ্তি ঘোষণা করেন।' }];
         if (only) {
-          var ch = rows.filter(function (r) { return rank(r) === 2; })[0] || rows[0] || ['', '', '', 'সভাপতি'];
+          var ch = rows.filter(function (r) { return rank(r) === 2; })[0] || rows[0] || ['', '', '', CWd];
           blocks.push({ t: 'blank' }, { t: 'blank' }, { t: 'heading', b: false, jc: 'center', ind: { left: 5040 }, text: lines(ch).filter(function (x) { return String(x || '').trim(); }).join('\n') });
         } else {
           var ppl = rows.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) { return rank(a.r) - rank(b.r) || a.i - b.i; }).map(function (x) { return lines(x.r); });
@@ -3710,12 +3781,17 @@ var LT_TYPES = [
         }
         return { noHead: true, headLines: v.head !== 'কিছু নেই', title: LT_v(v.title), blocks: blocks };
       } },
-    { id: 'mt-decision', name: 'সভার সিদ্ধান্ত জানিয়ে পত্র (কমিটির সভাপতির স্বাক্ষরে)', sample: true, signDesig: 'সভাপতি, ............ কমিটি', copyHeading: 'অনুলিপি (সদয় অবগতি ও প্রয়োজনীয় কার্যার্থে):', copyHeadingBold: true, noCopyMemo: true, info: [], fields: [
+    { id: 'mt-decision', name: 'সভার সিদ্ধান্ত জানিয়ে পত্র (কমিটির সভাপতির স্বাক্ষরে)', sample: true, signDesig: 'সভাপতি, ............ কমিটি', copyHeading: 'অনুলিপি (সদয় অবগতি ও প্রয়োজনীয় কার্যার্থে):', copyHeadingBold: true, noCopyMemo: true, info: [],
+      onField: function (v, k) {
+        if (k !== 'chairWord') return false;
+        var m = LT_common(LT_findSub('mt-decision').sub); m.signDesig = String(m.signDesig || '').replace(/^(সভাপতি|আহ্বায়ক)/, v.chairWord); return true;
+      }, fields: [
+      { k: 'chairWord', label: 'স্বাক্ষরকারী সভাপতি না আহ্বায়ক (চাপলে স্বাক্ষরের পদবিতে বসবে)', t: 'btns', opts: ['সভাপতি', 'আহ্বায়ক'], def: 'সভাপতি' },
       { k: 'subject', label: 'বিষয়', t: 'text', def: '' },
       { k: 'refs', label: 'সূত্র (প্রতি লাইনে একটি; কয়েকটি হলে (১), (২) বসবে)', t: 'lines', def: 'প্রাণিসম্পদ অধিদপ্তরের স্মারক নং-............, তারিখ: ............;\n............ কমিটির ............ তারিখের সভার সিদ্ধান্ত নং-............।' },
       { k: 'body', label: 'মূল লেখা (প্রথম অনুচ্ছেদ)', t: 'ta', rows: 4, def: 'উপর্যুক্ত বিষয় ও সূত্রের প্রেক্ষিতে জানানো যাচ্ছে যে, ............।' },
       { k: 'askHead', label: 'অনুরোধের বাক্য (ঐচ্ছিক)', t: 'text', def: 'এমতাবস্থায়, নিম্নবর্ণিত বিষয়সমূহ নিশ্চিত করার জন্য অনুরোধ করা হলো:' },
-      { k: 'asks', label: 'যা নিশ্চিত করতে হবে (প্রতি লাইনে একটি; (ক), (খ) বসবে)', t: 'lines', def: '' },
+      { k: 'asks', label: 'যা নিশ্চিত করতে হবে (প্রতিটি আলাদা ঘরে; (ক), (খ) বসবে)', t: 'cards', def: [''] },
       { k: 'urgent', label: 'শেষ লাইন', t: 'select', opts: ['বিষয়টি অতীব জরুরি।', '(নেই)'], def: 'বিষয়টি অতীব জরুরি।' },
       { k: 'dist', label: 'বিতরণ (প্রাপক; প্রতি লাইনে একটি)', t: 'lines', def: 'পরিচালক (সকল), প্রাণিসম্পদ অধিদপ্তর, ঢাকা।\nপ্রকল্প পরিচালক (সকল), প্রাণিসম্পদ অধিদপ্তর, ঢাকা।\nউপপরিচালক/শাখা প্রধান (সকল), প্রাণিসম্পদ অধিদপ্তর, ঢাকা।' }],
       copies: ['মহাপরিচালকের একান্ত সচিব, প্রাণিসম্পদ অধিদপ্তর, ঢাকা (মহাপরিচালক মহোদয়ের সদয় অবগতির জন্য)।', 'সদস্য (সকল), ............ কমিটি, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'অফিস কপি।'],
@@ -3753,7 +3829,7 @@ var LT_TYPES = [
     LT_explain('ex-neglect', 'দায়িত্বে অবহেলা', 'neglect'),
     LT_explain('ex-other', 'অন্যান্য', 'other')
   ] },
-  { id: 'letter', name: 'পত্র', desc: 'প্রেষণ প্রস্তাব, সতর্কীকরণ, অনুরোধপত্র, মন্ত্রণালয়ে সিদ্ধান্ত চাওয়া, কয়েকজন প্রাপক, তথ্য প্রেরণ', subs: [
+  { id: 'letter', name: 'সাধারণ পত্র: প্রেষণ, সতর্কীকরণ, অনুরোধ', desc: 'প্রেষণ প্রস্তাব, সতর্কীকরণ, অনুরোধপত্র, মন্ত্রণালয়ে সিদ্ধান্ত চাওয়া, কয়েকজন প্রাপক, তথ্য প্রেরণ', subs: [
     { id: 'lt-deput', name: 'প্রেষণ প্রস্তাব (মন্ত্রণালয়ে)', sample: true, fields: [
       { k: 'subject', label: 'বিষয়', t: 'text', def: 'প্রাণিসম্পদ অধিদপ্তরাধীন কর্মকর্তার প্রেষণাদেশ জারি প্রসঙ্গে।' },
       { k: 'ref', label: 'সূত্র (ঐচ্ছিক)', t: 'text', def: '' },
@@ -3822,7 +3898,7 @@ var LT_TYPES = [
       { k: 'subject', label: 'বিষয়', t: 'text', def: '' },
       { k: 'refs', label: 'সূত্র (ঐচ্ছিক, প্রতি লাইনে একটি)', t: 'lines', def: '' },
       { k: 'body', label: 'মূল লেখা (প্রতি লাইনে একটি অনুচ্ছেদ)', t: 'ta', rows: 6, def: 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ............।\nএমতাবস্থায়, ............ জন্য বিশেষভাবে অনুরোধ করা হলো।' },
-      { k: 'recipient', label: 'প্রাপকগণ (প্রতি লাইনে একজন; ১, ২, ৩ বসবে)', t: 'lines', def: '' }],
+      { k: 'recipient', label: 'প্রাপকগণ (প্রতিজন আলাদা ঘরে; ১, ২, ৩ নিজে বসবে)', t: 'cards', pick: true, ph: 'প্রাপকের পদবি ও ঠিকানা', def: ['', '', ''] }],
       copies: [],
       build: function (v) {
         return { recipient: LT_lines(v.recipient), recipientAfter: true, recipientNumbered: true, subject: v.subject, subjectPlain: true, ref: LT_refText(LT_lines(v.refs)), blocks: [{ t: 'para', text: v.body }] };
@@ -3992,7 +4068,7 @@ function LT_renderHome() {
     if (q && bnKey(g.name + ' ' + g.desc + ' ' + its.map(function (x) { return x.name; }).join(' ')).indexOf(q) < 0) return '';
     var lk = look[g.look] || {}, nw = its.filter(function (x) { return W[x.key]; }).length;
     return '<button type="button" class="set-card dcard' + (g.id === 'transfer' ? ' main' : '') + '" data-open-group="' + g.id + '" style="--c:' + (lk.c || 'var(--acc)') + '">' +
-      '<span class="sc-n">' + (lk.i || '✉') + '</span><span><b>' + esc(g.name) + '</b><span class="muted">' + bn(its.length) + 'টি পত্র' + (nw ? ' · <span class="wk-on">✓ ' + bn(nw) + 'টিতে কাজ চলছে</span>' : '') + '</span></span></button>';
+      '<span class="sc-n">' + (lk.i || '✉') + '</span><span><b>' + esc(g.name) + '</b><span class="muted">' + bn(its.length) + 'টি পত্র</span></span></button>';
   }).join('') || '<p class="muted">' + (q ? 'এই নামে কোনো ধরন নেই।' : 'আপনার জন্য এখনো কোনো পত্র ঠিক করা হয়নি। অ্যাডমিনকে জানান।') + '</p>';
   if (typeof AU_renderHero === 'function') AU_renderHero();
 }
@@ -4012,10 +4088,10 @@ function LT_openGroup(gid) {
     '<div class="card grp-head" style="--c:' + (lk.c || 'var(--acc)') + '"><h2>' + (lk.i || '✉') + ' ' + esc(g.name) + '</h2><p class="muted" style="margin:0">' + esc(g.desc) + '</p></div>' +
     '<div class="grp-list">' + its.map(function (it) {
       var memo = LT_itemMemo(it);
-      return '<div class="grp-item' + (W[it.key] ? ' wk' : '') + '"><div class="gi-main"><button class="gi-title" data-open-type="' + it.type.id + '" data-open-sub="' + it.idx + '" data-open-grp="' + g.id + '">' + esc(it.name) + '</button>' +
-        '<div class="gi-desc">' + esc(LT_subDesc(it)) + '</div>' + (memo ? '<div class="gi-memo">স্মারক: ' + esc(TO_bnDigits(memo)) + '</div>' : '<div class="gi-memo muted">স্মারক: সেটিংসে ঠিক করা নেই</div>') + '</div>' +
-        '<div class="gi-side"><label class="inline wk-toggle" title="এটা নিয়ে কাজ চলছে"><input type="checkbox" data-work="' + it.key + '"' + (W[it.key] ? ' checked' : '') + '> কাজ চলছে</label>' +
-        '<button class="primary small" data-open-type="' + it.type.id + '" data-open-sub="' + it.idx + '" data-open-grp="' + g.id + '">খুলুন ›</button></div></div>';
+      /* ৯.০: বাঁয়ে নাম, মাঝে বর্ণনা ও স্মারক, ডানে বড় "খুলুন" */
+      return '<div class="grp-item"><div class="gi-name"><button class="gi-title" data-open-type="' + it.type.id + '" data-open-sub="' + it.idx + '" data-open-grp="' + g.id + '">' + esc(it.name) + '</button></div>' +
+        '<div class="gi-mid"><div class="gi-desc">' + esc(LT_subDesc(it)) + '</div>' + (memo ? '<div class="gi-memo">স্মারক: ' + esc(TO_bnDigits(memo)) + '</div>' : '<div class="gi-memo muted">স্মারক: সেটিংসে ঠিক করা নেই</div>') + '</div>' +
+        '<div class="gi-side"><button class="primary gi-open" data-open-type="' + it.type.id + '" data-open-sub="' + it.idx + '" data-open-grp="' + g.id + '">খুলুন ›</button></div></div>';
     }).join('') + '</div>' + cm;
   LT_showTab('tab-group');
 }
@@ -4057,6 +4133,59 @@ function LT_open(typeId, subIdx, grpId) {
 }
 
 /* ---------- পত्र লেখার পর্দা ---------- */
+/* ৯.০: প্রাপক/বিতরণের ঘর চেনা, উপজেলার তালিকা, "তালিকা থেকে যুক্ত করুন" */
+function LT_isRecipField(f) { return !!f && (f.pick || /^(recipient|recipients|to|dist)$/.test(f.k)); }
+function LT_upazilasOf(dist) {
+  var s = {}; DB.posts.forEach(function (p) { if (p.district === dist && p.upazila && p.upazila !== 'অন্যান্য') s[p.upazila] = 1; });
+  return Object.keys(s).sort(function (a, b) { return a.localeCompare(b, 'bn'); });
+}
+function LT_knownLines() {
+  var out = [], seen = {};
+  function add(x) {
+    x = TO_fixNukta(String(x || '').trim()); if (!x || /[{}]/.test(x) || /^\.+[।.]?$/.test(x) || x.length < 4) return;
+    var k = bnKey(x); if (seen[k]) return; seen[k] = 1; out.push(x);
+  }
+  LT_TYPES.forEach(function (t) { t.subs.forEach(function (s) {
+    (s.copies || []).forEach(add); (s.info || []).forEach(add);
+    (s.fields || []).forEach(function (f) { if (LT_isRecipField(f) && typeof f.def === 'string' && f.k !== 'recipient') LT_lines(f.def).forEach(add); });
+  }); });
+  var st = LT_store();
+  Object.keys(st.copies || {}).forEach(function (k) { (st.copies[k] || []).forEach(add); });
+  Object.keys(st.meta || {}).forEach(function (k) { var m = st.meta[k]; if (m && m.copiesCustom) LT_lines(m.copiesCustom).forEach(add); });
+  if (DB.recipients && Array.isArray(DB.recipients.items)) DB.recipients.items.forEach(function (it) { add(it.text); });
+  return out;
+}
+function LT_pickOpen(title, onAdd) {
+  var lines = LT_knownLines(), box = $('#pickModal');
+  if (!box) { box = document.createElement('div'); box.id = 'pickModal'; box.setAttribute('role', 'dialog'); document.body.appendChild(box); }
+  box.innerHTML = '<div class="pk-card"><div class="pk-head"><b>' + esc(title) + '</b><span style="flex:1"></span><button type="button" class="small" data-pk="close">✕</button></div>' +
+    '<input id="pkSearch" placeholder="খুঁজুন: যেমন হিসাব, জেলা, পরিচালক" autocomplete="off">' +
+    '<div class="pk-list">' + lines.map(function (x, i) { return '<label class="pk-row"><input type="checkbox" value="' + i + '"> ' + esc(x) + '</label>'; }).join('') + '</div>' +
+    '<div class="pk-foot"><span class="muted" id="pkCount">কোনোটি বাছা হয়নি</span><span style="flex:1"></span><button type="button" data-pk="close">বাতিল</button><button type="button" class="primary" data-pk="add">যুক্ত করুন</button></div></div>';
+  box.classList.add('on');
+  var close = function () { box.classList.remove('on'); document.removeEventListener('keydown', esc1, true); };
+  var esc1 = function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', esc1, true);
+  box.onclick = function (e) {
+    if (e.target === box) { close(); return; }
+    var a = e.target.getAttribute && e.target.getAttribute('data-pk');
+    if (a === 'close') close();
+    if (a === 'add') {
+      var sel = Array.prototype.slice.call(box.querySelectorAll('.pk-list input:checked')).map(function (c) { return lines[+c.value]; });
+      close(); if (sel.length) { onAdd(sel); toast(bn(sel.length) + 'টি লাইন যুক্ত হলো'); }
+    }
+  };
+  box.onchange = function () { var n = box.querySelectorAll('.pk-list input:checked').length; $('#pkCount').textContent = n ? bn(n) + 'টি বাছা হয়েছে' : 'কোনোটি বাছা হয়নি'; };
+  $('#pkSearch').oninput = function () { var q = bnKey(this.value); Array.prototype.forEach.call(box.querySelectorAll('.pk-row'), function (r) { r.style.display = !q || bnKey(r.textContent).indexOf(q) >= 0 ? '' : 'none'; }); };
+  setTimeout(function () { var s = $('#pkSearch'); if (s) s.focus(); }, 30);
+}
+/** লাইনের তালিকায় নতুন লাইন যোগ (একই লাইন দুবার নয়; শেষে "অফিস কপি" থাকলে তার আগে) */
+function LT_mergeLines(cur, add) {
+  var have = cur.map(bnKey), tail = [];
+  if (cur.length && /^অফিস কপি/.test(String(cur[cur.length - 1]).trim())) tail = cur.splice(cur.length - 1, 1);
+  add.forEach(function (x) { if (have.indexOf(bnKey(x)) < 0) { cur.push(x); have.push(bnKey(x)); } });
+  return cur.concat(tail);
+}
 function LT_fieldHtml(f, v) {
   var val = v[f.k];
   var lab = '<span>' + esc(f.label) + '</span>';
@@ -4078,7 +4207,23 @@ function LT_fieldHtml(f, v) {
     }).join('') + '</fieldset>';
   }
   if (f.t === 'date') return '<label>' + lab + '<input type="date" data-lf="' + f.k + '" value="' + esc(val) + '"></label>';
-  if (f.t === 'ta' || f.t === 'lines') return '<label class="wide">' + lab + '<textarea data-lf="' + f.k + '" rows="' + (f.rows || (f.t === 'lines' ? 4 : 3)) + '">' + esc(val) + '</textarea></label>';
+  if (f.t === 'ta' || f.t === 'lines') return '<label class="wide">' + lab + '<textarea data-lf="' + f.k + '" rows="' + (f.rows || (f.t === 'lines' ? 4 : 3)) + '">' + esc(val) + '</textarea>' +
+    (LT_isRecipField(f) ? '<span class="pick-bar"><button type="button" class="small" data-lpickf="' + f.k + '">+ তালিকা থেকে যুক্ত করুন</button></span>' : '') + '</label>';
+  if (f.t === 'cards') {
+    var cv = Array.isArray(val) ? val.map(function (x) { return Array.isArray(x) ? x[0] : x; }) : LT_lines(val); if (!cv.length) cv = [''];
+    return '<fieldset class="wide cards-ed"><legend>' + esc(f.label) + '</legend>' + cv.map(function (x, i) {
+      var key = f.k + '.' + i;
+      return '<div class="cd-row"><span class="cd-n">' + bn(i + 1) + '.</span><textarea data-lcd="' + key + '" rows="2" placeholder="' + esc(f.ph || 'এখানে লিখুন; Enter চাপলেও একই অনুচ্ছেদে থাকবে') + '">' + esc(x) + '</textarea>' +
+        '<span class="cd-tools"><button type="button" class="small" data-lcdup="' + key + '" title="ওপরে">↑</button><button type="button" class="small" data-lcddown="' + key + '" title="নিচে">↓</button><button type="button" class="small danger" data-lcddel="' + key + '" title="বাদ দিন">✕</button></span></div>';
+    }).join('') + '<div class="btns"><button type="button" class="small" data-lcdadd="' + f.k + '">+ ঘর যোগ করুন</button>' +
+      (LT_isRecipField(f) ? '<button type="button" class="small" data-lpickf="' + f.k + '">+ তালিকা থেকে যুক্ত করুন</button>' : '') + '</div></fieldset>';
+  }
+  if (f.t === 'btns') {
+    var bv0 = val || f.def || '';
+    return '<fieldset class="wide lt-btns"><legend>' + esc(f.label) + '</legend>' + f.opts.map(function (o) {
+      return '<button type="button" class="choice' + (bv0 === o ? ' on' : '') + '" data-lbtn="' + f.k + '" data-val="' + esc(o) + '">' + esc(o) + '</button>';
+    }).join('') + '</fieldset>';
+  }
   if (f.t === 'select') {
     var sopts = f.opts.slice(); if (val && sopts.indexOf(val) < 0) sopts.push(val);
     return '<label>' + lab + '<select data-lf="' + f.k + '">' + sopts.map(function (o) { return '<option value="' + esc(o) + '"' + (o === (val || '') ? ' selected' : '') + '>' + (o === '' ? '— ফাঁকা (বাছাই না করলে বসবে না) —' : esc(o)) + '</option>'; }).join('') + '</select></label>';
@@ -4096,8 +4241,9 @@ function LT_fieldHtml(f, v) {
       var key = f.k + '.' + i;
       return '<div class="pl-row"><select data-pl="' + key + '.div">' + optionList(divisionsList(), p.div, '— বিভাগ —') + '</select>' +
         '<select data-pl="' + key + '.dist"' + (p.div ? '' : ' disabled') + '>' + optionList(p.div ? districtsOf(p.div) : [], p.dist, '(পুরো বিভাগ)') + '</select>' +
+        (f.uz ? '<select data-pl="' + key + '.uz"' + (p.dist ? '' : ' disabled') + '>' + optionList(p.dist ? LT_upazilasOf(p.dist) : [], p.uz || '', '(পুরো জেলা)') + '</select>' : '') +
         '<button class="small danger" data-pldel="' + key + '" title="বাদ দিন">✕</button></div>';
-    }).join('') + '<button class="small" data-pladd="' + f.k + '">+ আরেকটি জেলা/বিভাগ</button></fieldset>';
+    }).join('') + '<button class="small" data-pladd="' + f.k + '">+ আরেকটি গন্তব্য</button></fieldset>';
   }
   if (f.t === 'officepick') {
     var cs = String(val || '').split('|'), cdiv = cs[0] || '', cdist = cs[1] || '';
@@ -4134,11 +4280,14 @@ function LT_fieldHtml(f, v) {
             return '<td class="mg-cell">' + (mo.length ? mo.map(function (o) { return '<label class="inline mg-tick"><input type="checkbox" data-lmg="' + f.k + '.' + ri + '.' + (ci + 1) + '" value="' + esc(o.key) + '"' + (mk.indexOf(o.key) >= 0 ? ' checked' : '') + '> ' + esc(o.label) + '</label>'; }).join('') : '<span class="muted" style="font-size:13px">ওপরে জেলা/বিভাগ বাছলে টিক আসবে</span>') +
               '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="অন্য মন্তব্য (ঐচ্ছিক)"></td>';
           }
+          if (c.ta) return '<td><textarea class="grow" data-lr="' + key + '" rows="3">' + esc(r[ci] || '') + '</textarea></td>';
+          if (c.inp === 'travel' || c.opts) return '<td class="tv-cell"><span class="tv-btns">' + (c.opts || ['সড়ক পথে', 'আকাশ পথে', 'নৌ পথে']).map(function (o) { return '<button type="button" class="choice small' + (String(r[ci] || '').trim() === o ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + o + '">' + o.replace(' পথে', '') + '</button>'; }).join('') + '</span>' + (c.noFree ? '' : '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="বা লিখুন">') + '</td>';
+          if (c.roleBtns && ri === 0) return '<td class="tv-cell"><span class="tv-btns">' + c.roleBtns.map(function (o) { return '<button type="button" class="choice small' + (String(r[ci] || '').trim() === o ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + o + '"' + (f.syncKey ? ' data-sync="' + f.syncKey + '"' : '') + '>' + o + '</button>'; }).join('') + '</span></td>';
           if (c.inp === 'weekday') return '<td><select data-lr="' + key + '"><option value=""></option>' + LT_WEEKDAYS.map(function (w) { return '<option' + (w === r[ci] ? ' selected' : '') + '>' + w + '</option>'; }).join('') + '</select></td>';
           return '<td><input data-lr="' + key + '" value="' + esc(r[ci] || '') + '"></td>';
         }).join('') + '<td class="nowrap">' + (f.order !== false && !(f.pinEnds && (ri === 0 || ri === rows.length - 1)) ? '<button class="small" data-lrup="' + f.k + '.' + ri + '" title="ওপরে">↑</button><button class="small" data-lrdown="' + f.k + '.' + ri + '" title="নিচে">↓</button>' : '') +
-          '<button class="small danger" data-lrdel="' + f.k + '.' + ri + '" title="সারি বাদ দিন">✕</button></td></tr>';
-      }).join('') + '</tbody></table><button class="small" data-lradd="' + f.k + '" style="margin-top:6px">+ নতুন সারি' + (f.addBeforeLast ? ' (শেষ সারির ওপরে)' : '') + '</button></fieldset>';
+          '<button class="small danger" data-lrdel="' + f.k + '.' + ri + '" title="সারি বাদ দিন">✕</button>' + (f.insert && ri < rows.length - 1 ? '<br><button class="small ins-btn" data-lrins="' + f.k + '.' + ri + '" title="এই সারির নিচে নতুন সারি">+ নিচে সারি</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table><button class="small" data-lradd="' + f.k + '" style="margin-top:6px">' + (f.addLabel || '+ নতুন সারি') + (f.addBeforeLast ? ' (শেষ সারির ওপরে)' : '') + '</button></fieldset>';
   }
   return '';
 }
@@ -4168,13 +4317,13 @@ function LT_renderLetter() {
     '</div><button class="small" id="ltSaveMemo">এই স্মারক এই ধরনের জন্য মনে রাখুন</button>' +
     (m.ovr && Object.keys(m.ovr).length ? ' <button class="small" id="ltCommonReset" title="স্লোগান, ছবি ও নোট আবার মূল সেটিং থেকে">এই পত্রে আলাদা করা আছে: মূল সেটিংয়ে ফেরান</button>' : ' <span class="muted" style="font-size:14px">স্লোগান, ছবি ও নোট মূল সেটিং থেকে আসছে</span>') + '</div>' +
     '<div class="card"><h2>' + esc(sub.name) + ': পত্রের তথ্য</h2><p class="muted" style="margin-top:0">' + esc(LT_SAMPLE_NOTE[String(sub.sample || false)] || '') + '</p>' +
-    '<div class="lt-fields">' + sub.fields.map(function (f) { return LT_fieldHtml(f, v); }).join('') + '</div></div>' +
+    '<div class="lt-fields">' + sub.fields.filter(function (f) { return !f.showIf || f.showIf(v); }).map(function (f) { return LT_fieldHtml(f, v); }).join('') + '</div></div>' +
     (sub.noSign && !(sub.copies || []).length ? '' :
     '<div class="card"><h2>অনুলিপি</h2><div class="meta"><label>শিরোনাম<input data-lm="copyHeading" value="' + esc(m.copyHeading) + '"></label>' +
     '<label>অনুলিপির স্মারকের শেষে<select data-lm="copySuf">' + [['d', '/১ (সংখ্যা), ডি-নথির মতো: .৪৫৬/১ (৭)'], ['n1', '(সংখ্যা)/১, যেমন -২৬৭২(১২)/১'], ['n', '(সংখ্যা), যেমন -২৬৭২(১২)'], ['none', 'কিছু না']].map(function (o) { return '<option value="' + o[0] + '"' + (m.copySuf === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
     '<p class="muted" style="margin:4px 0">প্রতি লাইনে একটি; নম্বর অ্যাপ নিজে দেবে। কর্মকর্তা, সদস্য, জেলা-উপজেলার নাম পত্রের ঘর থেকে নিজে বসে; নিজে বদলালে আর নিজে বদলাবে না ("শুরুর তালিকায় ফেরান" চাপলে আবার নিজে বসবে)।</p>' +
     '<textarea data-lm="copies" id="ltCopies" rows="8">' + esc(LT_copiesShown(sub)) + '</textarea>' +
-    '<div class="btns"><button class="small" id="ltSaveCopies">এই তালিকা এই ধরনের জন্য রাখুন (পরের বারও আসবে)</button><button class="small" id="ltResetCopies">শুরুর তালিকায় ফেরান</button></div>' +
+    '<div class="btns"><button class="small primary" id="ltPickCopies">+ তালিকা থেকে যুক্ত করুন</button><button class="small" id="ltSaveCopies">এই তালিকা এই ধরনের জন্য রাখুন (পরের বারও আসবে)</button><button class="small" id="ltResetCopies">শুরুর তালিকায় ফেরান</button></div>' +
     '<div class="meta" style="margin-top:8px"><label>"সদয় অবগতির জন্য" অংশের শিরোনাম<input data-lm="infoHeading" value="' + esc(m.infoHeading) + '"></label></div>' +
     '<label class="wide"><span>সদয় অবগতির জন্য (ঐচ্ছিক, প্রতি লাইনে একটি)</span><textarea data-lm="info" rows="2">' + esc(m.info) + '</textarea></label>' +
     '<div class="meta" style="margin-top:8px"><label>অনুলিপির নিচের স্বাক্ষরকারীর নাম (ঐচ্ছিক)<input data-lm="sign2Name" list="signNames" autocomplete="off" value="' + esc(m.sign2Name) + '"></label>' +
@@ -4193,9 +4342,10 @@ function LT_renderLetter() {
           '<button class="small" data-nsup="' + i + '" title="ওপরে">↑</button><button class="small" data-nsdown="' + i + '" title="নিচে">↓</button><button class="small danger" data-nsdel="' + i + '" title="বাদ দিন">✕</button></div>';
       }).join('') + '<button class="small" data-nsadd="1">+ আরেকজন</button></div>' +
       '<button class="small" id="ltNoteSignSave">এই স্বাক্ষরের তালিকা সব নোটে রাখুন</button>') + '</div>' +
-    '<div class="actions"><button class="primary" id="ltWord">দেখে নিন ও Word নামান</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
+    '<div class="actions"><button id="ltPreview">চিঠিটা দেখে নিন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
     '</div><div class="lt-gutter" title="টেনে ডানে-বামে সরান"></div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b>' + '<span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span>' +
     '<label class="inline"><input type="checkbox" id="ltLiveOn"' + (DB.settings.livePreview === false ? '' : ' checked') + '> চালু</label></div><div class="lt-live-body" id="ltLive"></div></aside></div>';
+  Array.prototype.forEach.call(pane.querySelectorAll('textarea.grow, .cards-ed textarea'), LT_grow);
   LT_liveSoon(0);
 }
 
@@ -4305,13 +4455,13 @@ function LT_buildLetter(subId) {
     kind: 'letter', grade: sub.name, memo: memo, copyMemo: copyMemo,
     dateLines: TO_dateLines(isoToDate(m.date), new Date()),
     noSlogan: !m.slogan, noLogo: !m.logo, replaced: m.replaced ? (String(m.replacedText || '').trim() || TO_REPL_DEF) : '', replacedBold: !m.replNoBold,
-    noHead: !!(out.noHead || sub.noHead), headLines: !!out.headLines,
+    noHead: !!(out.noHead || sub.noHead), headLines: !!out.headLines, headCorner: !!sub.headCorner,
     title: out.title || '', titleSz: out.titleSz, recipient: out.recipient || [], recipientAfter: !!(out.recipientAfter || sub.recipientAfter),
     recipientNoLabel: !!out.recipientNoLabel, recipientNumbered: !!out.recipientNumbered, attention: out.attention || '', salutation: out.salutation || '', closing: out.closing || '',
     subject: out.subject || '', subjectAllBold: !!out.subjectAllBold, subjectPlain: !!out.subjectPlain, ref: out.ref || '', dist: (out.dist || []).map(TO_bnDigits),
     blocks: out.blocks || [], signSpace: sub.signSpace || 0, swa: !!m.swa,
     signName: sub.noSign ? '' : m.signName, signDesig: sub.noSign ? '' : m.signDesig, signExtra: sub.noSign ? '' : m.signExtra,
-    copyHeading: m.copyHeading, copyHeadingBold: !!sub.copyHeadingBold, copies: copies, noCopyMemo: !!sub.noCopyMemo,
+    copyHeading: m.copyHeading, copyHeadingBold: !!sub.copyHeadingBold, copyNoNum: !!sub.copyNoNum, copies: copies, noCopyMemo: !!sub.noCopyMemo,
     info: info, infoHeading: m.infoHeading,
     sign2: sec2 ? sec2.lines : LT_lines(m.sign2), sign2Name: sec2 ? sec2.name : (String(m.sign2Name || '').trim() || (sub.sign2SameName ? String(m.signName || '').trim() : '')), sign2Last: !!sub.sign2Last,
     officers: []
@@ -4513,6 +4663,15 @@ function LT_pvGo() {
   toast(pv.msg || 'Word ফাইল নামানো হয়েছে');
 }
 
+function LT_downloadFiles(files, msg) { files.forEach(function (f, i) { setTimeout(function () { download(docxBlob(f.orders), f.name); }, i * 600); }); toast(msg || 'Word ফাইল নামানো হয়েছে'); }
+function LT_cardsArr(v, k) {
+  var a = v[k];
+  if (!Array.isArray(a)) { a = LT_lines(a); v[k] = a; }
+  for (var i = 0; i < a.length; i++) if (Array.isArray(a[i])) a[i] = a[i][0] || '';
+  if (!a.length) a.push('');
+  return a;
+}
+function LT_grow(el) { el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight + 2, 60) + 'px'; }
 /** অ্যাপের নিজের বানানো Word XML → HTML (একই জিনিস, তাই Word-এ যা যাবে দৃশ্যেও তাই) */
 function LT_docxToHtml(xml, imgSrc) {
   var doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -4648,6 +4807,8 @@ function LT_init() {
     var cd = e.target.closest('[data-cm-del]'); if (cd) { if (!confirm('তালিকা থেকে এই কমিটির নাম বাদ দেবেন?')) return; LT_committees().splice(+cd.getAttribute('data-cm-del'), 1); saveDB(); LT_openGroup(LT_grp); return; }
   });
   $('#pvBack').addEventListener('click', LT_pvClose);
+  /* ৯.০: পাতার বাইরে (কালো অংশে) চাপলে বন্ধ */
+  $('#pvModal').addEventListener('click', function (e) { if (!e.target.closest('.pv-page, .pv-bar, button, a, input, label')) LT_pvClose(); });
   $('#pvGo').addEventListener('click', LT_pvGo);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#pvModal').classList.contains('on')) LT_pvClose(); });
 
@@ -4656,6 +4817,7 @@ function LT_init() {
     var el = e.target, found = LT_findSub(LT_cur); if (!found) return;
     var sub = found.sub, v = LT_draft(sub), m = LT_common(sub), k;
     if ((k = el.getAttribute('data-lf'))) { v[k] = el.value; saveSoon(); return; }
+    if ((k = el.getAttribute('data-lcd'))) { var cp0 = k.split('.'), ca = LT_cardsArr(v, cp0[0]); ca[+cp0[1]] = el.value; saveSoon(); return; }
     if ((k = el.getAttribute('data-lm'))) {
       if (k === 'copies') { m.copiesCustom = el.value; saveSoon(); return; }
       if (k === 'signDesig') {
@@ -4671,6 +4833,7 @@ function LT_init() {
     if ((k = el.getAttribute('data-ns'))) { var nsp = k.split('.'); m.noteSigners[+nsp[0]][nsp[1]] = nsp[1] === 'on' ? el.checked : el.value; saveSoon(); return; }
     if ((k = el.getAttribute('data-lr'))) {
       LT_setPath(v, k, el.value);
+      if (el.tagName === 'TEXTAREA') LT_grow(el);
       var lp = k.split('.'), lf = sub.fields.filter(function (x) { return x.k === lp[0]; })[0];
       if (lf && lf.cols[+lp[2]] && lf.cols[+lp[2]].inp === 'date') {
         var wi = lf.cols.findIndex(function (c) { return c.inp === 'weekday'; }), dd = isoToDate(el.value);
@@ -4691,7 +4854,8 @@ function LT_init() {
     if ((lpk = el.getAttribute('data-pl'))) {
       var pp3 = lpk.split('.'), arr = LT_draft(found.sub)[pp3[0]];
       if (!Array.isArray(arr) || !arr.length) arr = LT_draft(found.sub)[pp3[0]] = [{ div: '', dist: '', dlo: true, dd: false }];
-      var it = arr[+pp3[1]]; it[pp3[2]] = el.value; if (pp3[2] === 'div') it.dist = '';
+      var it = arr[+pp3[1]]; it[pp3[2]] = el.value; if (pp3[2] === 'div') { it.dist = ''; it.uz = ''; } if (pp3[2] === 'dist') it.uz = '';
+      if (pp3[2] === 'uz' && el.value && found.sub.autoPlan) { found.sub.autoPlan(LT_draft(found.sub), it); toast('সফরসূচিতে ' + el.value + '-এর সারি বসানো হলো; দরকারমতো বদলান'); }
       saveSoon(); LT_renderLetter(); return;
     }
     if ((lpk = el.getAttribute('data-ltk'))) {
@@ -4770,6 +4934,39 @@ function LT_init() {
       }
       return;
     }
+    if ((k = el.getAttribute('data-lcdadd'))) { LT_cardsArr(v, k).push(''); saveSoon(); LT_renderLetter(); var tas = pane.querySelectorAll('[data-lcd^="' + k + '."]'); if (tas.length) tas[tas.length - 1].focus(); return; }
+    if ((k = el.getAttribute('data-lcddel'))) { var cd1 = k.split('.'), cA = LT_cardsArr(v, cd1[0]); cA.splice(+cd1[1], 1); if (!cA.length) cA.push(''); saveSoon(); LT_renderLetter(); return; }
+    if ((k = el.getAttribute('data-lcdup') || el.getAttribute('data-lcddown'))) {
+      var cu = k.split('.'), cB = LT_cardsArr(v, cu[0]), ci1 = +cu[1], cj1 = el.getAttribute('data-lcdup') ? ci1 - 1 : ci1 + 1;
+      if (cj1 >= 0 && cj1 < cB.length) { var ct = cB[ci1]; cB[ci1] = cB[cj1]; cB[cj1] = ct; saveSoon(); LT_renderLetter(); }
+      return;
+    }
+    if ((k = el.getAttribute('data-lbtn'))) { v[k] = el.getAttribute('data-val'); if (sub.onField) sub.onField(v, k); saveSoon(); LT_renderLetter(); return; }
+    if ((k = el.getAttribute('data-lrset'))) {
+      LT_setPath(v, k, el.getAttribute('data-val'));
+      var syn = el.getAttribute('data-sync'); if (syn) { v[syn] = el.getAttribute('data-val'); }
+      saveSoon(); LT_renderLetter(); return;
+    }
+    if ((k = el.getAttribute('data-lrins'))) {
+      var ip = k.split('.'), fI = sub.fields.filter(function (x) { return x.k === ip[0]; })[0], aI = v[ip[0]] = v[ip[0]] || [];
+      aI.splice(+ip[1] + 1, 0, fI.cols.map(function () { return ''; })); saveSoon(); LT_renderLetter(); return;
+    }
+    if ((k = el.getAttribute('data-lpickf'))) {
+      var pf0 = sub.fields.filter(function (x) { return x.k === k; })[0];
+      LT_pickOpen('প্রাপক/বিতরণে যুক্ত করুন: টিক দিন', function (sel) {
+        if (pf0 && pf0.t === 'cards') { var cc = LT_cardsArr(v, k).filter(function (x) { return String(x || '').trim(); }); v[k] = LT_mergeLines(cc, sel); }
+        else v[k] = LT_mergeLines(LT_lines(v[k]), sel).join('\n');
+        saveSoon(); LT_renderLetter();
+      });
+      return;
+    }
+    if (el.id === 'ltPickCopies') {
+      LT_pickOpen('অনুলিপিতে যুক্ত করুন: টিক দিন', function (sel) {
+        var cur = LT_lines(m.copiesCustom != null && m.copiesCustom !== '' ? m.copiesCustom : LT_copiesShown(sub));
+        m.copiesCustom = LT_mergeLines(cur, sel).join('\n'); saveSoon(); LT_renderLetter();
+      });
+      return;
+    }
     if ((k = el.getAttribute('data-lradd'))) {
       var ff = sub.fields.filter(function (x) { return x.k === k; })[0], arrA = v[k] = v[k] || [], nr = ff.cols.map(function () { return ''; });
       if (ff.addBeforeLast && arrA.length) arrA.splice(arrA.length - 1, 0, nr); else arrA.push(nr);
@@ -4818,7 +5015,7 @@ function LT_init() {
       delete LT_store().meta[sub.id]; if (keepCopies) LT_store().copies[sub.id] = keepCopies;
       saveDB(); LT_renderLetter(); return;
     }
-    if (el.id === 'ltWord') {
+    if (el.id === 'ltWord' || el.id === 'ltPreview') {
       var L = LT_buildLetter(sub.id);
       var N = m.noteMode && m.noteMode !== 'none' ? LT_buildNote(sub.id) : null;
       var od = isoToDate(m.date) || new Date(), now = new Date();
@@ -4826,7 +5023,9 @@ function LT_init() {
       var orders = N ? [L, N] : [L];
       var files = !N ? [{ orders: [L], name: name }] : m.noteMode === 'same' ? [{ orders: [L, N], name: name.replace(/\.docx$/, '_নোটসহ.docx') }] :
         [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }, { orders: [L], name: name }];
-      LT_previewThenDownload(orders, files, 'Word ফাইল তৈরি হয়েছে: ' + sub.name + (N ? ' (নোটসহ)' : ''));
+      var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + sub.name + (N ? ' (নোটসহ)' : '');
+      if (el.id === 'ltPreview') LT_previewThenDownload(orders, files, dmsg);
+      else LT_downloadFiles(files, dmsg);
     }
   });
 }
@@ -4841,6 +5040,7 @@ function LT_init() {
 /* ---------- নমুনার ধরন (৮.৬) ---------- */
 LT_SAMPLE_NOTE.dnothi = 'ডি-নথির জারি করা পত্র (নাম-নম্বর বাদ দিয়ে আপনার পাঠানো নমুনা) অনুযায়ী সাজানো।';
 LT_SAMPLE_NOTE.dpart = 'ডি-নথির নমুনা অনুযায়ী সাজানো; নমুনার যে অংশ অস্পষ্ট ছিল সেখানে আন্দাজে কিছু বসানো হয়নি, "............" বা ফাঁকা ঘর রাখা হয়েছে। নিজে পূরণ করে মিলিয়ে নিন।';
+LT_SAMPLE_NOTE.draft = 'খসড়া ছক: এই ধরনের জারি করা নমুনা এখনো পাওয়া যায়নি; সরকারি পত্রের প্রচলিত ভাষায় সাজানো। অস্পষ্ট অংশ ফাঁকা বা বদলানো যায়; আসল নমুনা পেলে মিলিয়ে ঠিক করা হবে।';
 LT_SAMPLE_NOTE.dnote = 'ডি-নথিতে এই ধরনের শুধু নোটাংশ পাওয়া গেছে, জারি করা পত্র পাওয়া যায়নি। তাই নোটের ভাষা থেকে পত্র সাজানো; দপ্তরের জারি করা পত্রের সাথে মিলিয়ে নিন।';
 
 /* ---------- ডি-নথির সাধারণ লাইন ---------- */
@@ -5248,16 +5448,178 @@ var X86_SCH = X86_send({
   }
 });
 
+/* ---------- ৯.০ (৫৭): হজ্জ ও ওমরাহ এক পত্রে; শুরুতে বাছাই ---------- */
+function X86_hajjUmrah() {
+  var id = 'lv-abroad-hu', H = X86_abroad(id, '', 'hajj'), U = X86_abroad(id, '', 'umrah');
+  var pick = function (v) { return v.which === 'ওমরাহ' ? U : H; };
+  var seen = {}, F = [{ k: 'which', label: 'কোনটির জন্য (চাপলে বিষয়, মূল লেখা ও নোট সেই অনুযায়ী বদলাবে)', t: 'btns', opts: ['হজ্জ', 'ওমরাহ'], def: 'হজ্জ' }];
+  H.fields.concat(U.fields).forEach(function (f) {
+    if (seen[f.k]) return; seen[f.k] = 1;
+    var inH = H.fields.some(function (x) { return x.k === f.k; }), inU = U.fields.some(function (x) { return x.k === f.k; });
+    var g = Object.assign({}, f);
+    if (inH && !inU) g.showIf = function (v) { return v.which !== 'ওমরাহ'; };
+    if (inU && !inH) g.showIf = function (v) { return v.which === 'ওমরাহ'; };
+    if (g.k === 'recipient') g.def = X86_MIN_REC;
+    F.push(g);
+  });
+  return Object.assign({}, H, {
+    id: id, name: 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (হজ্জ/ওমরাহ)', sample: 'dnothi', fields: F,
+    build: function (v) { return pick(v).build.call(pick(v), v); },
+    note: function (v, L, m) { return pick(v).note.call(pick(v), v, L, m); }
+  });
+}
+/* ---------- ৯.০ (৬৩-ক): চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ (আপনার পাঠানো দুই জারি করা নমুনা অনুযায়ী) ---------- */
+var X90_RESIGN = X86_send({
+  id: 'st-resign', name: 'চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ', sample: true, noCopyMemo: true, sign2: '', sign2SameName: false,
+  copyHeading: 'অবগতির জন্য অনুলিপিঃ', copyHeadingBold: true, copySuf: 'none', copyNoNum: true, fields: [
+    { k: 'off', label: 'কর্মকর্তা (নাম, পদবি, কর্মস্থল)', t: 'officer' },
+    { k: 'curBatch', label: 'বর্তমান ক্যাডারে যে বিসিএস-এ নিয়োগ (যেমন: ৪৪তম)', t: 'text', def: '' },
+    { k: 'curCadre', label: 'বর্তমান ক্যাডার', t: 'text', def: 'বিসিএস (পশুসম্পদ)' },
+    { k: 'joinDate', label: 'অধিদপ্তরে যোগদানের তারিখ', t: 'date' },
+    { k: 'newBatch', label: 'যে বিসিএস পরীক্ষায় উত্তীর্ণ (যেমন: ৪৫তম)', t: 'text', def: '' },
+    { k: 'newCadre', label: 'নতুন ক্যাডার', t: 'text', list: ['বিসিএস (প্রশাসন)', 'বিসিএস (পুলিশ)', 'বিসিএস (পররাষ্ট্র বিষয়ক)', 'বিসিএস (কর)', 'বিসিএস (শুল্ক ও আবগারি)'], def: 'বিসিএস (প্রশাসন)' },
+    { k: 'newPost', label: 'নতুন পদ', t: 'text', list: ['সহকারী কমিশনার', 'সহকারী পুলিশ সুপার', 'সহকারী সচিব'], def: 'সহকারী কমিশনার' },
+    { k: 'viva', label: 'মৌখিক পরীক্ষার বাক্য ("…অধিদপ্তরে যোগদানের পূর্বেই …বিসিএস এর মৌখিক পরীক্ষায় অংশগ্রহণ করেছেন।")', t: 'select', opts: X86_YN, def: 'হ্যাঁ' },
+    { k: 'effDate', label: 'যে তারিখ অপরাহ্ণে অব্যাহতি চেয়েছেন', t: 'date' },
+    { k: 'keep', label: '"চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক" কথাটি (একটি নমুনায় আছে, অন্যটিতে নেই)', t: 'select', opts: X86_YN, def: 'না' },
+    { k: 'subject', label: 'বিষয় (ফাঁকা রাখলে নিজে বসবে)', t: 'text', def: '' },
+    { k: 'recipient', label: 'প্রাপক (স্বাক্ষরের নিচে বাঁ পাশে বসবে)', t: 'lines', def: 'সচিব\nমৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়,\nবাংলাদেশ সচিবালয়, ঢাকা।' },
+    { k: 'attach', label: 'সংযুক্তি', t: 'text', def: 'বর্ণনামতে ১ (এক) সেট।' }],
+  tokens: function (v) { var o = v.off || {}; return { 'কর্মকর্তা': [[o.name, o.desig].concat(String(o.office || '').split(/\n|,\s*(?=[^,]*$)/)).map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n').replace(/[।.]?\s*$/, '।')] }; },
+  paras: function (v) {
+    var o = v.off || {}, who = X86_who(o), name = LT_v(o.name), post = LT_v(o.desig);
+    var nb = LT_v(v.newBatch, '........'), nc = LT_v(v.newCadre), np = LT_v(v.newPost);
+    var keep = X86_on(v.keep) ? 'চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক ' : '';
+    var p1 = 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ' + who + ' ' + LT_v(v.curBatch, '........') + ' ' + LT_v(v.curCadre) + ' ক্যাডারে নিয়োগ প্রাপ্ত হয়ে ' + LT_d(v.joinDate) +
+      ' তারিখ অধিদপ্তরে যোগদান করেন (কপি সংযুক্ত)। বর্ণিত কর্মকর্তা বাংলাদেশ সরকারি কর্ম কমিশন কর্তৃক গৃহীত ' + nb + ' বিসিএস পরীক্ষায় চূড়ান্তভাবে উত্তীর্ণ হয়ে ' + nc + ' ক্যাডারে “' + np + '” পদে সুপারিশপ্রাপ্ত হয়েছেন।' +
+      (X86_on(v.viva) ? ' সংশ্লিষ্ট কর্মকর্তা প্রাণিসম্পদ অধিদপ্তরে যোগদানের পূর্বেই ' + nb + ' বিসিএস এর মৌখিক পরীক্ষায় অংশগ্রহণ করেছেন।' : '');
+    var p2 = 'উল্লেখ্য, বর্ণিত কর্মকর্তা ' + nc + ' ক্যাডারে “' + np + '” পদে যোগদানের নিমিত্ত বর্তমান চাকরি ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + post + ' পদ থেকে অব্যাহতি প্রদানের জন্য যথাযথ কর্তৃপক্ষের মাধ্যমে আবেদন করেছেন (আবেদনপত্র সংযুক্ত)।';
+    var p3 = 'এমতাবস্থায়, ' + name + ', ' + post + '-কে ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + (keep ? keep + 'চাকরি হতে' : 'বর্তমান চাকুরি থেকে') + ' অব্যাহতি প্রদানের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য তাঁর আবেদনপত্র সংযুক্ত করে প্রেরণ করা হলো।';
+    var subj = String(v.subject || '').trim() || who + ' এর ' + keep + 'চাকরি হতে অব্যাহতি প্রদানের আবেদন প্রেরণ প্রসঙ্গে।';
+    return { p1: p1, p2: p2, p3: p3, subj: subj };
+  },
+  build: function (v) {
+    var X = this.paras(v), b = [{ t: 'para', text: X.p1 }, { t: 'para', text: X.p2 }, { t: 'para', text: X.p3 }];
+    if (String(v.attach || '').trim()) b.push({ t: 'para', noIndent: true, text: 'সংযুক্তি- ' + v.attach.trim() });
+    return { recipient: LT_lines(v.recipient), recipientAfter: true, recipientNoLabel: true, subject: X.subj, subjectPlain: true, blocks: b };
+  },
+  note: function (v, L, m) { var X = this.paras(v); return { subject: X.subj, paras: [X86_noteStart(m) + ' ' + X86_toNote(X.p1), X86_toNote(X.p2), X86_toNote(X.p3)] }; }
+});
+
+/* ---------- ৯.০ (৬৪, নমুনা অনুযায়ী): বিমানবন্দরে ভিআইপি লাউঞ্জ ব্যবহার ও প্রটোকল পাশ ---------- */
+var X90_AIRPORTS = [['হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর', 'ঢাকা'], ['শাহ আমানত আন্তর্জাতিক বিমানবন্দর', 'চট্টগ্রাম'], ['ওসমানী আন্তর্জাতিক বিমানবন্দর', 'সিলেট'],
+  ['কক্সবাজার বিমানবন্দর', 'কক্সবাজার'], ['সৈয়দপুর বিমানবন্দর', 'নীলফামারী'], ['যশোর বিমানবন্দর', 'যশোর'], ['শাহ মখদুম বিমানবন্দর', 'রাজশাহী'], ['বরিশাল বিমানবন্দর', 'বরিশাল']];
+function X90_airport(v) {
+  var a = String(v.airport || '').trim() || X90_AIRPORTS[0][0];
+  var hit = X90_AIRPORTS.filter(function (x) { return x[0] === a; })[0];
+  return { name: a, city: String(v.city || '').trim() || (hit ? hit[1] : '') };
+}
+function X90_who(v) {
+  if (v.traveller !== 'অন্য কর্মকর্তা') return { full: 'প্রাণিসম্পদ অধিদপ্তরের মহাপরিচালক জনাব ' + TO_DG_NAME, short: 'প্রাণিসম্পদ অধিদপ্তরের মহাপরিচালক', hon: 'মহাপরিচালক মহোদয়', gen: 'মহাপরিচালক মহোদয়ের' };
+  var nm = String(v.tName || '').trim(), ds = String(v.tDesig || '').trim(), of = String(v.tOffice || '').trim() || 'প্রাণিসম্পদ অধিদপ্তর';
+  var head = LT_gen(of) + ' ' + LT_v(ds);
+  return { full: head + ' ' + LT_v(nm), short: head, hon: LT_v(ds) + ' মহোদয়', gen: LT_v(ds) + ' মহোদয়ের' };
+}
+function X90_loc(w) { w = String(w || '').trim(); return /র$/.test(w) ? w + 'ে' : w + '-এ'; }
+function X90_person(r) { return [r[1], r[0]].map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(' '); }
+function X90_legs(v, dir) {
+  var on = v.dir || 'যাত্রা ও ফেরা';
+  if (dir === 'যাত্রা' && on === 'শুধু ফেরা') return [];
+  if (dir === 'ফেরা' && on === 'শুধু যাত্রা') return [];
+  return LT_rowsFilled(v.flights).filter(function (r) { return String(r[0] || '').trim() === dir && r.slice(1).some(function (x) { return String(x || '').trim(); }); });
+}
+function X90_leg(r, first) {
+  var d = isoToDate(r[1]), al = String(r[4] || '').trim(), no = String(r[5] || '').trim(), rt = String(r[6] || '').trim(), tm = String(r[3] || '').trim();
+  return (first ? 'আগামী ' : '') + (d ? LT_dLong(r[1]) + ' খ্রি: তারিখ ' + LT_WEEKDAYS[d.getDay()] + ' ' : '........ তারিখ ') + (tm ? tm + ' ঘটিকায় ' : '') +
+    (rt ? rt + ' রুটে ' : '') + (al ? al + '-এর ' : '') + (no ? 'Flight # ' + no + ' ' : '') + 'ফ্লাইটযোগে';
+}
+var X90_VIP = X86_send({
+  id: 'tr-vip', name: 'বিমানবন্দরে ভিআইপি লাউঞ্জ ব্যবহার ও প্রটোকল পাশ', sample: true, sendNote: true, noCopyMemo: true, sign2: '', sign2SameName: false,
+  signName: 'ডাঃ মোঃ তারেক হোসেন', signDesig: 'উপপরিচালক, প্রশাসন', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, বাংলাদেশ, ঢাকা।\nমোবাইলঃ ............',
+  copyHeading: 'অবগতির জন্য অনুলিপি:', copyHeadingBold: true, copySuf: 'none', infoHeading: 'সদয় অবগতির জন্য অনুলিপি:', info: [LT_C.secInfo],
+  copies: ['{প্রটোকল কর্মকর্তা}', '{সফরসঙ্গী}', 'অফিস কপি।'],
+  fields: [
+    { k: 'scope', label: 'ভ্রমণ', t: 'btns', opts: ['অভ্যন্তরীণ', 'আন্তর্জাতিক'], def: 'অভ্যন্তরীণ' },
+    { k: 'dir', label: 'এই বিমানবন্দর দিয়ে', t: 'btns', opts: ['যাত্রা ও ফেরা', 'শুধু যাত্রা', 'শুধু ফেরা'], def: 'যাত্রা ও ফেরা' },
+    { k: 'traveller', label: 'যিনি ভ্রমণ করবেন', t: 'btns', opts: ['মহাপরিচালক', 'অন্য কর্মকর্তা'], def: 'মহাপরিচালক' },
+    { k: 'tName', label: 'কর্মকর্তার নাম', t: 'text', def: '', showIf: function (v) { return v.traveller === 'অন্য কর্মকর্তা'; } },
+    { k: 'tDesig', label: 'পদবি (যেমন: পরিচালক, প্রশাসন)', t: 'text', def: '', showIf: function (v) { return v.traveller === 'অন্য কর্মকর্তা'; } },
+    { k: 'tOffice', label: 'দপ্তর (ফাঁকা রাখলে "প্রাণিসম্পদ অধিদপ্তর")', t: 'text', def: '', showIf: function (v) { return v.traveller === 'অন্য কর্মকর্তা'; } },
+    { k: 'airport', label: 'বিমানবন্দর (তালিকা থেকে বাছুন বা লিখুন)', t: 'text', list: X90_AIRPORTS.map(function (a) { return a[0]; }), def: X90_AIRPORTS[0][0] },
+    { k: 'city', label: 'বিমানবন্দরের শহর (ফাঁকা রাখলে তালিকা থেকে নিজে বসবে)', t: 'text', def: '' },
+    { k: 'dest', label: 'গন্তব্য (ঐচ্ছিক; যেমন: সিলেট, থাইল্যান্ডের ব্যাংকক)', t: 'text', def: '', showIf: function (v) { return v.scope !== 'আন্তর্জাতিক'; } },
+    { k: 'country', label: 'যে দেশ/শহরে যাবেন (যেমন: থাইল্যান্ডের ব্যাংকক)', t: 'text', def: '', showIf: function (v) { return v.scope === 'আন্তর্জাতিক'; } },
+    { k: 'purpose', label: 'উদ্দেশ্য (যেমন: হবিগঞ্জ কৃষি বিশ্ববিদ্যালয়ের ৬ষ্ঠ প্রতিষ্ঠা বার্ষিকী অনুষ্ঠানে যোগদান; "-এর উদ্দেশ্যে" ও "শেষে" নিজে বসবে)', t: 'text', def: '' },
+    { k: 'flights', label: 'ফ্লাইট (প্রতি ফ্লাইট আলাদা সারি; সংযোগ ফ্লাইট থাকলে আরও সারি যোগ করুন; "দিক" বোতামে যাত্রা/ফেরা)', t: 'rows', addLabel: '+ আরও ফ্লাইট যোগ করুন',
+      cols: [{ h: 'দিক', opts: ['যাত্রা', 'ফেরা'], noFree: true, cw: '8.5em' }, { h: 'তারিখ', inp: 'date', cw: '9.5em' }, { h: 'বার', inp: 'weekday', cw: '8.5em' }, { h: 'সময় (যেমন: সকাল ০৭:১৫)', cw: '8em' }, { h: 'এয়ারলাইন্স' }, { h: 'ফ্লাইট নম্বর', cw: '7em' }, { h: 'রুট (ঐচ্ছিক)' }],
+      def: [['যাত্রা', '', '', '', '', '', ''], ['ফেরা', '', '', '', '', '', '']] },
+    { k: 'comp', label: 'সফরসঙ্গী (ঐচ্ছিক; প্রতিজন আলাদা সারি; লাউঞ্জ ব্যবহারের অনুরোধে ও অনুলিপিতে বসবে)', t: 'rows', order: true, addLabel: '+ আরও সফরসঙ্গী যোগ করুন', cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি' }, { h: 'দপ্তর/ঠিকানা' }], def: [['', '', '']] },
+    { k: 'prot', label: 'প্রটোকলের দায়িত্বে কর্মকর্তা (ঐচ্ছিক; প্রতিজন আলাদা সারি; প্রটোকল পাশ এঁদের অনুকূলে)', t: 'rows', order: true, addLabel: '+ আরও প্রটোকল কর্মকর্তা যোগ করুন', cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি (যেমন: প্রাণিসম্পদ কোয়ারেন্টাইন অফিসার)' }, { h: 'দপ্তর/ঠিকানা (অনুলিপির জন্য)' }], def: [['', '', '']] },
+    { k: 'lounge', label: 'লাউঞ্জ', t: 'text', list: ['ভিআইপি লাউঞ্জ', 'সিআইপি লাউঞ্জ'], def: 'ভিআইপি লাউঞ্জ' },
+    { k: 'subject', label: 'বিষয় (ফাঁকা রাখলে নিজে বসবে)', t: 'text', def: '' },
+    { k: 'recipient', label: 'প্রাপক (ফাঁকা রাখলে "নির্বাহী পরিচালক, {বিমানবন্দর}" বসবে; অন্য বিমানবন্দরে প্রধানের পদবি মিলিয়ে নিন)', t: 'lines', def: '' },
+    { k: 'attach', label: 'সংযুক্তি', t: 'text', list: ['সরকারি আদেশ এবং টিকেটের কপি।', 'সরকারি আদেশ (জি.ও.) এবং টিকেটের কপি।'], def: 'সরকারি আদেশ এবং টিকেটের কপি।' }],
+  onField: function (v, k) {
+    if (k !== 'dir') return false;
+    var F = v.flights = Array.isArray(v.flights) ? v.flights : [];
+    var need = v.dir === 'শুধু যাত্রা' ? ['যাত্রা'] : v.dir === 'শুধু ফেরা' ? ['ফেরা'] : ['যাত্রা', 'ফেরা'];
+    F = v.flights = F.filter(function (r) { return need.indexOf(r[0]) >= 0 || r.slice(1).some(function (x) { return String(x || '').trim(); }); });
+    need.forEach(function (d) { if (!F.some(function (r) { return r[0] === d; })) F.push([d, '', '', '', '', '', '']); });
+    return true;
+  },
+  tokens: function (v) {
+    var line = function (r) { return r.slice(0, 3).map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(', ').replace(/[।.]?\s*$/, '।'); };
+    return { 'প্রটোকল কর্মকর্তা': LT_rowsFilled(v.prot).map(line), 'সফরসঙ্গী': LT_rowsFilled(v.comp).map(line) };
+  },
+  paras: function (v) {
+    var W = X90_who(v), A = X90_airport(v), ap = A.name, intl = v.scope === 'আন্তর্জাতিক';
+    var out = X90_legs(v, 'যাত্রা'), back = X90_legs(v, 'ফেরা');
+    var where = String((intl ? v.country : v.dest) || '').trim();
+    var pur = String(v.purpose || '').trim().replace(/\s*(এর|-এর)?\s*উদ্দেশ্যে$/, '');
+    var conn = function (legs) { return legs.length ? ' (সংযোগ ফ্লাইট: ' + legs.map(function (r) { return X90_leg(r, false).replace(/ফ্লাইটযোগে$/, 'ফ্লাইট'); }).join('; ') + ')' : ''; };
+    var s1 = '', s2 = '';
+    if (out.length) {
+      var goal = (pur ? LT_gen(pur) + ' উদ্দেশ্যে ' : '') + (where ? where + (pur ? ' গমনের জন্য ' : ' এর উদ্দেশ্যে ') : (pur ? '' : (intl ? 'বিদেশ সফরের উদ্দেশ্যে ' : 'সরকারি সফরের উদ্দেশ্যে ')));
+      s1 = X90_leg(out[0], true) + ' ' + goal + ap + ' ত্যাগ করবেন' + conn(out.slice(1));
+    }
+    if (back.length) {
+      var lastL = back[back.length - 1];
+      var endW = out.length ? 'প্রোগ্রাম শেষে' : (pur ? pur + ' শেষে' : (intl ? 'বিদেশ সফর শেষে' : 'সরকারি সফর শেষে'));
+      s2 = endW + ' ' + X90_leg(lastL, true) + ' ' + (where && !out.length ? where + ' হতে ' : '') + (intl ? 'দেশে প্রত্যাবর্তনপূর্বক ' : '') + X90_loc(ap) + ' আগমন করবেন' + conn(back.slice(0, -1));
+    }
+    var p1 = 'উপর্যুক্ত বিষয়ের আলোকে জানানো যাচ্ছে যে, ' + W.full + ' ' + (s1 && s2 ? s1 + ' এবং ' + s2 : (s1 || s2 || '........ ' + ap + ' ব্যবহার করবেন')) + '।';
+    var C = LT_rowsFilled(v.comp).map(X90_person).filter(Boolean), P = LT_rowsFilled(v.prot);
+    var protRole = P.map(function (r) { return String(r[1] || '').trim() || String(r[0] || '').trim(); }).filter(Boolean);
+    var protName = P.map(function (r) { return [String(r[1] || '').trim(), String(r[0] || '').trim()].filter(Boolean).join(' '); }).filter(Boolean);
+    var many = C.length > 1 ? 'কর্মকর্তাগণ' : 'কর্মকর্তা';
+    var p2 = 'উল্লিখিত তারিখ ও সময়ে ' + W.short + ' ' + X90_loc(ap) + ' উপস্থিত থাকবেন' +
+      (C.length ? '; তাঁর সাথে সফরসঙ্গী হিসেবে ' + LT_joinOr(C) + ' থাকবেন' : '') +
+      (protRole.length ? ' এবং ' + LT_gen(ap) + ' ' + LT_joinOr(protRole) + ' উপস্থিত থেকে প্রটোকলের দায়িত্ব পালন করবেন' : '') + '।';
+    var lg = String(v.lounge || '').trim() || 'ভিআইপি লাউঞ্জ';
+    var p3 = 'এমতাবস্থায়, ' + W.hon + (C.length ? ' ও তাঁর সফরসঙ্গী ' + many : '') + ' উক্ত তারিখ ও সময়ে বিমানবন্দরের ' + lg + ' ' +
+      (protName.length ? 'ব্যবহার এবং ' + LT_gen(ap) + ' ' + LT_joinOr(protName) + ' এর অনুকূলে প্রটোকল পাশ জারীর' : 'ব্যবহারের') + ' প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য অনুরোধ করা হলো।';
+    var subj = String(v.subject || '').trim() || X90_loc(ap) + ' ' + lg + ' ব্যবহার' + (protName.length ? ' ও প্রটোকল পাশ জারী' : '') + ' প্রসঙ্গে।';
+    return { p1: p1, p2: p2, p3: p3, subj: subj, ap: A };
+  },
+  build: function (v) {
+    var X = this.paras(v), b = [{ t: 'para', text: X.p1 }, LT_paraN(2, X.p2), { t: 'para', text: X.p3 }];
+    if (String(v.attach || '').trim()) b.push({ t: 'para', noIndent: false, text: 'সংযুক্তিঃ ' + v.attach.trim() });
+    var rec = String(v.recipient || '').trim() ? LT_lines(v.recipient) : ['নির্বাহী পরিচালক', X.ap.name + (X.ap.city ? ', ' + X.ap.city : '') + '।'];
+    return { recipient: rec, recipientAfter: true, recipientNoLabel: true, subject: X.subj, subjectPlain: true, blocks: b };
+  },
+  note: function (v, L, m) { var X = this.paras(v); return { subject: X.subj, paras: [X86_noteStart(m) + ' ' + X86_toNote(X.p1), X86_toNote(X.p2), X86_toNote(X.p3)] }; }
+});
+(function () { var tt = LT_TYPES.filter(function (t) { return t.id === 'tour'; })[0]; if (tt) tt.subs.push(X90_VIP); })();
+
 /* ---------- নতুন গ্রুপ বসানো: "অফিস আদেশ"-এর পরে ---------- */
 (function () {
   var at = LT_TYPES.findIndex(function (t) { return t.id === 'office'; }) + 1;
   LT_TYPES.splice(at, 0,
     { id: 'leave', name: 'ছুটি, পিআরএল ও পেনশন', desc: 'বহিঃবাংলাদেশ ছুটি (সাধারণ, হজ্জ, ওমরাহ), শ্রান্তি-বিনোদন, মাতৃত্বকালীন ও অর্জিত ছুটি, পিআরএল ও লাম্প এমাউন্ট, পেনশন, মামলা নেই প্রত্যয়ন (ডি-নথির নমুনা থেকে)', subs: [
       X86_abroad('lv-abroad-gen', 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (সাধারণ)', 'gen'),
-      X86_abroad('lv-abroad-hajj', 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (হজ্জ)', 'hajj'),
-      X86_abroad('lv-abroad-umrah', 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (ওমরাহ)', 'umrah'),
+      X86_hajjUmrah(),
       X86_RNR, X86_MAT, X86_EARN, X86_PRL, X86_PEN, X86_NOCASE] },
-    { id: 'study', name: 'উচ্চশিক্ষা ও বৃত্তি', desc: 'বিদেশি বৃত্তি/উচ্চশিক্ষার আবেদন মন্ত্রণালয়ে প্রেরণ (ডি-নথির নমুনা থেকে)', subs: [X86_SCH] });
+    { id: 'study', name: 'উচ্চশিক্ষা ও চাকরি হতে অব্যাহতি', desc: 'বিদেশি বৃত্তি/উচ্চশিক্ষার আবেদন ও চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ', subs: [X86_SCH, X90_RESIGN] });
 })();
 
 /* ---------- ৪৪: আয়ন-ব্যয়ন (একজন, নিজ কর্মস্থল) ডি-নথির ভাষায় ---------- */
@@ -5284,7 +5646,8 @@ var X86_SCH = X86_send({
 
 /* ---------- ৪৬: ডি-নথির স্মারক কাঠামো ---------- */
 var X86_MEMO = {
-  'lv-abroad-gen': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-hajj': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-umrah': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.',
+  'st-resign': '৩৩.০১.০০০০.১০১.১৮.৯৪২.২৬-', 'tr-vip': '৩৩.০১.০০০০.০০০.১০১.৯৯.০০০৩(৪).২৪-',
+  'lv-abroad-gen': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-hajj': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-hu': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-umrah': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.',
   'lv-rnr': '৩৩.০১.০০০০.০০০.১০১.০৮.০১০১.১৭.', 'lv-maternity': '৩৩.০১.০০০০.০০০.১০১.০৮.০০০৫.২২.', 'lv-earned': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.২৫.',
   'lv-prl': '৩৩.০১.০০০০.০০০.১০১.১৩.০০৯৪.১৭.', 'lv-nocase': '৩৩.০১.০০০০.০০০.১০১.১৩.০০৯৪.১৭.', 'lv-pension': '৩৩.০১.০০০০.০০০.১০১.১৩.০৮৩৪.২২.',
   'st-scholar': '৩৩.০১.০০০০.০০০.১০১.১৯.০৭৬৮.২৫.',
@@ -5646,7 +6009,7 @@ function AU_renderHero() {
   types.forEach(function (t) { subs += t.id === 'transfer' ? 1 : t.subs.filter(function (s) { return AU_okSub(t.id, s.id); }).length; });
   var made = (DB.history || []).filter(function (x) { return !x.undone; }).length;
   $('#heroStat').innerHTML = '<div><b>' + bn(types.length) + '</b>পত্রের ধরন</div><div><b>' + bn(subs) + '</b>উপধরন</div>' +
-    (AU_isAdmin() ? '<div><b>' + bn(made) + '</b>চূড়ান্ত বদলি আদেশ</div>' : '');
+    '';   /* ৯.০: "চূড়ান্ত বদলি আদেশ" সংখ্যা বাদ */
 }
 
 /* ---------- ট্যাব দেখানো/লুকানো ---------- */
