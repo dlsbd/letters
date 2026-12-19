@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -457,6 +457,95 @@ input[type=checkbox] { -webkit-appearance:none; appearance:none; width:22px; hei
 input[type=checkbox]:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4 6.6 11.3 12.5 4.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat, linear-gradient(160deg,#6b86ff,#4f6ef7) !important; border-color:#4f6ef7; box-shadow: 0 3px 8px rgba(79,110,247,.35); }
 input[type=checkbox]:focus-visible { outline:3px solid rgba(79,110,247,.45); outline-offset:2px; }
 input[type=checkbox]:disabled { opacity:.5; cursor:default; }
+/* ---------- ১.১.১: ভেতরের পাতা: প্রতিটি অংশ আলাদা রঙের, শিরোনামের ডান থেকে মাঝ পর্যন্ত লতাপাতার নকশা ---------- */
+.card:nth-child(7n+1), .grp-item:nth-child(7n+1) { --c:#2f8ff0; }
+.card:nth-child(7n+2), .grp-item:nth-child(7n+2) { --c:#16a3a8; }
+.card:nth-child(7n+3), .grp-item:nth-child(7n+3) { --c:#7c5cd6; }
+.card:nth-child(7n+4), .grp-item:nth-child(7n+4) { --c:#e07b39; }
+.card:nth-child(7n+5), .grp-item:nth-child(7n+5) { --c:#2a4d93; }
+.card:nth-child(7n+6), .grp-item:nth-child(7n+6) { --c:#0f8a63; }
+.card:nth-child(7n+7), .grp-item:nth-child(7n+7) { --c:#c2417a; }
+.card { border:1px solid color-mix(in srgb, var(--c, var(--acc)) 30%, #fff) !important; border-radius:16px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c, var(--acc)) 9%, #fff), rgba(255,255,255,.82)) !important;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c, var(--acc)) 28%, transparent), 0 12px 24px rgba(15,23,42,.10) !important; position:relative; }
+.card > h2:first-child { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 34' preserveAspectRatio='xMaxYMid meet'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='white' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='white'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='360' height='34' fill='url(%2523f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%2523m)' opacity='.85'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M360 17 Q345 9 330 17 Q315 25 300 17 Q285 9 270 17 Q255 25 240 17 Q225 9 210 17 Q195 25 180 17 Q165 9 150 17 Q135 25 120 17 Q105 9 90 17 Q75 25 60 17 Q45 9 30 17 Q15 25 0 17'/%3E%3Cpath d='M345 17 C343 4 331 4 333 12' /%3E%3Cpath d='M315 17 C313 30 301 30 303 22' /%3E%3Cpath d='M285 17 C283 4 271 4 273 12' /%3E%3Cpath d='M255 17 C253 30 241 30 243 22' /%3E%3Cpath d='M225 17 C223 4 211 4 213 12' /%3E%3Cpath d='M195 17 C193 30 181 30 183 22' /%3E%3Cpath d='M165 17 C163 4 151 4 153 12' /%3E%3Cpath d='M135 17 C133 30 121 30 123 22' /%3E%3Cpath d='M105 17 C103 4 91 4 93 12' /%3E%3Cpath d='M75 17 C73 30 61 30 63 22' /%3E%3Cpath d='M45 17 C43 4 31 4 33 12' /%3E%3C/g%3E%3Cpath d='M351 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M321 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M291 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M261 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M231 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M201 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M171 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M141 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M111 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M81 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M51 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cg transform='translate(333 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(273 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(213 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(153 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(93 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(33 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right center / min(56%, 460px) 100% no-repeat,
+  linear-gradient(90deg, color-mix(in srgb, var(--c, var(--acc)) 82%, #000), var(--c, var(--acc)) 55%, color-mix(in srgb, var(--c, var(--acc)) 72%, #fff)) !important;
+  border-radius:15px 15px 0 0 !important; padding:10px 14px !important; text-shadow:0 1px 2px rgba(0,0,0,.25); }
+.card:not(:has(> h2:first-child))::before { content:""; position:absolute; top:2px; right:10px; width:min(52%, 420px); height:24px; pointer-events:none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 34' preserveAspectRatio='xMaxYMid meet'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='white' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='white'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='360' height='34' fill='url(%2523f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%2523m)' opacity='.75'%3E%3Cg fill='none' stroke='%25230d9488' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M360 17 Q345 9 330 17 Q315 25 300 17 Q285 9 270 17 Q255 25 240 17 Q225 9 210 17 Q195 25 180 17 Q165 9 150 17 Q135 25 120 17 Q105 9 90 17 Q75 25 60 17 Q45 9 30 17 Q15 25 0 17'/%3E%3Cpath d='M345 17 C343 4 331 4 333 12' /%3E%3Cpath d='M315 17 C313 30 301 30 303 22' /%3E%3Cpath d='M285 17 C283 4 271 4 273 12' /%3E%3Cpath d='M255 17 C253 30 241 30 243 22' /%3E%3Cpath d='M225 17 C223 4 211 4 213 12' /%3E%3Cpath d='M195 17 C193 30 181 30 183 22' /%3E%3Cpath d='M165 17 C163 4 151 4 153 12' /%3E%3Cpath d='M135 17 C133 30 121 30 123 22' /%3E%3Cpath d='M105 17 C103 4 91 4 93 12' /%3E%3Cpath d='M75 17 C73 30 61 30 63 22' /%3E%3Cpath d='M45 17 C43 4 31 4 33 12' /%3E%3C/g%3E%3Cpath d='M351 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M321 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M291 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M261 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M231 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M201 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M171 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M141 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M111 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M81 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M51 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cg transform='translate(333 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(273 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(213 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(153 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(93 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(33 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right center / contain no-repeat; }
+.card fieldset { border-left-color: var(--c, var(--acc)) !important; background: color-mix(in srgb, var(--c, var(--acc)) 5%, #fff) !important; }
+.card fieldset legend { background: var(--c, var(--acc)) !important; }
+.card button.primary { background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--acc)) 75%, #fff), var(--c, var(--acc))) !important; border-color: transparent !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--c, var(--acc)) 60%, #000), 0 6px 12px rgba(15,23,42,.15) !important; color:#fff !important; }
+.grp-item { position:relative; border:1px solid color-mix(in srgb, var(--c) 30%, #fff) !important; border-left:6px solid var(--c) !important; border-radius:16px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 34' preserveAspectRatio='xMaxYMid meet'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='white' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='white'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='360' height='34' fill='url(%2523f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%2523m)' opacity='.75'%3E%3Cg fill='none' stroke='%25230d9488' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M360 17 Q345 9 330 17 Q315 25 300 17 Q285 9 270 17 Q255 25 240 17 Q225 9 210 17 Q195 25 180 17 Q165 9 150 17 Q135 25 120 17 Q105 9 90 17 Q75 25 60 17 Q45 9 30 17 Q15 25 0 17'/%3E%3Cpath d='M345 17 C343 4 331 4 333 12' /%3E%3Cpath d='M315 17 C313 30 301 30 303 22' /%3E%3Cpath d='M285 17 C283 4 271 4 273 12' /%3E%3Cpath d='M255 17 C253 30 241 30 243 22' /%3E%3Cpath d='M225 17 C223 4 211 4 213 12' /%3E%3Cpath d='M195 17 C193 30 181 30 183 22' /%3E%3Cpath d='M165 17 C163 4 151 4 153 12' /%3E%3Cpath d='M135 17 C133 30 121 30 123 22' /%3E%3Cpath d='M105 17 C103 4 91 4 93 12' /%3E%3Cpath d='M75 17 C73 30 61 30 63 22' /%3E%3Cpath d='M45 17 C43 4 31 4 33 12' /%3E%3C/g%3E%3Cpath d='M351 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M321 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M291 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M261 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M231 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M201 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M171 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M141 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M111 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cpath d='M81 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%252386efac'/%3E%3Cpath d='M51 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%252386efac'/%3E%3Cg transform='translate(333 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(273 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(213 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(153 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(93 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(33 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 12px top 2px / min(40%, 300px) 20px no-repeat, linear-gradient(120deg, color-mix(in srgb, var(--c) 12%, #fff), rgba(255,255,255,.85)) !important;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 30%, transparent), 0 10px 20px rgba(15,23,42,.10); padding-top:18px !important; }
+.grp-item .gi-name, .grp-item .gi-name b { color: color-mix(in srgb, var(--c) 70%, #000); }
+.gi-open { background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--acc)) 70%, #fff), var(--c, var(--acc))) !important; color:#fff !important; border:none !important;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c, var(--acc)) 60%, #000), 0 8px 14px rgba(15,23,42,.18) !important; text-shadow:0 1px 1px rgba(0,0,0,.25); }
+.gi-open:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c, var(--acc)) 60%, #000) !important; }
+/* ১.১.১: ড্যাশবোর্ড কার্ডে লেখা আইকনের ডানে একটু মাঝের দিকে, পত্রের সংখ্যা ডানে বোতামের মতো; ফরম/নমুনা বোতাম সেটিংসের নিচে */
+.dcard { padding:16px 48px 46px 78px !important; min-height:96px; align-items:center !important;
+  background-position: left top, right top, right 6px top 10px, 0 0 !important; background-size: 54px 54px, 54px 54px, auto 46%, auto !important; }
+.dcard .sc-n { top:-18px; left:14px; }
+.dcard .dc-t { display:block; position:relative; z-index:1; }
+.dcard .dc-t b { font-size:19px; line-height:1.35; }
+.dcard .dc-n { position:absolute; right:12px; bottom:10px; z-index:1; padding:4px 14px; border-radius:999px; font-size:15px; font-weight:bold;
+  background:rgba(255,255,255,.92); color: color-mix(in srgb, var(--c, #3b82f6) 80%, #000); box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 4px 10px rgba(15,23,42,.18); }
+@media (max-width:720px) { .dcard { padding:14px 10px 40px 54px !important; min-height:88px; } .dcard .dc-t b { font-size:16px; } .dcard .dc-n { font-size:13px; padding:3px 10px; right:8px; bottom:8px; } }
+.jumpbar { bottom:auto !important; top:76px; }
+/* ১.১.১: ড্যাশবোর্ডের শুভেচ্ছা অংশ: হাতের লেখার মতো শুভেচ্ছা, বাঁয়ে সময়, মাঝে বাংলা ও ইংরেজি তারিখ, ডানে বার */
+.hero { padding:22px 24px 20px !important; border-radius:22px !important; gap:14px 22px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 34' preserveAspectRatio='xMaxYMid meet'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='white' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='white'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='360' height='34' fill='url(%2523f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%2523m)' opacity='.85'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M360 17 Q345 9 330 17 Q315 25 300 17 Q285 9 270 17 Q255 25 240 17 Q225 9 210 17 Q195 25 180 17 Q165 9 150 17 Q135 25 120 17 Q105 9 90 17 Q75 25 60 17 Q45 9 30 17 Q15 25 0 17'/%3E%3Cpath d='M345 17 C343 4 331 4 333 12' /%3E%3Cpath d='M315 17 C313 30 301 30 303 22' /%3E%3Cpath d='M285 17 C283 4 271 4 273 12' /%3E%3Cpath d='M255 17 C253 30 241 30 243 22' /%3E%3Cpath d='M225 17 C223 4 211 4 213 12' /%3E%3Cpath d='M195 17 C193 30 181 30 183 22' /%3E%3Cpath d='M165 17 C163 4 151 4 153 12' /%3E%3Cpath d='M135 17 C133 30 121 30 123 22' /%3E%3Cpath d='M105 17 C103 4 91 4 93 12' /%3E%3Cpath d='M75 17 C73 30 61 30 63 22' /%3E%3Cpath d='M45 17 C43 4 31 4 33 12' /%3E%3C/g%3E%3Cpath d='M351 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M321 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M291 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M261 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M231 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M201 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M171 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M141 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M111 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cpath d='M81 17 q6 7 13 5 q-6 -5 -13 -5z' fill='%2523bbf7d0'/%3E%3Cpath d='M51 17 q6 -7 13 -5 q-6 5 -13 5z' fill='%2523bbf7d0'/%3E%3Cg transform='translate(333 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(273 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(213 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(153 12)'%3E%3Ccircle r='3.6' fill='%2523fdba74'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(93 12)'%3E%3Ccircle r='3.6' fill='%2523fca5a5'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3Cg transform='translate(33 12)'%3E%3Ccircle r='3.6' fill='%25237dd3fc'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 14px top 6px / min(46%, 420px) 30px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cg fill='none' stroke='white' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round'%3E %3Cpath d='M3 34 C3 14 14 3 34 3'/%3E%3Cpath d='M9 44 C7 24 24 9 44 7 C55 6 61 12 58 18 C55 24 46 21 49 15'/%3E %3Cpath d='M16 25 C22 25 27 20 27 13'/%3E%3Cpath d='M5 58 C12 51 14 44 12 38 C10 31 3 33 5 38'/%3E %3Cpath d='M28 44 C33 36 40 32 48 33'/%3E%3C/g%3E %3Cg fill='white' fill-opacity='.75'%3E%3Ccircle cx='27' cy='13' r='2.3'/%3E%3Ccircle cx='49' cy='15' r='1.7'/%3E%3Ccircle cx='48' cy='33' r='1.7'/%3E%3C/g%3E %3Cpath d='M33 28 q-5 7 -12 7 q7-1 12-7z' fill='%252386efac' fill-opacity='.85'/%3E%3Cpath d='M38 37 q2 7 -3 12 q1-7 3-12z' fill='%252386efac' fill-opacity='.8'/%3E %3Cg transform='translate(34 24)'%3E%3Ccircle r='4.2' fill='%2523fdba74'/%3E%3Ccircle r='1.6' fill='%2523fff7ed'/%3E%3C/g%3E %3Cg transform='translate(19 35)'%3E%3Ccircle r='3.2' fill='%25237dd3fc'/%3E%3Ccircle r='1.2' fill='white'/%3E%3C/g%3E %3Cg transform='translate(42 44)'%3E%3Ccircle r='2.4' fill='%2523fca5a5'/%3E%3Ccircle r='.9' fill='white'/%3E%3C/g%3E%3C/svg%3E") left top / 70px 70px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 104'%3E%3Cpath d='M26 6 L32 3.0 L38 6 L32 9.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M26 6 L32 9.0 L32 15.0 L26 12Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M32 9.0 L38 6 L38 12 L32 15.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M14 14 L20 11.0 L26 14 L20 17.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M14 14 L20 17.0 L20 23.0 L14 20Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M20 17.0 L26 14 L26 20 L20 23.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M26 22 L32 19.0 L38 22 L32 25.0Z' fill='white' fill-opacity='.7'/%3E%3Cpath d='M26 22 L32 25.0 L32 31.0 L26 28Z' fill='white' fill-opacity='0.39'/%3E%3Cpath d='M32 25.0 L38 22 L38 28 L32 31.0Z' fill='white' fill-opacity='0.56'/%3E%3Cpath d='M20 34 L25 31.5 L30 34 L25 36.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M20 34 L25 36.5 L25 41.5 L20 39Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M25 36.5 L30 34 L30 39 L25 41.5Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M28 42 L34 39.0 L40 42 L34 45.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M28 42 L34 45.0 L34 51.0 L28 48Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M34 45.0 L40 42 L40 48 L34 51.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M12 50 L16 48.0 L20 50 L16 52.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M12 50 L16 52.0 L16 56.0 L12 54Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M16 52.0 L20 50 L20 54 L16 56.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M24 58 L30 55.0 L36 58 L30 61.0Z' fill='%2523fde68a' fill-opacity='.85'/%3E%3Cpath d='M24 58 L30 61.0 L30 67.0 L24 64Z' fill='%2523fde68a' fill-opacity='0.47'/%3E%3Cpath d='M30 61.0 L36 58 L36 64 L30 67.0Z' fill='%2523fde68a' fill-opacity='0.68'/%3E%3Cpath d='M28 74 L34 71.0 L40 74 L34 77.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M28 74 L34 77.0 L34 83.0 L28 80Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M34 77.0 L40 74 L40 80 L34 83.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M16 80 L21 77.5 L26 80 L21 82.5Z' fill='white' fill-opacity='.7'/%3E%3Cpath d='M16 80 L21 82.5 L21 87.5 L16 85Z' fill='white' fill-opacity='0.39'/%3E%3Cpath d='M21 82.5 L26 80 L26 85 L21 87.5Z' fill='white' fill-opacity='0.56'/%3E%3Cpath d='M26 92 L32 89.0 L38 92 L32 95.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M26 92 L32 95.0 L32 101.0 L26 98Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M32 95.0 L38 92 L38 98 L32 101.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M6 30 L9 28.5 L12 30 L9 31.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M6 30 L9 31.5 L9 34.5 L6 33Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M9 31.5 L12 30 L12 33 L9 34.5Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M4 70 L6.5 68.75 L9.0 70 L6.5 71.25Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M4 70 L6.5 71.25 L6.5 73.75 L4 72.5Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M6.5 71.25 L9.0 70 L9.0 72.5 L6.5 73.75Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M10 96 L13 94.5 L16 96 L13 97.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M10 96 L13 97.5 L13 100.5 L10 99Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M13 97.5 L16 96 L16 99 L13 100.5Z' fill='white' fill-opacity='0.44'/%3E%3C/svg%3E") right 10px bottom 6px / auto 64% no-repeat,
+    radial-gradient(circle at 85% 120%, rgba(56,189,248,.55) 0, transparent 45%), radial-gradient(circle at 10% -20%, rgba(167,139,250,.55) 0, transparent 45%),
+    linear-gradient(120deg,#1e3a8a,#2563eb 55%,#0ea5e9) !important;
+  box-shadow: 0 6px 0 #1e3a8a, 0 18px 34px rgba(30,64,175,.28), inset 0 1px 0 rgba(255,255,255,.35) !important; }
+.hero .hg { flex:1 1 260px; position:relative; z-index:1; padding-left:22px; }
+.hero h2#heroHi { font-size:44px !important; line-height:1.15; font-style:italic; letter-spacing:.5px; transform:skewX(-6deg); display:inline-block;
+  background: linear-gradient(90deg,#fff7d6,#fde68a 40%,#fff 70%,#fbcfe8); -webkit-background-clip:text; background-clip:text; color:transparent !important;
+  text-shadow: 0 2px 14px rgba(253,230,138,.35); filter: drop-shadow(0 2px 1px rgba(0,0,0,.25)); }
+.hero .hg::after { content:""; display:block; width:min(260px,70%); height:14px; margin-top:-2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 14'%3E%3Cpath d='M2 9 C60 1 120 13 180 6 S240 4 258 8' fill='none' stroke='%23fde68a' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='258' cy='8' r='3' fill='%23fde68a'/%3E%3C/svg%3E") left center / contain no-repeat; }
+.hero .hsub { font-size:17px !important; opacity:.95; margin-top:4px; }
+.nclock { align-self:center; display:grid; grid-template-columns:auto auto auto; align-items:center; margin:2px 0 6px; border-radius:14px; overflow:hidden;
+  background: linear-gradient(120deg,#1e3a8a,#2563eb 60%,#0ea5e9); color:#fff; box-shadow: 0 3px 0 #1e3a8a, 0 8px 16px rgba(30,64,175,.25), inset 0 1px 0 rgba(255,255,255,.35); }
+.nclock > div { padding:4px 14px; text-align:center; display:flex; flex-direction:column; justify-content:center; line-height:1.15; }
+.nc-time b { font-size:21px; letter-spacing:.5px; font-variant-numeric: tabular-nums; min-width:5.2em; }
+.nc-time small { font-size:12px; opacity:.9; }
+.nc-dates { border-left:1px solid rgba(255,255,255,.55); border-right:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); }
+.nc-dates b { font-size:16px; color:#fde68a; font-weight:normal; border-bottom:1px solid rgba(255,255,255,.6); padding-bottom:2px; margin-bottom:2px; }
+.nc-dates span { font-size:15px; }
+.nc-day b { font-size:18px; }
+@media (max-width:720px) { .hero h2#heroHi { font-size:34px !important; } .nclock { order:5; width:100%; grid-template-columns:1fr 1.5fr 1fr; margin:4px 0 6px; } .nclock > div { padding:3px 6px; } .nc-time b { font-size:16px; min-width:0; } .nc-dates b, .nc-dates span { font-size:13px; } .nc-day b { font-size:15px; } .hero { background-size: min(60%,260px) 24px, 56px 56px, auto 40%, auto, auto, auto !important; } }
+/* ১.১.১: ড্যাশবোর্ড বোতামে সবসময় হালকা জ্বলজ্বলে আলো; কার্ডে চাপলে ছোট অ্যানিমেশন; খোলার সময় শুভেচ্ছা */
+header .au-ver { margin-left:auto; order:99; }
+.tabs button[data-tab="tab-home"] { position:relative; animation: dashGlow 2.6s ease-in-out infinite; box-shadow: 0 0 0 2px rgba(96,165,250,.55), 0 0 14px rgba(59,130,246,.55); }
+@keyframes dashGlow { 0%,100% { box-shadow: 0 0 0 2px rgba(96,165,250,.45), 0 0 8px rgba(59,130,246,.35); } 50% { box-shadow: 0 0 0 3px rgba(147,197,253,.9), 0 0 22px rgba(59,130,246,.8); } }
+.fx-flip { animation: fxFlip .5s ease-in forwards; transform-origin:center; }
+.fx-zoom { animation: fxZoom .5s ease-in forwards; }
+.fx-pop { animation: fxPop .5s ease-in forwards; }
+.fx-slide { animation: fxSlide .5s ease-in forwards; }
+.fx-spin { animation: fxSpin .5s ease-in forwards; }
+@keyframes fxFlip { 0% { transform: perspective(700px) rotateY(0); } 60% { transform: perspective(700px) rotateY(90deg) scale(1.05); opacity:1; } 100% { transform: perspective(700px) rotateY(180deg) scale(.9); opacity:0; } }
+@keyframes fxZoom { 0% { transform: scale(1); } 40% { transform: scale(.94); } 100% { transform: scale(1.35); opacity:0; } }
+@keyframes fxPop { 0% { transform: scale(1); } 35% { transform: scale(1.1); } 60% { transform: scale(.95); } 100% { transform: scale(1.05) translateY(-14px); opacity:0; } }
+@keyframes fxSlide { 0% { transform: translateX(0); } 30% { transform: translateX(-10px); } 100% { transform: translateX(60px); opacity:0; } }
+@keyframes fxSpin { 0% { transform: rotate(0) scale(1); } 100% { transform: rotate(8deg) scale(.6); opacity:0; } }
+.greet-intro { position:fixed; inset:0; z-index:500; display:grid; place-items:center; background: radial-gradient(circle at 50% 45%, rgba(30,58,138,.55), rgba(15,23,42,.65)); cursor:pointer; transition: background .6s, opacity .5s; }
+.greet-intro b { font-size:min(15vw, 110px); font-style:italic; display:inline-block; transform:skewX(-6deg); color:#fde68a; text-shadow: 0 4px 28px rgba(253,230,138,.6), 0 2px 2px rgba(0,0,0,.4);
+  transition: transform .9s cubic-bezier(.6,.05,.3,1), font-size .9s; animation: greetIn .6s ease-out; }
+.greet-intro.go { background: transparent; pointer-events:none; }
+@keyframes greetIn { from { opacity:0; transform: skewX(-6deg) scale(.6); } to { opacity:1; transform: skewX(-6deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tabs button[data-tab="tab-home"] { animation:none; } .greet-intro { display:none; } }
+/* ১.১.১: "চিঠিটা দেখুন" ও "ওয়ার্ড ফাইল ডাউনলোড করুন" নিচে মাঝখানে, বড় ও স্পষ্ট */
+.actions { position:sticky; bottom:12px; z-index:30; justify-content:center; align-items:center; gap:12px; margin:16px auto 6px; width:fit-content; max-width:100%;
+  padding:10px 16px !important; border:1px solid rgba(255,255,255,.8) !important; border-radius:999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(219,234,254,.82)) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 0 rgba(30,64,175,.25), 0 14px 28px rgba(15,23,42,.22) !important; }
+#ltPreview, #btnPreview, #ltWord, #btnWord { font-size:19px !important; padding:11px 24px !important; border-radius:999px !important; font-weight:bold; }
+#ltPreview, #btnPreview { background: linear-gradient(160deg,#fff,#e0ecff) !important; color:#1e3a8a !important; border:2px solid #3b82f6 !important; box-shadow: 0 3px 0 #93c5fd; }
+#ltWord, #btnWord { background: linear-gradient(160deg,#34d399,#059669) !important; color:#fff !important; border:none !important; box-shadow: 0 4px 0 #065f46, 0 8px 16px rgba(5,150,105,.3) !important; }
+.actions .danger { font-size:14px !important; padding:6px 12px !important; }
+@media (max-width:720px) { .actions { border-radius:18px; width:auto; } #ltPreview, #btnPreview, #ltWord, #btnWord { font-size:16px !important; padding:9px 14px !important; } }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -466,20 +555,20 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <body>
 <header>
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.০</small>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.১</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
   <button data-tab="tab-home" class="on">ড্যাশবোর্ড</button>
-  <span class="hdr-sp"></span>
+  <span class="hdr-sp"></span><div class="nclock" id="heroClock" title="এই যন্ত্রের সময় ও তারিখ"><div class="nc-time"><b id="hcTime">--:--:--</b><small id="hcAmpm"></small></div><div class="nc-dates"><b id="hcBn"></b><span id="hcEn"></span></div><div class="nc-day"><b id="hcDay"></b></div></div><span class="hdr-sp"></span>
   <button data-tab="tab-set" class="set-btn" title="স্মারক, প্রাপক, মার্জিন, ব্যাকআপ, থিম, সাহায্য ইত্যাদি">⚙ সেটিংস</button>
 </nav>
 <div class="jumpbar" id="jumpBar"><button type="button" data-jump="form">ফরম ↑</button><button type="button" data-jump="live">নমুনা ↓</button></div>
 
 <section class="tab on" id="tab-home">
-  <div class="hero"><div><h2 id="heroHi">স্বাগতম</h2><div class="hsub" id="heroSub"></div></div><div class="hstat" id="heroStat"></div></div>
+  <div class="hero"><div class="hg"><h2 id="heroHi">স্বাগতম</h2><div class="hsub" id="heroSub"></div></div><div class="hstat" id="heroStat"></div></div>
   <div class="home-head"><h2>কোন পত্র লিখবেন?</h2><input id="homeSearch" placeholder="পত্রের ধরন খুঁজুন, যেমন: কমিটি" autocomplete="off"></div>
   <div id="homeCards" class="set-grid dgrid"></div>
 </section>
@@ -654,7 +743,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   </details>
 
   <div class="actions">
-    <button id="btnPreview">চিঠিটা দেখে নিন</button>
+    <button id="btnPreview">চিঠিটা দেখুন</button>
     <button id="btnWord" class="primary">ওয়ার্ড ফাইল ডাউনলোড করুন</button>
     <button id="btnFinal">আদেশ চূড়ান্ত — তালিকায় নতুন কর্মস্থল বসান</button>
     <button id="btnClear" class="danger">খসড়া খালি করুন</button>
@@ -683,7 +772,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1846,7 +1935,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -4116,7 +4205,7 @@ function LT_renderHome() {
     if (q && bnKey(g.name + ' ' + g.desc + ' ' + its.map(function (x) { return x.name; }).join(' ')).indexOf(q) < 0) return '';
     var lk = look[g.look] || {}, nw = its.filter(function (x) { return W[x.key]; }).length;
     return '<button type="button" class="set-card dcard' + (g.id === 'transfer' ? ' main' : '') + '" data-open-group="' + g.id + '" style="--c:' + (lk.c || 'var(--acc)') + '">' +
-      '<span class="sc-n">' + (lk.i || '✉') + '</span><span><b>' + esc(g.name) + '</b><span class="muted">' + bn(its.length) + 'টি পত্র</span></span></button>';
+      '<span class="sc-n">' + (lk.i || '✉') + '</span><span class="dc-t"><b>' + esc(g.name) + '</b></span><span class="dc-n">' + bn(its.length) + 'টি পত্র ›</span></button>';
   }).join('') || '<p class="muted">' + (q ? 'এই নামে কোনো ধরন নেই।' : 'আপনার জন্য এখনো কোনো পত্র ঠিক করা হয়নি। অ্যাডমিনকে জানান।') + '</p>';
   if (typeof AU_renderHero === 'function') AU_renderHero();
 }
@@ -4390,7 +4479,7 @@ function LT_renderLetter() {
           '<button class="small" data-nsup="' + i + '" title="ওপরে">↑</button><button class="small" data-nsdown="' + i + '" title="নিচে">↓</button><button class="small danger" data-nsdel="' + i + '" title="বাদ দিন">✕</button></div>';
       }).join('') + '<button class="small" data-nsadd="1">+ আরেকজন</button></div>' +
       '<button class="small" id="ltNoteSignSave">এই স্বাক্ষরের তালিকা সব নোটে রাখুন</button>') + '</div>' +
-    '<div class="actions"><button id="ltPreview">চিঠিটা দেখে নিন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
+    '<div class="actions"><button id="ltPreview">চিঠিটা দেখুন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
     '</div><div class="lt-gutter" title="টেনে ডানে-বামে সরান"></div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b>' + '<span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span>' +
     '<label class="inline"><input type="checkbox" id="ltLiveOn"' + (DB.settings.livePreview === false ? '' : ' checked') + '> চালু</label></div><div class="lt-live-body" id="ltLive"></div></aside></div>';
   Array.prototype.forEach.call(pane.querySelectorAll('textarea.grow, .cards-ed textarea'), LT_grow);
@@ -5930,6 +6019,23 @@ function X86_addHelp(root) {
 }
 
 /* ---------- মোবাইল: ফরম/নমুনা লাফ (৩৫) ---------- */
+/* ১.১.১: কার্ডে চাপলে ছোট অ্যানিমেশন (উল্টানো, বড় হওয়া, লাফ, সরে যাওয়া, ঘোরা; পালাক্রমে), তারপর ভেতরে যায় */
+var X111_FX = ['fx-flip', 'fx-zoom', 'fx-pop', 'fx-slide', 'fx-spin'], X111_fxI = 0;
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('.dcard[data-open-group], .grp-item [data-open-type]');
+  if (!el || el._fxGo || /jsdom/i.test(navigator.userAgent)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = el.closest('.grp-item') || el; if (box._fxBusy) { e.preventDefault(); e.stopPropagation(); return; }
+  e.preventDefault(); e.stopPropagation(); box._fxBusy = 1;
+  var fx = X111_FX[X111_fxI++ % X111_FX.length]; box.classList.add(fx);
+  setTimeout(function () { box.classList.remove(fx); box._fxBusy = 0; el._fxGo = 1; el.click(); el._fxGo = 0; }, 460);
+}, true);
+/* ১.১.১: বোতাম দুটো সেটিংস বোতামের ঠিক নিচে */
+function X111_placeJump() {
+  var b = document.querySelector('.set-btn'), jb = document.getElementById('jumpBar'); if (!b || !jb) return;
+  var r = b.getBoundingClientRect(); jb.style.top = Math.max(60, Math.round(r.bottom + 8)) + 'px';
+}
+window.addEventListener('resize', X111_placeJump); window.addEventListener('load', X111_placeJump); setTimeout(X111_placeJump, 300);
 function X86_jumpState() {
   var on = $('.tab.on'); document.body.classList.toggle('jumpon', !!on && /^tab-(letter|order)$/.test(on.id));
 }
@@ -6073,16 +6179,48 @@ function AU_setTheme(id) {
 }
 
 /* ---------- মূল পাতার শুভেচ্ছা অংশ ---------- */
+/* ১.১.১: সময় অনুযায়ী শুভেচ্ছা: ভোর ৫টা-১১:৫৯ সকাল, ১২টা-২:৫৯ দুপুর, ৩টা-৫:৫৯ অপরাহ্ন, ৬টা-৭:৫৯ সন্ধ্যা, রাত ৮টা-ভোর ৪:৫৯ রাত্রি */
+function AU_greet(h) { return h >= 5 && h < 12 ? 'শুভ সকাল' : h >= 12 && h < 15 ? 'শুভ দুপুর' : h >= 15 && h < 18 ? 'শুভ অপরাহ্ন' : h >= 18 && h < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি'; }
+/* ১.১.১: ঘড়ি (যন্ত্রের সময়), বাংলা ও ইংরেজি তারিখ, বার */
+function AU_tickClock() {
+  var t = $('#hcTime'); if (!t) return;
+  var d = new Date(), h = d.getHours(), h12 = h % 12 || 12;
+  t.textContent = TO_bnDigits(h12 + ':' + TO_pad2(d.getMinutes()) + ':' + TO_pad2(d.getSeconds()));
+  var hi = $('#heroHi'), g = AU_greet(h); if (hi && hi.textContent !== g && /^শুভ/.test(hi.textContent)) hi.textContent = g;
+  $('#hcAmpm').textContent = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 16 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
+  var key = d.toDateString(); if (AU_tickClock._k === key) return; AU_tickClock._k = key;
+  var dl = null; try { dl = TO_dateLines(d); } catch (e) {}
+  $('#hcBn').textContent = dl ? String(dl.bn || '').trim() : '';
+  $('#hcEn').textContent = dl ? String(dl.en || '').replace(/\s*খ্রিষ্টাব্দ\s*$/, '').trim() : '';
+  $('#hcDay').textContent = (typeof LT_WEEKDAYS !== 'undefined' ? LT_WEEKDAYS[d.getDay()] : '');
+}
+/* ১.১.১: অ্যাপ খুললে শুভেচ্ছা পর্দার মাঝে বড় হয়ে আসে, তারপর নিজের জায়গায় গিয়ে বসে (চাপলে সঙ্গে সঙ্গে শেষ) */
+function AU_greetIntro() {
+  var hi = $('#heroHi'); if (!hi || !hi.offsetParent) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ov = document.createElement('div'); ov.className = 'greet-intro'; ov.innerHTML = '<b></b>'; ov.firstChild.textContent = hi.textContent;
+  document.body.appendChild(ov); hi.style.visibility = 'hidden';
+  var done = false, end = function () { if (done) return; done = true; hi.style.visibility = ''; if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  var fly = function () {
+    if (done) return; var b = ov.firstChild, r1 = b.getBoundingClientRect(), r2 = hi.getBoundingClientRect();
+    var sc = r1.width ? r2.width / r1.width : .4, dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2), dy = (r2.top + r2.height / 2) - (r1.top + r1.height / 2);
+    ov.classList.add('go'); b.style.animation = 'none'; b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ') skewX(-6deg)';
+    setTimeout(end, 950);
+  };
+  ov.addEventListener('click', end); setTimeout(fly, 1300); setTimeout(end, 2600);
+}
 function AU_renderHero() {
   var hi = $('#heroHi'); if (!hi) return;
   var h = new Date().getHours();
-  var greet = h < 12 ? 'শুভ সকাল' : h < 16 ? 'শুভ দুপুর' : h < 19 ? 'শুভ বিকাল' : 'শুভ সন্ধ্যা';
+  var greet = AU_greet(h);
   var u = AU_user(), a = DB.auth || {};
   var who = u ? (u.name || u.id) : (a.enabled ? 'অ্যাডমিন' : '');
   hi.textContent = greet + (who ? ', ' + who : '');
-  var d = new Date(), iso = d.getFullYear() + '-' + TO_pad2(d.getMonth() + 1) + '-' + TO_pad2(d.getDate());
-  var dl = null; try { dl = TO_dateLines(iso); } catch (e) {}
-  $('#heroSub').textContent = (dl ? (String(dl.bn || '').trim() + ' · ' + String(dl.en || '').trim()) : '') + (u && u.desig ? ' · ' + u.desig : '');
+  hi.textContent = greet;
+  $('#heroSub').textContent = (who ? who : 'দাপ্তরিক পত্র, প্রশাসন শাখা') + (u && u.desig ? ' · ' + u.desig : '');
+  AU_tickClock();
+  if (!AU_renderHero._t && !/jsdom/i.test(navigator.userAgent)) AU_renderHero._t = setInterval(AU_tickClock, 1000);
+  if (!AU_renderHero._intro) { AU_renderHero._intro = 1; setTimeout(AU_greetIntro, 50); }
   var types = LT_TYPES.filter(AU_okType), subs = 0;
   types.forEach(function (t) { subs += t.id === 'transfer' ? 1 : t.subs.filter(function (s) { return AU_okSub(t.id, s.id); }).length; });
   var made = (DB.history || []).filter(function (x) { return !x.undone; }).length;
