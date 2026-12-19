@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -426,22 +426,37 @@ td textarea.grow { min-height:72px; width:100%; resize:vertical; }
 #pickModal .pk-row { display:flex; gap:8px; align-items:flex-start; padding:5px 2px; border-bottom:1px dashed var(--line); font-size:16px; }
 #pickModal .pk-foot { display:flex; gap:8px; align-items:center; }
 
-/* ---------- ১.০: কাঁচের মতো কার্ড, ওপরের দুই কোণে হালকা নকশা ---------- */
-.set-card { position:relative; overflow:hidden; isolation:isolate; }
-.set-card::before, .set-card::after { content:""; position:absolute; top:0; width:46px; height:46px; pointer-events:none; z-index:-1; opacity:.9; }
-.set-card::before { left:0; border-top-left-radius:inherit;
-  background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--c, var(--acc)) 30%, transparent) 0, transparent 70%); }
-.set-card::after { right:0; border-top-right-radius:inherit;
-  background: radial-gradient(circle at 100% 0, transparent 0 21px, color-mix(in srgb, var(--c, var(--acc)) 55%, transparent) 22px 23.5px, transparent 24.5px 29px, color-mix(in srgb, var(--c, var(--acc)) 28%, transparent) 30px 31px, transparent 32px); }
-body.th-glass .set-card {
-  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.22)) !important;
-  backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgba(255,255,255,.75); border-left: 1px solid rgba(255,255,255,.75); border-top: 2px solid color-mix(in srgb, var(--c, var(--acc)) 45%, rgba(255,255,255,.8));
-  box-shadow: 0 10px 30px rgba(30,64,175,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25); }
-body.th-glass .set-card:hover { background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.34)) !important; transform: translateY(-1px); }
-body.th-glass .set-card .sc-n { background: linear-gradient(135deg, rgba(255,255,255,.85), color-mix(in srgb, var(--c, var(--acc)) 22%, rgba(255,255,255,.4))); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(30,64,175,.12); }
-body.th-glass .dcard.main { border: 2px solid color-mix(in srgb, var(--c, var(--acc)) 55%, rgba(255,255,255,.8)); }
-body.th-glass { --page: radial-gradient(circle at 12% 18%, #93c5fd 0, transparent 34%), radial-gradient(circle at 88% 8%, #c4b5fd 0, transparent 32%), radial-gradient(circle at 70% 85%, #67e8f9 0, transparent 36%), radial-gradient(circle at 25% 80%, #bfdbfe 0, transparent 30%), linear-gradient(160deg,#eef4ff,#cddfff); }
+/* ---------- ১.১: আলাদা আলাদা রঙিন ৩ডি কার্ড (নমুনা ছবির আদলে), ওপরে ভাসমান আইকন, ওপরের দুই কোণে নকশা, পাশে ছোট ঘনক ---------- */
+.set-grid { row-gap:26px !important; padding-top:14px; }
+.set-card { position:relative; overflow:visible; color:#fff !important; border:none !important; border-radius:18px !important;
+  padding:30px 46px 14px 16px !important; min-height:88px; align-items:flex-start !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cg fill='none' stroke='white' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round'%3E %3Cpath d='M3 34 C3 14 14 3 34 3'/%3E%3Cpath d='M9 44 C7 24 24 9 44 7 C55 6 61 12 58 18 C55 24 46 21 49 15'/%3E %3Cpath d='M16 25 C22 25 27 20 27 13'/%3E%3Cpath d='M5 58 C12 51 14 44 12 38 C10 31 3 33 5 38'/%3E %3Cpath d='M28 44 C33 36 40 32 48 33'/%3E%3C/g%3E %3Cg fill='white' fill-opacity='.75'%3E%3Ccircle cx='27' cy='13' r='2.3'/%3E%3Ccircle cx='49' cy='15' r='1.7'/%3E%3Ccircle cx='48' cy='33' r='1.7'/%3E%3C/g%3E %3Cpath d='M33 28 q-5 7 -12 7 q7-1 12-7z' fill='%252386efac' fill-opacity='.85'/%3E%3Cpath d='M38 37 q2 7 -3 12 q1-7 3-12z' fill='%252386efac' fill-opacity='.8'/%3E %3Cg transform='translate(34 24)'%3E%3Ccircle r='4.2' fill='%2523fdba74'/%3E%3Ccircle r='1.6' fill='%2523fff7ed'/%3E%3C/g%3E %3Cg transform='translate(19 35)'%3E%3Ccircle r='3.2' fill='%25237dd3fc'/%3E%3Ccircle r='1.2' fill='white'/%3E%3C/g%3E %3Cg transform='translate(42 44)'%3E%3Ccircle r='2.4' fill='%2523fca5a5'/%3E%3Ccircle r='.9' fill='white'/%3E%3C/g%3E%3C/svg%3E") left top / 54px 54px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cg transform='translate(70 0) scale(-1 1)'%3E%3Cg fill='none' stroke='white' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round'%3E %3Cpath d='M3 34 C3 14 14 3 34 3'/%3E%3Cpath d='M9 44 C7 24 24 9 44 7 C55 6 61 12 58 18 C55 24 46 21 49 15'/%3E %3Cpath d='M16 25 C22 25 27 20 27 13'/%3E%3Cpath d='M5 58 C12 51 14 44 12 38 C10 31 3 33 5 38'/%3E %3Cpath d='M28 44 C33 36 40 32 48 33'/%3E%3C/g%3E %3Cg fill='white' fill-opacity='.75'%3E%3Ccircle cx='27' cy='13' r='2.3'/%3E%3Ccircle cx='49' cy='15' r='1.7'/%3E%3Ccircle cx='48' cy='33' r='1.7'/%3E%3C/g%3E %3Cpath d='M33 28 q-5 7 -12 7 q7-1 12-7z' fill='%252386efac' fill-opacity='.85'/%3E%3Cpath d='M38 37 q2 7 -3 12 q1-7 3-12z' fill='%252386efac' fill-opacity='.8'/%3E %3Cg transform='translate(34 24)'%3E%3Ccircle r='4.2' fill='%2523fdba74'/%3E%3Ccircle r='1.6' fill='%2523fff7ed'/%3E%3C/g%3E %3Cg transform='translate(19 35)'%3E%3Ccircle r='3.2' fill='%25237dd3fc'/%3E%3Ccircle r='1.2' fill='white'/%3E%3C/g%3E %3Cg transform='translate(42 44)'%3E%3Ccircle r='2.4' fill='%2523fca5a5'/%3E%3Ccircle r='.9' fill='white'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right top / 54px 54px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 104'%3E%3Cpath d='M26 6 L32 3.0 L38 6 L32 9.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M26 6 L32 9.0 L32 15.0 L26 12Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M32 9.0 L38 6 L38 12 L32 15.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M14 14 L20 11.0 L26 14 L20 17.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M14 14 L20 17.0 L20 23.0 L14 20Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M20 17.0 L26 14 L26 20 L20 23.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M26 22 L32 19.0 L38 22 L32 25.0Z' fill='white' fill-opacity='.7'/%3E%3Cpath d='M26 22 L32 25.0 L32 31.0 L26 28Z' fill='white' fill-opacity='0.39'/%3E%3Cpath d='M32 25.0 L38 22 L38 28 L32 31.0Z' fill='white' fill-opacity='0.56'/%3E%3Cpath d='M20 34 L25 31.5 L30 34 L25 36.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M20 34 L25 36.5 L25 41.5 L20 39Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M25 36.5 L30 34 L30 39 L25 41.5Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M28 42 L34 39.0 L40 42 L34 45.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M28 42 L34 45.0 L34 51.0 L28 48Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M34 45.0 L40 42 L40 48 L34 51.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M12 50 L16 48.0 L20 50 L16 52.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M12 50 L16 52.0 L16 56.0 L12 54Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M16 52.0 L20 50 L20 54 L16 56.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M24 58 L30 55.0 L36 58 L30 61.0Z' fill='%2523fde68a' fill-opacity='.85'/%3E%3Cpath d='M24 58 L30 61.0 L30 67.0 L24 64Z' fill='%2523fde68a' fill-opacity='0.47'/%3E%3Cpath d='M30 61.0 L36 58 L36 64 L30 67.0Z' fill='%2523fde68a' fill-opacity='0.68'/%3E%3Cpath d='M28 74 L34 71.0 L40 74 L34 77.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M28 74 L34 77.0 L34 83.0 L28 80Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M34 77.0 L40 74 L40 80 L34 83.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M16 80 L21 77.5 L26 80 L21 82.5Z' fill='white' fill-opacity='.7'/%3E%3Cpath d='M16 80 L21 82.5 L21 87.5 L16 85Z' fill='white' fill-opacity='0.39'/%3E%3Cpath d='M21 82.5 L26 80 L26 85 L21 87.5Z' fill='white' fill-opacity='0.56'/%3E%3Cpath d='M26 92 L32 89.0 L38 92 L32 95.0Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M26 92 L32 95.0 L32 101.0 L26 98Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M32 95.0 L38 92 L38 98 L32 101.0Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M6 30 L9 28.5 L12 30 L9 31.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M6 30 L9 31.5 L9 34.5 L6 33Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M9 31.5 L12 30 L12 33 L9 34.5Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M4 70 L6.5 68.75 L9.0 70 L6.5 71.25Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M4 70 L6.5 71.25 L6.5 73.75 L4 72.5Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M6.5 71.25 L9.0 70 L9.0 72.5 L6.5 73.75Z' fill='white' fill-opacity='0.44'/%3E%3Cpath d='M10 96 L13 94.5 L16 96 L13 97.5Z' fill='white' fill-opacity='.55'/%3E%3Cpath d='M10 96 L13 97.5 L13 100.5 L10 99Z' fill='white' fill-opacity='0.30'/%3E%3Cpath d='M13 97.5 L16 96 L16 99 L13 100.5Z' fill='white' fill-opacity='0.44'/%3E%3C/svg%3E") right 4px center / auto 86% no-repeat,
+    linear-gradient(160deg, color-mix(in srgb, var(--c, #3b82f6) 72%, #fff), var(--c, #3b82f6) 58%, color-mix(in srgb, var(--c, #3b82f6) 86%, #000)) !important;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c, #3b82f6) 62%, #000), 0 16px 26px rgba(15,23,42,.22), inset 0 1px 0 rgba(255,255,255,.55) !important;
+  transition: transform .15s, box-shadow .15s; }
+.set-card:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.set-card:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c, #3b82f6) 62%, #000), 0 8px 14px rgba(15,23,42,.2) !important; }
+.set-card .sc-n { position:absolute; top:-20px; left:14px; width:46px !important; height:46px !important; border-radius:50% !important; font-size:24px !important;
+  display:grid; place-items:center; background: radial-gradient(circle at 32% 28%, #fff 0, #f1f5f9 55%, #cbd5e1 100%) !important;
+  box-shadow: 0 6px 12px rgba(15,23,42,.28), inset 0 -3px 6px rgba(15,23,42,.12), inset 0 2px 2px #fff; border:2px solid rgba(255,255,255,.95); }
+.set-card b { color:#fff; text-shadow: 0 1px 2px rgba(0,0,0,.28); }
+.set-card span.muted { color:rgba(255,255,255,.9) !important; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.set-card > span:not(.sc-n) { position:relative; z-index:1; }
+.dcard.main { outline:3px solid rgba(255,255,255,.85); outline-offset:-3px; }
+.set-grid > .set-card:nth-child(7n+1) { --c:#2f8ff0 !important; }
+.set-grid > .set-card:nth-child(7n+2) { --c:#4a63d6 !important; }
+.set-grid > .set-card:nth-child(7n+3) { --c:#16b3b8 !important; }
+.set-grid > .set-card:nth-child(7n+4) { --c:#8a5cd6 !important; }
+.set-grid > .set-card:nth-child(7n+5) { --c:#2a4d93 !important; }
+.set-grid > .set-card:nth-child(7n+6) { --c:#d97706 !important; }
+.set-grid > .set-card:nth-child(7n+7) { --c:#0f8a63 !important; }
+@media (max-width:720px) { .set-card { padding:28px 30px 12px 12px !important; min-height:80px; background-size:40px 40px, 40px 40px, auto 70%, auto !important; } .set-card .sc-n { width:40px !important; height:40px !important; font-size:21px !important; top:-17px; left:10px; } }
+/* টিক চিহ্ন: নমুনার নীল কাঁচের প্যানেলের মতো গোল-কোণা বাক্স */
+input[type=checkbox] { -webkit-appearance:none; appearance:none; width:22px; height:22px; flex:none; vertical-align:middle; margin:0 6px 0 0; cursor:pointer;
+  border-radius:7px; border:2px solid #4f6ef7; background:#fff; box-shadow: inset 0 1px 2px rgba(15,23,42,.12), 0 1px 0 #fff; transition: background .12s, border-color .12s; }
+input[type=checkbox]:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4 6.6 11.3 12.5 4.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat, linear-gradient(160deg,#6b86ff,#4f6ef7) !important; border-color:#4f6ef7; box-shadow: 0 3px 8px rgba(79,110,247,.35); }
+input[type=checkbox]:focus-visible { outline:3px solid rgba(79,110,247,.45); outline-offset:2px; }
+input[type=checkbox]:disabled { opacity:.5; cursor:default; }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -451,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <body>
 <header>
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.০</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১</small>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
 </header>
@@ -668,7 +683,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1831,7 +1846,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -3962,10 +3977,17 @@ function LT_draft(sub) {
   });
   return d;
 }
+/* ১.১: যে পত্রের নিজস্ব নমুনা-স্মারক নেই, সেখানে প্রশাসন শাখার স্মারকের শুরুর অংশ বসে; বাকিটা লিখে "মনে রাখুন" দিলে পরেরবার সেটাই আসে */
+var LT_MEMO_PREFIX = '৩৩.০১.০০০০.০০০.১০১.';
+function LT_memoDef(id) { var st = LT_store(); return st.memos[id] || (typeof LT_SAMPLE_MEMO !== 'undefined' && LT_SAMPLE_MEMO[id]) || LT_MEMO_PREFIX; }
+function LT_memoFillAll() {
+  var st = LT_store(); if (st._memo11) return; st._memo11 = 1;
+  LT_TYPES.forEach(function (g) { (g.subs || []).forEach(function (sb) { if (!sb.id) return; var m = st.meta[sb.id]; if (m && !String(m.memo || '').trim()) m.memo = LT_memoDef(sb.id); }); });
+}
 function LT_common(sub) {
   var st = LT_store(), m = st.meta[sub.id];
   if (!m) {
-    m = st.meta[sub.id] = { memo: st.memos[sub.id] || (typeof LT_SAMPLE_MEMO !== 'undefined' && LT_SAMPLE_MEMO[sub.id]) || '', date: '', signName: '', _v85: 1, _v86: 1,
+    m = st.meta[sub.id] = { memo: LT_memoDef(sub.id), date: '', signName: '', _v85: 1, _v86: 1,
       signDesig: sub.noSign ? '' : (DB.settings.signDesig || DB.draft.meta.signDesig || ''), signExtra: '' };
   }
   if (m.copies == null) m.copies = (st.copies[sub.id] || sub.copies || []).join('\n');
@@ -5912,7 +5934,7 @@ function X86_fitLive() {
 /* ---------- শুরু ---------- */
 function X86_init() {
   if (typeof AU_LOOK !== 'undefined') { AU_LOOK.leave = { i: '🏖️', c: '#0d9488' }; AU_LOOK.study = { i: '🎓', c: '#4f46e5' }; }
-  X86_migrate(); X86_applyFont(); X86_applyMargins();
+  X86_migrate(); LT_memoFillAll(); X86_applyFont(); X86_applyMargins();
   // সহায়িকা: আগের নিয়মে বন্ধনীর ব্যাখ্যা "?"-এ যায়, তারপর তালিকার ব্যাখ্যা যোগ হয়
   if (typeof AU_tidy === 'function') { var _t = AU_tidy; AU_tidy = function (r) { _t(r); X86_addHelp(r || document); }; AU_tidy(document); }
   // বদলি: সরাসরি দৃশ্য খোলার সাথে সাথে (৩৭)
