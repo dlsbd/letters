@@ -425,6 +425,23 @@ td textarea.grow { min-height:72px; width:100%; resize:vertical; }
 #pickModal .pk-list { overflow:auto; flex:1; border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
 #pickModal .pk-row { display:flex; gap:8px; align-items:flex-start; padding:5px 2px; border-bottom:1px dashed var(--line); font-size:16px; }
 #pickModal .pk-foot { display:flex; gap:8px; align-items:center; }
+
+/* ---------- ১.০: কাঁচের মতো কার্ড, ওপরের দুই কোণে হালকা নকশা ---------- */
+.set-card { position:relative; overflow:hidden; isolation:isolate; }
+.set-card::before, .set-card::after { content:""; position:absolute; top:0; width:46px; height:46px; pointer-events:none; z-index:-1; opacity:.9; }
+.set-card::before { left:0; border-top-left-radius:inherit;
+  background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--c, var(--acc)) 30%, transparent) 0, transparent 70%); }
+.set-card::after { right:0; border-top-right-radius:inherit;
+  background: radial-gradient(circle at 100% 0, transparent 0 21px, color-mix(in srgb, var(--c, var(--acc)) 55%, transparent) 22px 23.5px, transparent 24.5px 29px, color-mix(in srgb, var(--c, var(--acc)) 28%, transparent) 30px 31px, transparent 32px); }
+body.th-glass .set-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.22)) !important;
+  backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.75); border-left: 1px solid rgba(255,255,255,.75); border-top: 2px solid color-mix(in srgb, var(--c, var(--acc)) 45%, rgba(255,255,255,.8));
+  box-shadow: 0 10px 30px rgba(30,64,175,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25); }
+body.th-glass .set-card:hover { background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.34)) !important; transform: translateY(-1px); }
+body.th-glass .set-card .sc-n { background: linear-gradient(135deg, rgba(255,255,255,.85), color-mix(in srgb, var(--c, var(--acc)) 22%, rgba(255,255,255,.4))); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(30,64,175,.12); }
+body.th-glass .dcard.main { border: 2px solid color-mix(in srgb, var(--c, var(--acc)) 55%, rgba(255,255,255,.8)); }
+body.th-glass { --page: radial-gradient(circle at 12% 18%, #93c5fd 0, transparent 34%), radial-gradient(circle at 88% 8%, #c4b5fd 0, transparent 32%), radial-gradient(circle at 70% 85%, #67e8f9 0, transparent 36%), radial-gradient(circle at 25% 80%, #bfdbfe 0, transparent 30%), linear-gradient(160deg,#eef4ff,#cddfff); }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -3821,7 +3838,7 @@ var LT_TYPES = [
           { t: 'list', heading: 'সংযুক্তি:', items: ['সভার কার্যবিবরণী' + (String(v.pages || '').trim() ? ' (' + TO_bnDigits(v.pages.trim()) + ' পাতা)' : '') + '।'] }] };
       } }
   ] },
-  { id: 'tour', name: 'ভ্রমণসূচি', desc: 'সফরের দিন-সময়-বিবরণ ছকে; তারিখ দিলে বার নিজে বসে', subs: [
+  { id: 'tour', name: 'ভ্রমণসূচি ও ভিআইপি লাউঞ্জ', desc: 'সফরের দিন-সময়-বিবরণ ছকে; তারিখ দিলে বার নিজে বসে; বিমানবন্দরে ভিআইপি লাউঞ্জ ও প্রটোকল পাশের পত্র', subs: [
     LT_tour('tr-dg', 'মহাপরিচালকের ভ্রমণসূচি', true),
     LT_tour('tr-officer', 'কর্মকর্তার ভ্রমণসূচি', false)
   ] },
@@ -4232,7 +4249,7 @@ function LT_fieldHtml(f, v) {
   if (f.t === 'officer') {
     val = val || {};
     return '<fieldset class="wide"><legend>' + esc(f.label) + '</legend><div class="search-wrap"><input data-lsearch="' + f.k + '" placeholder="গ্রেডেশন নম্বর বা নাম লিখে খুঁজুন" autocomplete="off"><div class="sugg" data-lsugg="' + f.k + '"></div></div>' +
-      '<div class="meta"><label>নাম<input data-lo="' + f.k + '.name" value="' + esc(val.name) + '"></label><label>পদবি<input data-lo="' + f.k + '.desig" value="' + esc(val.desig) + '"></label>' +
+      '<div class="meta"><label>নাম<input data-lo="' + f.k + '.name" value="' + esc(val.name) + '"></label><label>' + (f.desigLabel || 'পদবি') + '<input data-lo="' + f.k + '.desig" value="' + esc(val.desig) + '"' + (f.desigList ? ' list="dl_' + f.k + '_desig" placeholder="তালিকা থেকে বাছুন বা লিখুন"' : '') + '>' + (f.desigList ? '<datalist id="dl_' + f.k + '_desig">' + f.desigList.map(function (o) { return typeof o === 'string' ? '<option value="' + esc(o) + '">' : '<option value="' + esc(o.v) + '" label="' + esc(o.v + ' (' + o.l + ')') + '">' + esc(o.l) + '</option>'; }).join('') + '</datalist>' : '') + '</label>' +
       '<label>কর্মস্থল<input data-lo="' + f.k + '.office" value="' + esc(oneLine(val.office || '')) + '"></label>' +
       (f.grad ? '<label>গ্রেডেশন নং (ঐচ্ছিক)<input data-lo="' + f.k + '.gradation" value="' + esc(val.gradation || '') + '"></label>' : '') + '</div></fieldset>';
   }
@@ -5470,17 +5487,39 @@ function X86_hajjUmrah() {
   });
 }
 /* ---------- ৯.০ (৬৩-ক): চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ (আপনার পাঠানো দুই জারি করা নমুনা অনুযায়ী) ---------- */
+/* বর্তমান পদবীর তালিকা: ৪৬তম বিসিএস (পশুসম্পদ) যোগদানের ফরমের ক ও খ তালিকা; তালিকার বাইরে হলে নিজে লেখা যায় */
+var X90_POSTS_K = ['ভেটেরিনারি সার্জন', 'সায়েন্টিফিক অফিসার', 'লেকচারার', 'স্টোর অফিসার'];
+var X90_POSTS_KH = ['সায়েন্টিফিক অফিসার', 'লেকচারার', 'প্রাণিপুষ্টি কর্মকর্তা', 'অফিসার ইনচার্জ', 'জু-অফিসার', 'পাবলিসিটি অফিসার', 'এ্যানিমেল প্রোডাকশন অফিসার', 'পোল্ট্রি ডেভেলপমেন্ট অফিসার', 'এসিসটেন্ট পোল্ট্রি এক্সটেনশন অফিসার'];
+var X90_ENTRY_POSTS = X90_POSTS_K.concat(X90_POSTS_KH).filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) {
+  var g = [X90_POSTS_K.indexOf(x) >= 0 ? 'ক' : '', X90_POSTS_KH.indexOf(x) >= 0 ? 'খ' : ''].filter(Boolean).join(' ও ');
+  return { v: x, l: g + ' তালিকা' };
+});
+var X90_BASIS = ['যথাযথ কর্তৃপক্ষের মাধ্যমে (অনুমতি নিয়ে) আবেদন', 'অনুমতির আগেই, যোগদানের পূর্বে মৌখিক পরীক্ষা দিয়েছেন', 'অনুমতির আগেই, যোগদানের পূর্বে আবেদন করেছেন', 'উল্লেখ নেই'];
+function X90_basisText(v, nb) {
+  var own = String(v.basisText || '').trim(); if (own) return ' ' + own.replace(/[।]?\s*$/, '।');
+  var b = v.basis || (v.viva === 'না' ? X90_BASIS[3] : X90_BASIS[1]);
+  if (b === X90_BASIS[0]) {
+    var ref = [String(v.permMemo || '').trim() ? 'স্মারক নং- ' + TO_bnDigits(v.permMemo.trim()) : '', isoToDate(v.permDate) ? 'তারিখ: ' + LT_d(v.permDate) : ''].filter(Boolean).join(', ');
+    return ' বর্ণিত কর্মকর্তা যথাযথ কর্তৃপক্ষের মাধ্যমে পূর্বানুমতি গ্রহণপূর্বক' + (ref ? ' (' + ref + ')' : '') + ' ' + nb + ' বিসিএস পরীক্ষার জন্য আবেদন করে উক্ত পরীক্ষায় অংশগ্রহণ করেছেন।';
+  }
+  if (b === X90_BASIS[1]) return ' সংশ্লিষ্ট কর্মকর্তা প্রাণিসম্পদ অধিদপ্তরে যোগদানের পূর্বেই ' + nb + ' বিসিএস এর মৌখিক পরীক্ষায় অংশগ্রহণ করেছেন।';
+  if (b === X90_BASIS[2]) return ' বর্ণিত কর্মকর্তা প্রাণিসম্পদ অধিদপ্তরে যোগদানের পূর্বেই ' + nb + ' বিসিএস এর জন্য আবেদন করেছেন।';
+  return '';
+}
 var X90_RESIGN = X86_send({
   id: 'st-resign', name: 'চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ', sample: true, noCopyMemo: true, sign2: '', sign2SameName: false,
   copyHeading: 'অবগতির জন্য অনুলিপিঃ', copyHeadingBold: true, copySuf: 'none', copyNoNum: true, fields: [
-    { k: 'off', label: 'কর্মকর্তা (নাম, পদবি, কর্মস্থল)', t: 'officer' },
+    { k: 'off', label: 'কর্মকর্তা (নাম, বর্তমান পদবী, কর্মস্থল)', t: 'officer', desigLabel: 'বর্তমান পদবী', desigList: X90_ENTRY_POSTS },
     { k: 'curBatch', label: 'বর্তমান ক্যাডারে যে বিসিএস-এ নিয়োগ (যেমন: ৪৪তম)', t: 'text', def: '' },
     { k: 'curCadre', label: 'বর্তমান ক্যাডার', t: 'text', def: 'বিসিএস (পশুসম্পদ)' },
     { k: 'joinDate', label: 'অধিদপ্তরে যোগদানের তারিখ', t: 'date' },
     { k: 'newBatch', label: 'যে বিসিএস পরীক্ষায় উত্তীর্ণ (যেমন: ৪৫তম)', t: 'text', def: '' },
     { k: 'newCadre', label: 'নতুন ক্যাডার', t: 'text', list: ['বিসিএস (প্রশাসন)', 'বিসিএস (পুলিশ)', 'বিসিএস (পররাষ্ট্র বিষয়ক)', 'বিসিএস (কর)', 'বিসিএস (শুল্ক ও আবগারি)'], def: 'বিসিএস (প্রশাসন)' },
     { k: 'newPost', label: 'নতুন পদ', t: 'text', list: ['সহকারী কমিশনার', 'সহকারী পুলিশ সুপার', 'সহকারী সচিব'], def: 'সহকারী কমিশনার' },
-    { k: 'viva', label: 'মৌখিক পরীক্ষার বাক্য ("…অধিদপ্তরে যোগদানের পূর্বেই …বিসিএস এর মৌখিক পরীক্ষায় অংশগ্রহণ করেছেন।")', t: 'select', opts: X86_YN, def: 'হ্যাঁ' },
+    { k: 'basis', label: 'নতুন বিসিএস-এ আবেদন/পরীক্ষা কীভাবে (বোতাম বদলালে পত্রের বাক্যও বদলায়)', t: 'btns', opts: X90_BASIS, def: X90_BASIS[1] },
+    { k: 'permMemo', label: 'অনুমতিপত্রের স্মারক নং (ঐচ্ছিক)', t: 'text', def: '', showIf: function (v) { return v.basis === X90_BASIS[0]; } },
+    { k: 'permDate', label: 'অনুমতিপত্রের তারিখ (ঐচ্ছিক)', t: 'date', showIf: function (v) { return v.basis === X90_BASIS[0]; } },
+    { k: 'basisText', label: 'এই বাক্য নিজে লিখতে চাইলে (ফাঁকা রাখলে বোতাম অনুযায়ী বসবে)', t: 'ta', rows: 2, def: '' },
     { k: 'effDate', label: 'যে তারিখ অপরাহ্ণে অব্যাহতি চেয়েছেন', t: 'date' },
     { k: 'keep', label: '"চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক" কথাটি (একটি নমুনায় আছে, অন্যটিতে নেই)', t: 'select', opts: X86_YN, def: 'না' },
     { k: 'subject', label: 'বিষয় (ফাঁকা রাখলে নিজে বসবে)', t: 'text', def: '' },
@@ -5493,7 +5532,7 @@ var X90_RESIGN = X86_send({
     var keep = X86_on(v.keep) ? 'চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক ' : '';
     var p1 = 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ' + who + ' ' + LT_v(v.curBatch, '........') + ' ' + LT_v(v.curCadre) + ' ক্যাডারে নিয়োগ প্রাপ্ত হয়ে ' + LT_d(v.joinDate) +
       ' তারিখ অধিদপ্তরে যোগদান করেন (কপি সংযুক্ত)। বর্ণিত কর্মকর্তা বাংলাদেশ সরকারি কর্ম কমিশন কর্তৃক গৃহীত ' + nb + ' বিসিএস পরীক্ষায় চূড়ান্তভাবে উত্তীর্ণ হয়ে ' + nc + ' ক্যাডারে “' + np + '” পদে সুপারিশপ্রাপ্ত হয়েছেন।' +
-      (X86_on(v.viva) ? ' সংশ্লিষ্ট কর্মকর্তা প্রাণিসম্পদ অধিদপ্তরে যোগদানের পূর্বেই ' + nb + ' বিসিএস এর মৌখিক পরীক্ষায় অংশগ্রহণ করেছেন।' : '');
+      X90_basisText(v, nb);
     var p2 = 'উল্লেখ্য, বর্ণিত কর্মকর্তা ' + nc + ' ক্যাডারে “' + np + '” পদে যোগদানের নিমিত্ত বর্তমান চাকরি ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + post + ' পদ থেকে অব্যাহতি প্রদানের জন্য যথাযথ কর্তৃপক্ষের মাধ্যমে আবেদন করেছেন (আবেদনপত্র সংযুক্ত)।';
     var p3 = 'এমতাবস্থায়, ' + name + ', ' + post + '-কে ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + (keep ? keep + 'চাকরি হতে' : 'বর্তমান চাকুরি থেকে') + ' অব্যাহতি প্রদানের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য তাঁর আবেদনপত্র সংযুক্ত করে প্রেরণ করা হলো।';
     var subj = String(v.subject || '').trim() || who + ' এর ' + keep + 'চাকরি হতে অব্যাহতি প্রদানের আবেদন প্রেরণ প্রসঙ্গে।';
