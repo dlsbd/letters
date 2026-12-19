@@ -561,7 +561,9 @@ body.nolive .lt-split { grid-template-columns:1fr !important; }
 .lt-form p.muted { margin:2px 0 6px !important; }
 /* সারির ঘর: তারিখের নিচে বার, সরু খাড়া বোতাম */
 .rows-ed td { vertical-align:top; padding:2px !important; }
-.rows-ed td textarea, .rows-ed td input { width:100%; box-sizing:border-box; white-space:pre-wrap; }
+.rows-ed td textarea, .rows-ed td input:not([type=checkbox]):not([type=radio]) { width:100%; box-sizing:border-box; white-space:pre-wrap; }
+.rows-ed td.mg-cell label.mg-tick { display:flex; align-items:flex-start; gap:4px; white-space:normal; font-size:13px; line-height:1.3; margin:0 0 3px; }
+.rows-ed td.mg-cell label.mg-tick input { flex:none; }
 .rows-ed .wd-under { font-size:14px; font-weight:bold; text-align:center; padding:2px 0 0; color:var(--ink); min-height:1.2em; }
 .rows-ed .ins-wrap { margin-top:4px; text-align:left; }
 .rows-ed .rc-th, .rows-ed td.rc-ctl { width:34px; padding:2px 1px !important; }
