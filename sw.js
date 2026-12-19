@@ -1,7 +1,7 @@
 /* দাপ্তরিক পত্র — অফলাইন সহায়ক। নতুন সংস্করণে CACHE নাম বদলায়, পুরোনোটা মুছে যায়।
    ব্যবহারকারীর লেখা/সেটিং ব্রাউজারের localStorage-এ থাকে, এখানে নয়; তাই আপডেটে তা মোছে না। */
-var CACHE = 'dls-letters-v9.0a';
-var FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+var CACHE = 'dls-letters-v9.0b';
+var FILES = ['./', './index.html', './manifest.json', './dls-icon-192.png', './dls-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
