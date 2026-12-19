@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.2 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -500,7 +500,7 @@ input[type=checkbox]:disabled { opacity:.5; cursor:default; }
     linear-gradient(120deg,#1e3a8a,#2563eb 55%,#0ea5e9) !important;
   box-shadow: 0 6px 0 #1e3a8a, 0 18px 34px rgba(30,64,175,.28), inset 0 1px 0 rgba(255,255,255,.35) !important; }
 .hero .hg { flex:1 1 260px; position:relative; z-index:1; padding-left:22px; }
-.hero h2#heroHi { font-size:44px !important; line-height:1.15; font-style:italic; letter-spacing:.5px; transform:skewX(-6deg); display:inline-block;
+.hero h2#heroHi { font-size:44px !important; line-height:1.3; font-style:normal; letter-spacing:.5px; transform:none; display:inline-block;
   background: linear-gradient(90deg,#fff7d6,#fde68a 40%,#fff 70%,#fbcfe8); -webkit-background-clip:text; background-clip:text; color:transparent !important;
   text-shadow: 0 2px 14px rgba(253,230,138,.35); filter: drop-shadow(0 2px 1px rgba(0,0,0,.25)); }
 .hero .hg::after { content:""; display:block; width:min(260px,70%); height:14px; margin-top:-2px;
@@ -531,10 +531,10 @@ header .au-ver { margin-left:auto; order:99; }
 @keyframes fxSlide { 0% { transform: translateX(0); } 30% { transform: translateX(-10px); } 100% { transform: translateX(60px); opacity:0; } }
 @keyframes fxSpin { 0% { transform: rotate(0) scale(1); } 100% { transform: rotate(8deg) scale(.6); opacity:0; } }
 .greet-intro { position:fixed; inset:0; z-index:500; display:grid; place-items:center; background: radial-gradient(circle at 50% 45%, rgba(30,58,138,.55), rgba(15,23,42,.65)); cursor:pointer; transition: background .6s, opacity .5s; }
-.greet-intro b { font-size:min(15vw, 110px); font-style:italic; display:inline-block; transform:skewX(-6deg); color:#fde68a; text-shadow: 0 4px 28px rgba(253,230,138,.6), 0 2px 2px rgba(0,0,0,.4);
+.greet-intro b { font-size:min(15vw, 110px); font-style:normal; display:inline-block; transform:none; line-height:1.35; color:#fde68a; text-shadow: 0 4px 28px rgba(253,230,138,.6), 0 2px 2px rgba(0,0,0,.4);
   transition: transform .9s cubic-bezier(.6,.05,.3,1), font-size .9s; animation: greetIn .6s ease-out; }
 .greet-intro.go { background: transparent; pointer-events:none; }
-@keyframes greetIn { from { opacity:0; transform: skewX(-6deg) scale(.6); } to { opacity:1; transform: skewX(-6deg) scale(1); } }
+@keyframes greetIn { from { opacity:0; transform: scale(.6); } to { opacity:1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .tabs button[data-tab="tab-home"] { animation:none; } .greet-intro { display:none; } }
 /* ১.১.১: "চিঠিটা দেখুন" ও "ওয়ার্ড ফাইল ডাউনলোড করুন" নিচে মাঝখানে, বড় ও স্পষ্ট */
 .actions { position:sticky; bottom:12px; z-index:30; justify-content:center; align-items:center; gap:12px; margin:16px auto 6px; width:fit-content; max-width:100%;
@@ -546,6 +546,59 @@ header .au-ver { margin-left:auto; order:99; }
 #ltWord, #btnWord { background: linear-gradient(160deg,#34d399,#059669) !important; color:#fff !important; border:none !important; box-shadow: 0 4px 0 #065f46, 0 8px 16px rgba(5,150,105,.3) !important; }
 .actions .danger { font-size:14px !important; padding:6px 12px !important; }
 @media (max-width:720px) { .actions { border-radius:18px; width:auto; } #ltPreview, #btnPreview, #ltWord, #btnWord { font-size:16px !important; padding:9px 14px !important; } }
+
+/* ===== ১.১.২ ===== */
+.lt-split { grid-template-columns:minmax(340px,1fr) var(--livew, 46%) !important; }
+.lt-gutter { display:none !important; }
+@media (max-width: 1150px) { .lt-split { grid-template-columns:1fr !important; } }
+body.nolive .lt-split { grid-template-columns:1fr !important; }
+/* আঁটসাঁট ফর্ম */
+.lt-form .card { padding:12px 14px !important; margin-bottom:10px !important; }
+.lt-form .card h2 { margin-bottom:8px !important; }
+.lt-form label { margin-bottom:4px; }
+.lt-form .meta { gap:6px 10px !important; }
+.lt-form fieldset { padding:6px 8px 8px !important; margin:4px 0 !important; }
+.lt-form p.muted { margin:2px 0 6px !important; }
+/* সারির ঘর: তারিখের নিচে বার, সরু খাড়া বোতাম */
+.rows-ed td { vertical-align:top; padding:2px !important; }
+.rows-ed td textarea, .rows-ed td input { width:100%; box-sizing:border-box; white-space:pre-wrap; }
+.rows-ed .wd-under { font-size:14px; font-weight:bold; text-align:center; padding:2px 0 0; color:var(--ink); min-height:1.2em; }
+.rows-ed .ins-wrap { margin-top:4px; text-align:left; }
+.rows-ed .rc-th, .rows-ed td.rc-ctl { width:34px; padding:2px 1px !important; }
+.rows-ed .rc-col { display:flex; flex-direction:column; gap:3px; align-items:center; }
+.rows-ed .rc-col button { min-width:28px; padding:2px 4px !important; margin:0 !important; }
+.tv-cell .tv-btns.tv-col { flex-direction:column; }
+.tv-cell .tv-btns.tv-col button { width:100%; margin:0 !important; }
+[data-big] { cursor:pointer; }
+@media (max-width: 720px) { .rows-ed table { min-width:0 !important; } .rows-ed { overflow-x:visible !important; } }
+/* সব পপআপ অস্বচ্ছ, পেছনে গাঢ় পর্দা */
+#pickModal, #pvModal, .x112-modal { background:rgba(10,18,30,.78) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#pickModal .pk-card, .x112-card { background:#fff !important; color:#1b2a3a !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#pickModal .pk-list, #pickModal input { background:#fff !important; }
+.pv-foot { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:14px 0 30px; }
+.pv-foot button { font-size:18px !important; padding:10px 22px !important; border-radius:999px !important; }
+/* চার অংশের টিক */
+.parts-bar { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; justify-content:center; margin:10px 0 4px; }
+.parts-bar b { width:100%; text-align:center; font-size:15px; }
+.parts-bar label.inline { background:var(--fieldbg, #fff); border:1px solid var(--line); border-radius:999px; padding:5px 14px; margin:0; font-size:16px; display:inline-flex; align-items:center; }
+.lv-parts { font-size:13px; opacity:.95; background:rgba(255,255,255,.18); border-radius:999px; padding:2px 10px; }
+/* নিজস্ব পপআপ (তারিখ ও বড় লেখা) */
+.x112-modal { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:14px; }
+.x112-card { border-radius:16px; width:min(640px,100%); max-height:92vh; overflow:auto; padding:14px; box-shadow:0 12px 44px rgba(0,0,0,.4); display:flex; flex-direction:column; gap:10px; }
+.x112-card h3 { margin:0; font-size:18px; }
+.x112-card textarea { width:100%; box-sizing:border-box; min-height:42vh; font-size:19px; line-height:1.6; padding:10px; border:1px solid #b8c4d2; border-radius:10px; background:#fff; color:#1b2a3a; }
+.x112-foot { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+.dp-card { width:min(380px,100%); }
+.dp-head { display:flex; align-items:center; gap:6px; }
+.dp-head b { flex:1; text-align:center; font-size:18px; }
+.dp-head select { width:auto; font-size:15px; padding:3px 4px; }
+.dp-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+.dp-grid span { text-align:center; font-size:13px; color:#5b6b7b; padding:2px 0; }
+.dp-grid button { padding:8px 0 !important; font-size:16px !important; margin:0 !important; border-radius:8px !important; background:#f4f7fb !important; color:#1b2a3a !important; border:1px solid #dbe3ec !important; box-shadow:none !important; }
+.dp-grid button.today { border-color:#2563eb !important; }
+.dp-grid button.sel { background:#2563eb !important; color:#fff !important; border-color:#2563eb !important; }
+.dp-show { text-align:center; font-size:16px; min-height:1.4em; }
+input[type=date][readonly] { cursor:pointer; background:var(--inbg, #fff); }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -557,7 +610,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.১</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.২</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -748,7 +801,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <button id="btnFinal">আদেশ চূড়ান্ত — তালিকায় নতুন কর্মস্থল বসান</button>
     <button id="btnClear" class="danger">খসড়া খালি করুন</button>
   </div>
-</div><div class="lt-gutter" title="টেনে ডানে-বামে সরান"></div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b><span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span></div><div class="lt-live-body" id="ordLive"></div></aside></div>
+</div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b><span class="lv-parts" id="ordLiveParts"></span><span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span></div><div class="lt-live-body" id="ordLive"></div></aside></div>
 </section>
 
 <datalist id="gradeList"><option value="৯ম"><option value="৬ষ্ঠ"><option value="৫ম"></datalist>
@@ -758,7 +811,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <div id="pvModal" role="dialog" aria-modal="true" aria-label="পত্রের পূর্ণ দৃশ্য">
   <div class="pv-bar"><b>ডাউনলোডের আগে দেখে নিন</b><span class="muted" id="pvInfo"></span><span style="flex:1"></span>
     <button id="pvBack">ফিরে গিয়ে সংশোধন করুন</button><button id="pvGo" class="primary">ঠিক আছে, ওয়ার্ড ফাইল ডাউনলোড করুন</button></div>
-  <div class="pv-scroll"><div id="pvBody"></div></div>
+  <div class="pv-scroll"><div id="pvBody"></div><div class="pv-foot"><button id="pvBack2">আবার চিঠি এডিট করুন</button><button id="pvGo2" class="primary">ডাউনলোড করুন</button></div></div>
 </div>
 <div id="toast"></div>
 <div id="auLogin" class="au-login" hidden>
@@ -987,6 +1040,10 @@ function TO_lines(arr, o) {
 
 /* ---------------- আদেশের অংশগুলো ---------------- */
 
+/* ১.১.২: খসড়া কপির ওপরে মোটা "খসড়া" */
+function TO_draftMark(alone) { return TO_p('খসড়া', { jc: 'right', b: true, sz: alone ? 40 : 36, after: alone ? 60 : 0 }); }
+/* ১.১.২: চার রকম কপি: mul = মূল পত্র (স্বাঃ নেই, হাতে সইয়ের ফাঁকা, পক্ষে-সই নেই), draft = খসড়া (ওপরে "খসড়া", বাকি মূলের মতো), jio = জিও (স্বাঃ/- ও পক্ষে-সই আগের মতো) */
+function TO_variantSig(o) { return o.variant === 'mul' || o.variant === 'draft' ? 'blank' : o.variant === 'jio' ? 'signed' : ''; }
 function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
   // গ্রিড: সারি ১ = শ্লোগান | শিরোনাম | ছবি ; সারি ২-৩ = স্মারক | তারিখঃ | তারিখ
   var grid = [2718, 2610, 887, 557, 2450];   // ৮.৫: তারিখের ঘর সরু, দাগ ছোট, তারিখ ডানে
@@ -1019,7 +1076,7 @@ function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
     TO_tr([
       TO_tc(TO_p(slogan, { b: true }), { w: 2718, vAlign: 'center' }),
       TO_tc(head, { w: 3497, span: 2, vAlign: 'bottom' }),
-      TO_tc(img, { w: 3007, span: 2, vAlign: 'top' })
+      TO_tc((order.variant === 'draft' ? TO_draftMark() : '') + img, { w: 3007, span: 2, vAlign: 'top' })
     ], { h: 935 }),
     TO_tr([
       TO_tc(TO_p('স্মারক নং- ' + (TO_bnDigits(order.memo || '') || '..............................'), {}), { w: 5328, span: 2, vMerge: 'restart', vAlign: 'center', borders: line }),
@@ -1100,7 +1157,9 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
   if (para3) x += TO_p(para3, { jc: 'both', ind: { firstLine: 720 }, after: 160 });
   x += TO_p('', {});
   // স্বাক্ষর
-  var sig = [];
+  var sig = [], ovs = TO_variantSig(order);
+  if (ovs === 'signed') sig.push('স্বাঃ/-');
+  if (ovs === 'blank') x += TO_p('') + TO_p('');
   if (order.signName) sig.push('(' + order.signName.replace(/^\(|\)$/g, '') + ')');
   if (order.signDesig) sig.push(order.signDesig);
   if (order.signExtra) sig.push(order.signExtra);
@@ -1113,7 +1172,7 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
     x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
   });
   // অনুলিপির স্বাক্ষরকারী (যেমন উপপরিচালক, প্রশাসন — পক্ষে-মহাপরিচালক)
-  if (order.copySigner && String(order.copySigner).trim()) {
+  if (ovs !== 'blank' && order.copySigner && String(order.copySigner).trim()) {
     x += TO_p(''); x += TO_p('');
     x += TO_lines([order.copySigner], { jc: 'center', ind: { left: 5040 }, keepNext: true });
   }
@@ -1141,7 +1200,7 @@ function TO_letterXml(L, S, hasImage, pageBreak) {
   var x;
   if (L.noHead && L.headLines && L.headCorner && (!L.noSlogan || (!L.noLogo && hasImage))) x = TO_letterhead(L, S, hasImage, pageBreak, true);
   else {
-    x = L.noHead ? TO_p('', { pageBreakBefore: !!pageBreak }) : TO_letterhead(L, S, hasImage, pageBreak);
+    x = L.noHead ? TO_p('', { pageBreakBefore: !!pageBreak }) + (L.variant === 'draft' ? TO_draftMark(true) : '') : TO_letterhead(L, S, hasImage, pageBreak);
     if (L.noHead && L.headLines) x += TO_lines(S.headerLines || [], { jc: 'center' });
   }
   TO_LATIN_SMALL = true;
@@ -1194,7 +1253,7 @@ function TO_letterBody(L) {
       return;
     }
     if (b.t === 'table') {
-      var total = 9923, cols = b.cols, sumw = cols.reduce(function (a, c) { return a + (c.w || 1); }, 0);
+      var total = 9029 - (b.ind || 0), cols = b.cols, sumw = cols.reduce(function (a, c) { return a + (c.w || 1); }, 0);
       var grid = cols.map(function (c) { return Math.round((c.w || 1) * total / sumw); });
       var rows = b.noHeader ? [] : [TO_tr(cols.map(function (c, i) { return TO_tc(TO_p(c.h, { jc: 'center', b: b.hb !== false, sz: b.sz }), { w: grid[i], vAlign: 'center' }); }), { header: true })];
       if (b.numRow) rows.push(TO_tr(cols.map(function (c, i) { return TO_tc(TO_p(TO_bnDigits(i + 1), { jc: 'center', sz: b.sz }), { w: grid[i], vAlign: 'center' }); }), { header: true }));
@@ -1225,13 +1284,15 @@ function TO_letterBody(L) {
     if (b.t === 'sigs4') {
       var pp4 = (b.people || []).filter(function (p) { return p.some(function (q) { return String(q || '').trim(); }); });
       if (!pp4.length) return;
-      var g4 = [2480, 2481, 2481, 2481], r4 = [];
-      var pad = (4 - pp4.length % 4) % 4, cells = [];
-      for (var q = 0; q < pp4.length; q++) { if (q === pp4.length - (pp4.length % 4 || 4) && pad) for (var z = 0; z < pad; z++) cells.push(null); cells.push(pp4[q]); }
-      for (var rr = 0; rr < cells.length; rr += 4) {
-        r4.push(TO_tr([0, 1, 2, 3].map(function (k) {
+      /* ১.১.২: এক সারিতে কতজন (১-৫, শুরুতে ৪); পরের সারিগুলোর ওপরে সইয়ের জায়গা বেশি */
+      var per = Math.max(1, Math.min(5, parseInt(b.perRow, 10) || 4)), tw = 9029, g4 = [], r4 = [], kk;
+      for (kk = 0; kk < per; kk++) g4.push(Math.floor(tw / per) + (kk < tw % per ? 1 : 0));
+      var pad = (per - pp4.length % per) % per, cells = [];
+      for (var q = 0; q < pp4.length; q++) { if (q === pp4.length - (pp4.length % per || per) && pad) for (var z = 0; z < pad; z++) cells.push(null); cells.push(pp4[q]); }
+      for (var rr = 0; rr < cells.length; rr += per) {
+        r4.push(TO_tr(g4.map(function (gw, k) {
           var c = cells[rr + k];
-          return TO_tc(c ? TO_p('') + TO_p('') + TO_lines(c, { jc: 'center', sz: 20 }) : TO_p(''), { w: g4[k], vAlign: 'bottom' });
+          return TO_tc(c ? TO_p('') + TO_p('') + (rr > 0 ? TO_p('') + TO_p('') : '') + TO_lines(c, { jc: 'center', sz: 20 }) : TO_p(''), { w: gw, vAlign: 'bottom' });
         }), {}));
       }
       x += TO_p('') + TO_tbl(g4, r4, { ind: 0 });
@@ -1257,14 +1318,15 @@ function TO_letterBody(L) {
   function signBlock(lines, ind) {
     return TO_lines(lines, { jc: 'center', ind: { left: ind }, keepNext: true });
   }
-  var sig = [];
+  var sig = [], vs = TO_variantSig(L), swa = vs === 'signed' ? true : vs === 'blank' ? false : L.swa;
   if (L.closing) sig.push(L.closing);
-  if (L.swa) sig.push('স্বাঃ/-');
+  if (swa) sig.push('স্বাঃ/-');
   if (L.signName) sig.push('(' + String(L.signName).replace(/^\(|\)$/g, '') + ')');
   if (L.signDesig) sig.push(L.signDesig);
   if (L.signExtra) sig.push(L.signExtra);
-  if (sig.length > (L.swa ? 1 : 0) + (L.closing ? 1 : 0) || (L.closing && sig.length)) {
+  if (sig.length > (swa ? 1 : 0) + (L.closing ? 1 : 0) || (L.closing && sig.length)) {
     x += TO_p('');
+    if (vs === 'blank') x += TO_p('') + TO_p('');   /* হাতে সইয়ের জায়গা */
     for (var e = 0; e < (L.signSpace || 0); e++) x += TO_p('');
     x += signBlock(sig, 5760);
   }
@@ -1275,7 +1337,7 @@ function TO_letterBody(L) {
     dist.forEach(function (c, i) { x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE }); });
   }
   var copies = (L.copies || []).filter(function (s) { return String(s).trim(); });
-  var sign2 = (L.sign2 || []).filter(function (s) { return String(s).trim(); });
+  var sign2 = vs === 'blank' ? [] : (L.sign2 || []).filter(function (s) { return String(s).trim(); });
   var info = (L.info || []).filter(function (s) { return String(s).trim(); });
   function sign2Xml() {
     if (!sign2.length) return '';
@@ -1935,7 +1997,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.2';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2504,16 +2566,18 @@ function generateWord(e) {
   if (noSer.length && !confirm(noSer.join(', ') + ' গ্রেডের স্মারকের শেষে "-" এর পরের নম্বর (যেমন ২৬৭১) লেখা হয়নি। তবুও Word তৈরি করবেন?')) return;
   var noMemo = draftGrades().filter(function (g) { return !memoFor(g); });
   if (noMemo.length && !confirm(noMemo.join(', ') + ' গ্রেডের স্মারক নং দেওয়া হয়নি, Word-এ সেখানে ডট থাকবে। তবুও তৈরি করবেন?')) return;
-  var orders = buildOrdersFromDraft(rows);
+  var opo = LT_orderParts(function () { return buildOrdersFromDraft(rows); });
+  if (!opo.orders.length) { toast('নিচের টিক-ঘর থেকে অন্তত একটি অংশ (মূল পত্র, খসড়া বা জিও) বাছুন', true); return; }
+  var orders = opo.orders;
   // ফাইলের নাম: নাম_গ্রেড_আদেশের তারিখ_তৈরির সময়, যেন একই দিনের ফাইলও আলাদা চেনা যায়
   var od = isoToDate(DB.draft.meta.orderDate) || new Date(), now = new Date();
   var stamp = bn(TO_pad2(od.getDate()) + '-' + TO_pad2(od.getMonth() + 1) + '-' + od.getFullYear()) + '_' + bn(TO_pad2(now.getHours()) + TO_pad2(now.getMinutes()));
   var name0 = safeName(DB.settings.fileName || 'বদলি_অফিস_আদেশ');
   // ৮.৫: ফাইলের নামে কার বদলি তা বোঝা যায় (একজন হলে নাম, বেশি হলে প্রথম জন ও মোট সংখ্যা)
-  var who = function (os) { var nm = []; os.forEach(function (o) { o.officers.forEach(function (x) { if (x.name) nm.push(String(x.name).replace(/^(ডাঃ|ডা\.|জনাব|বেগম)\s*/, '').trim()); }); }); return nm.length ? (nm[0] + (nm.length > 1 ? ' ও আরও ' + bn(nm.length - 1) + ' জন' : '')) : ''; };
-  var fname = function (os) { return safeName((name0 + '_' + os.map(function (o) { return o.grade; }).join('-') + '_গ্রেড_' + who(os)).slice(0, 90)).replace(/_+$/, '') + '_' + stamp + '.docx'; };
+  var who = function (os) { var nm = []; os.forEach(function (o) { o.officers.forEach(function (x) { var xn = x.name ? String(x.name).replace(/^(ডাঃ|ডা\.|জনাব|বেগম)\s*/, '').trim() : ''; if (xn && nm.indexOf(xn) < 0) nm.push(xn); }); }); return nm.length ? (nm[0] + (nm.length > 1 ? ' ও আরও ' + bn(nm.length - 1) + ' জন' : '')) : ''; };
+  var fname = function (os) { return safeName((name0 + '_' + os.map(function (o) { return o.grade; }).filter(function (g, i, A) { return A.indexOf(g) === i; }).join('-') + '_গ্রেড_' + who(os)).slice(0, 90)).replace(/_+$/, '') + '_' + stamp + '.docx'; };
   var files = (DB.settings.separateFiles && orders.length > 1) ? orders.map(function (o) { return { orders: [o], name: fname([o]) }; }) : [{ orders: orders, name: fname(orders) }];
-  var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + orders.map(function (o) { return o.grade + ' গ্রেড ' + bn(o.officers.length) + ' জন'; }).join(', ');
+  var dmsg = 'Word ফাইল তৈরি হয়েছে (' + opo.label + '): ' + orders.filter(function (o) { return o.variant === orders[0].variant; }).map(function (o) { return o.grade + ' গ্রেড ' + bn(o.officers.length) + ' জন'; }).join(', ');
   if (direct) LT_downloadFiles(files, dmsg); else LT_previewThenDownload(orders, files, dmsg);
 }
 
@@ -3448,8 +3512,8 @@ function LT_tourPerson(v, dg) {
   return LT_joinOr(arr, ', ');
 }
 function LT_tourWho(v, dg) {
-  if (String(v.who || '').trim()) return String(v.who).trim();
-  if (dg) return 'মহাপরিচালক মহোদয়ের';
+  /* ১.১.২: "সূচি কার" ঘর বাদ; যিনি সফর করবেন তা থেকে নিজে */
+  if (dg) { var dp = String(v.person || '').trim().replace(/[।,]\s*$/, ''); return !dp || /^মহাপরিচালক/.test(dp) ? 'মহাপরিচালক মহোদয়ের' : LT_gen(dp); }
   var sel = LT_TOUR_PERSONS.filter(function (p) { return (v.persons || []).indexOf(p.k) >= 0; });
   return sel.length ? LT_joinOr(sel.map(function (p) { return p.desig; })) + ' মহোদয়ের' : '';
 }
@@ -3457,8 +3521,8 @@ var LT_TOUR_MEMO = '৩৩.০১.০০০০.০০০.১০১.১৯.৩১
 function LT_tour(id, name, dg) {
   var cols = [{ h: 'তারিখ ও বার', w: 1.6, c: true, merge: true, b: true, k: 'tdate' }, { h: 'সময়', w: 1.3 }, { h: 'বিবরণ', w: 4.4 },
     { h: 'যাতায়াত', w: 1.2, c: true }, { h: 'মন্তব্য/ব্যবস্থাপনা', w: 1.9, c: true, mergeSame: true }];
-  var pcols = [{ h: 'তারিখ', inp: 'date', cw: '9.5em' }, { h: 'বার', inp: 'weekday', cw: '8.5em' }, { h: 'সময়', cw: '8em' }, { h: 'বিবরণ', ta: true }, { h: 'যাতায়াত', inp: 'travel', cw: '8.5em' }, { h: 'মন্তব্য/ব্যবস্থাপনা', inp: 'mgmt' }];
-  var personF = dg ? { k: 'person', label: 'যিনি সফর করবেন (ফাঁকা রাখলে মহাপরিচালকের নাম নিজে বসবে; অন্য কেউ হলে লিখুন)', t: 'text', list: [LT_DG_PERSON], def: '' } :
+  var pcols = [{ h: 'তারিখ ও বার', inp: 'date', wd: true, cw: '8.6em' }, { h: 'বার', inp: 'weekday', hidden: true }, { h: 'সময়', ta: true, big: true, cw: '7.4em' }, { h: 'বিবরণ', ta: true, big: true }, { h: 'যাতায়াত', inp: 'travel', cw: '4.6em' }, { h: 'মন্তব্য/ব্যবস্থাপনা', inp: 'mgmt', cw: '9.5em' }];
+  var personF = dg ? { k: 'person', label: 'যিনি সফর করবেন (মহাপরিচালক নিজে বসে আছে; অন্য কেউ হলে বদলান)', t: 'text', list: [LT_DG_PERSON], def: LT_DG_PERSON } :
     { k: 'persons', label: 'যিনি সফর করবেন (একজন বা দুজনই বাছাই করা যায়)', t: 'ticks', opts: LT_TOUR_PERSONS.map(function (p) { return { k: p.k, label: p.name + ', ' + p.desig }; }), def: [] };
   var fields = [
     { k: 'open', label: 'শুরু যেভাবে', t: 'select', opts: ['অনুচ্ছেদ দিয়ে', 'শিরোনাম দিয়ে (…-এর ভ্রমণ সূচি)'], def: 'অনুচ্ছেদ দিয়ে' },
@@ -3469,7 +3533,6 @@ function LT_tour(id, name, dg) {
     { k: 'dFrom', label: 'সফরের তারিখ (শুরু; সফরসূচির প্রথম সারিতে নিজে বসবে)', t: 'date', def: '' },
     { k: 'dTo', label: 'শেষ তারিখ বা ফেরার দিন (সফরসূচির শেষ সারিতে নিজে বসবে; এক দিনের সফরে ফাঁকা)', t: 'date', def: '' },
     { k: 'places', label: 'কোথায় যাবেন: বিভাগ → জেলা → উপজেলা (প্রতি গন্তব্য আলাদা সারিতে; উপজেলা বাছলে নিচের সফরসূচিতে বিবরণ ও ব্যবস্থাপনার খসড়া নিজে বসবে, পরে বদলানো যায়)', t: 'places', uz: true, def: [{ div: '', dist: '' }] },
-    { k: 'who', label: dg ? 'সূচি কার (যেমন: মহাপরিচালক মহোদয়ের)' : 'সূচি কার (ফাঁকা রাখলে ওপরের টিক থেকে নিজে বসবে)', t: 'text', def: dg ? 'মহাপরিচালক মহোদয়ের' : '' },
     { k: 'plan2', label: 'সফরসূচি (একই দিনের পরের সারিতে তারিখ ফাঁকা রাখুন, ঘর জুড়ে যাবে; নতুন সারি শেষ সারির ওপরে বসবে; পরপর একই ব্যবস্থাপনা হলে ঘর জুড়ে যাবে)', t: 'rows', cols: pcols, addBeforeLast: true, insert: true,
       def: [['', '', 'সকাল ০৬.০০', 'নিজ বাসভবন ঢাকা হতে ............ এর উদ্দেশ্যে যাত্রা', 'সড়ক পথে', ''],
         ['', '', 'সকাল ১০.০০', '............', '', ''], ['', '', 'দুপুর ০১.৩০', 'নামাজ ও মধ্যাহ্ন বিরতি', '', ''],
@@ -3485,8 +3548,13 @@ function LT_tour(id, name, dg) {
     fields: fields,
     copies: ['{সফরের জেলা-বিভাগ}', LT_C.acc, LT_C.admin, LT_C.cafo, '{সফরসঙ্গী}', 'অফিস কপি।'],
     migrate: function (v) {
+      if (!v._v112) {   /* ১.১.২: যিনি সফর করবেন ঘরে মহাপরিচালক নিজে; সূচি কার ঘর বাদ; যাতায়াতে নৌ পথ নেই */
+        v._v112 = 1; v.who = '';
+        if (dg && !String(v.person || '').trim()) v.person = LT_DG_PERSON;
+        if (Array.isArray(v.plan2)) v.plan2.forEach(function (r) { if (r && /^নৌ/.test(String(r[4] || '').trim())) r[4] = ''; });
+      }
       if (v._v85) return; v._v85 = 1;
-      if (dg && v.person === LT_DG_PERSON) v.person = '';
+      
       if (!dg) { if (/^ডাঃ \.{4,}/.test(String(v.person || ''))) v.person = ''; if (v.who === 'উপপরিচালক (প্রশাসন) মহোদয়ের') v.who = ''; if (!Array.isArray(v.persons)) v.persons = []; }
       if (Array.isArray(v.places)) v.places.forEach(function (p) { delete p.dlo; delete p.dd; });
       var P = v.plan2; if (Array.isArray(P) && P.length && /^নিজ বাসভবনে উপস্থিতি$/.test(String(P[P.length - 1][3] || '').trim())) P[P.length - 1][3] = LT_TOUR_RET;
@@ -4344,7 +4412,7 @@ function LT_fieldHtml(f, v) {
     }).join('') + '</fieldset>';
   }
   if (f.t === 'date') return '<label>' + lab + '<input type="date" data-lf="' + f.k + '" value="' + esc(val) + '"></label>';
-  if (f.t === 'ta' || f.t === 'lines') return '<label class="wide">' + lab + '<textarea data-lf="' + f.k + '" rows="' + (f.rows || (f.t === 'lines' ? 4 : 3)) + '">' + esc(val) + '</textarea>' +
+  if (f.t === 'ta' || f.t === 'lines') return '<label class="wide">' + lab + '<textarea data-lf="' + f.k + '" rows="' + (f.rows || (f.t === 'lines' ? 4 : 3)) + '"' + (f.big ? ' data-big="1"' : '') + '>' + esc(val) + '</textarea>' +
     (LT_isRecipField(f) ? '<span class="pick-bar"><button type="button" class="small" data-lpickf="' + f.k + '">+ তালিকা থেকে যুক্ত করুন</button></span>' : '') + '</label>';
   if (f.t === 'cards') {
     var cv = Array.isArray(val) ? val.map(function (x) { return Array.isArray(x) ? x[0] : x; }) : LT_lines(val); if (!cv.length) cv = [''];
@@ -4406,27 +4474,43 @@ function LT_fieldHtml(f, v) {
     var hasPerson = cols.some(function (c) { return /^(namedesig|person|namegr|name)$/.test(c.k || ''); });
     return '<fieldset class="wide rows-ed"><legend>' + esc(f.label) + '</legend>' +
       (hasPerson ? '<div class="search-wrap"><input data-lsearch="' + f.k + '" placeholder="গ্রেডেশন নম্বর বা নাম লিখে খুঁজুন: পাওয়া গেলে নতুন সারিতে বসবে" autocomplete="off"><div class="sugg" data-lsugg="' + f.k + '"></div></div>' : '') +
-      '<table><thead><tr>' + cols.map(function (c) { return '<th' + (c.cw ? ' style="width:' + c.cw + '"' : '') + '>' + esc(c.h) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+      '<table><thead><tr>' + cols.map(function (c) { return c.hidden ? '' : '<th' + (c.cw ? ' style="width:' + c.cw + '"' : '') + '>' + esc(c.h) + '</th>'; }).join('') + '<th class="rc-th"></th></tr></thead><tbody>' +
       rows.map(function (r, ri) {
+        var firstVis = cols.findIndex(function (c) { return !c.hidden; });
+        var insB = f.insert && ri < rows.length - 1 ? '<button class="small ins-btn" data-lrins="' + f.k + '.' + ri + '" title="এই সারির নিচে নতুন সারি">+ নিচে সারি</button>' : '';
         return '<tr>' + cols.map(function (c, ci) {
           var key = f.k + '.' + ri + '.' + ci;
-          if (c.serial) return '<td class="nowrap">' + bn(ri + 1) + '.</td>';
-          if (c.inp === 'date') return '<td><input type="date" data-lr="' + key + '" value="' + esc(r[ci] || '') + '"></td>';
-          if (c.inp === 'mgmt') {
-            var mo = LT_mgOpts(v.places), mk = String(r[ci + 1] || '').split('|');
-            return '<td class="mg-cell">' + (mo.length ? mo.map(function (o) { return '<label class="inline mg-tick"><input type="checkbox" data-lmg="' + f.k + '.' + ri + '.' + (ci + 1) + '" value="' + esc(o.key) + '"' + (mk.indexOf(o.key) >= 0 ? ' checked' : '') + '> ' + esc(o.label) + '</label>'; }).join('') : '<span class="muted" style="font-size:13px">ওপরে জেলা/বিভাগ বাছলে টিক আসবে</span>') +
-              '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="অন্য মন্তব্য (ঐচ্ছিক)"></td>';
-          }
-          if (c.ta) return '<td><textarea class="grow" data-lr="' + key + '" rows="3">' + esc(r[ci] || '') + '</textarea></td>';
-          if (c.inp === 'travel' || c.opts) return '<td class="tv-cell"><span class="tv-btns">' + (c.opts || ['সড়ক পথে', 'আকাশ পথে', 'নৌ পথে']).map(function (o) { return '<button type="button" class="choice small' + (String(r[ci] || '').trim() === o ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + o + '">' + o.replace(' পথে', '') + '</button>'; }).join('') + '</span>' + (c.noFree ? '' : '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="বা লিখুন">') + '</td>';
-          if (c.roleBtns && ri === 0) return '<td class="tv-cell"><span class="tv-btns">' + c.roleBtns.map(function (o) { return '<button type="button" class="choice small' + (String(r[ci] || '').trim() === o ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + o + '"' + (f.syncKey ? ' data-sync="' + f.syncKey + '"' : '') + '>' + o + '</button>'; }).join('') + '</span></td>';
-          if (c.inp === 'weekday') return '<td><select data-lr="' + key + '"><option value=""></option>' + LT_WEEKDAYS.map(function (w) { return '<option' + (w === r[ci] ? ' selected' : '') + '>' + w + '</option>'; }).join('') + '</select></td>';
-          return '<td><input data-lr="' + key + '" value="' + esc(r[ci] || '') + '"></td>';
-        }).join('') + '<td class="nowrap">' + (f.order !== false && !(f.pinEnds && (ri === 0 || ri === rows.length - 1)) ? '<button class="small" data-lrup="' + f.k + '.' + ri + '" title="ওপরে">↑</button><button class="small" data-lrdown="' + f.k + '.' + ri + '" title="নিচে">↓</button>' : '') +
-          '<button class="small danger" data-lrdel="' + f.k + '.' + ri + '" title="সারি বাদ দিন">✕</button>' + (f.insert && ri < rows.length - 1 ? '<br><button class="small ins-btn" data-lrins="' + f.k + '.' + ri + '" title="এই সারির নিচে নতুন সারি">+ নিচে সারি</button>' : '') + '</td></tr>';
+          if (c.hidden) return '';
+          var cellH = LT_rowCell(f, v, r, ri, c, ci, key, rows);
+          return ci === firstVis && insB ? cellH.replace(/<\/td>$/, '<div class="ins-wrap">' + insB + '</div></td>') : cellH;
+        }).join('') + '<td class="rc-ctl"><div class="rc-col"><button class="small danger" data-lrdel="' + f.k + '.' + ri + '" title="সারি বাদ দিন">✕</button>' +
+          (f.order !== false && !(f.pinEnds && (ri === 0 || ri === rows.length - 1)) ? '<button class="small" data-lrup="' + f.k + '.' + ri + '" title="ওপরে">↑</button><button class="small" data-lrdown="' + f.k + '.' + ri + '" title="নিচে">↓</button>' : '') + '</div></td></tr>';
       }).join('') + '</tbody></table><button class="small" data-lradd="' + f.k + '" style="margin-top:6px">' + (f.addLabel || '+ নতুন সারি') + (f.addBeforeLast ? ' (শেষ সারির ওপরে)' : '') + '</button></fieldset>';
   }
   return '';
+}
+/* ১.১.২: সারির একটি ঘর (তারিখের নিচে বার; বড় লেখার ঘরে চাপলে বড় পপআপ) */
+function LT_rowCell(f, v, r, ri, c, ci, key, rows) {
+  var big = c.big ? ' data-big="1"' : '';
+  if (c.serial) return '<td class="nowrap">' + bn(ri + 1) + '.</td>';
+  if (c.inp === 'date') {
+    var dd0 = isoToDate(r[ci] || '');
+    return '<td class="dt-cell"><input type="date" data-lr="' + key + '" value="' + esc(r[ci] || '') + '">' + (c.wd ? '<div class="wd-under" data-wdfor="' + key + '">' + (dd0 ? LT_WEEKDAYS[dd0.getDay()] : '') + '</div>' : '') + '</td>';
+  }
+  if (c.inp === 'mgmt') {
+    var mo = LT_mgOpts(v.places), mk = String(r[ci + 1] || '').split('|');
+    return '<td class="mg-cell">' + (mo.length ? mo.map(function (o) { return '<label class="inline mg-tick"><input type="checkbox" data-lmg="' + f.k + '.' + ri + '.' + (ci + 1) + '" value="' + esc(o.key) + '"' + (mk.indexOf(o.key) >= 0 ? ' checked' : '') + '> ' + esc(o.label) + '</label>'; }).join('') : '<span class="muted" style="font-size:13px">ওপরে জেলা/বিভাগ বাছলে টিক আসবে</span>') +
+      '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="অন্য মন্তব্য (ঐচ্ছিক)"' + big + '></td>';
+  }
+  if (c.ta) return '<td><textarea class="grow" data-lr="' + key + '" rows="' + (c.big && c.cw ? 2 : 3) + '"' + big + '>' + esc(r[ci] || '') + '</textarea></td>';
+  if (c.inp === 'travel' || c.opts) {
+    /* ১.১.২: যাতায়াতে শুধু দুটি বোতাম (সড়ক/আকাশ); লেখার ঘর বা প্রস্তাব নেই; আবার চাপলে উঠে যায় */
+    var opts = c.opts || ['সড়ক পথে', 'আকাশ পথে'], free = c.inp !== 'travel' && !c.noFree;
+    return '<td class="tv-cell"><span class="tv-btns' + (c.inp === 'travel' ? ' tv-col' : '') + '">' + opts.map(function (o) { var on = String(r[ci] || '').trim() === o; return '<button type="button" class="choice small' + (on ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + (on && c.inp === 'travel' ? '' : o) + '">' + o.replace(' পথে', '') + '</button>'; }).join('') + '</span>' + (free ? '<input data-lr="' + key + '" value="' + esc(r[ci] || '') + '" placeholder="বা লিখুন">' : '') + '</td>';
+  }
+  if (c.roleBtns && ri === 0) return '<td class="tv-cell"><span class="tv-btns">' + c.roleBtns.map(function (o) { return '<button type="button" class="choice small' + (String(r[ci] || '').trim() === o ? ' on' : '') + '" data-lrset="' + key + '" data-val="' + o + '"' + (f.syncKey ? ' data-sync="' + f.syncKey + '"' : '') + '>' + o + '</button>'; }).join('') + '</span></td>';
+  if (c.inp === 'weekday') return '<td><select data-lr="' + key + '"><option value=""></option>' + LT_WEEKDAYS.map(function (w) { return '<option' + (w === r[ci] ? ' selected' : '') + '>' + w + '</option>'; }).join('') + '</select></td>';
+  return '<td><input data-lr="' + key + '" value="' + esc(r[ci] || '') + '"' + big + '></td>';
 }
 function LT_renderLetter() {
   var pane = $('#letterPane'); if (!pane) return;
@@ -4472,7 +4556,7 @@ function LT_renderLetter() {
       '<div class="meta"><label>বিবেচ্য পত্রের নম্বর (ঐচ্ছিক; নোট শুরু হবে "বিবেচ্য পত্র: … সদয় দ্রষ্টব্য।" দিয়ে)<input data-lm="noteRef" value="' + esc(m.noteRef || '') + '" placeholder="যেমন: ডাক নম্বর বা পত্রের স্মারক"></label></div>' +
       '<button class="small" id="ltNoteMake">নোটের খসড়া লিখে দিন</button>' +
       '<textarea data-lm="noteText" rows="9" style="margin-top:6px">' + esc(m.noteText) + '</textarea>' +
-      '<div class="ns-box"><b>নোটে যাঁরা স্বাক্ষর করবেন</b> <span class="muted">(টিক দেওয়া জনেরা ক্রমানুসারে বসবেন, ৪ জন করে এক সারিতে)</span>' +
+      '<div class="ns-box"><b>নোটে যাঁরা স্বাক্ষর করবেন</b> <span class="muted">(টিক দেওয়া জনেরা ক্রমানুসারে বসবেন)</span> <label class="inline ns-per">এক সারিতে <select data-nsper="1">' + [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + ((parseInt(DB.settings.notePerRow, 10) || 4) === n ? ' selected' : '') + '>' + bn(n) + ' জন</option>'; }).join('') + '</select></label>' +
       m.noteSigners.map(function (p, i) {
         return '<div class="ns-row"><input type="checkbox" data-ns="' + i + '.on"' + (p.on ? ' checked' : '') + ' title="নোটে রাখুন">' +
           '<input data-ns="' + i + '.name" value="' + esc(p.name) + '" placeholder="নাম"><input data-ns="' + i + '.desig" value="' + esc(p.desig) + '" placeholder="পদবি">' +
@@ -4480,8 +4564,9 @@ function LT_renderLetter() {
       }).join('') + '<button class="small" data-nsadd="1">+ আরেকজন</button></div>' +
       '<button class="small" id="ltNoteSignSave">এই স্বাক্ষরের তালিকা সব নোটে রাখুন</button>') + '</div>' +
     '<div class="actions"><button id="ltPreview">চিঠিটা দেখুন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
-    '</div><div class="lt-gutter" title="টেনে ডানে-বামে সরান"></div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b>' + '<span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span>' +
-    '<label class="inline"><input type="checkbox" id="ltLiveOn"' + (DB.settings.livePreview === false ? '' : ' checked') + '> চালু</label></div><div class="lt-live-body" id="ltLive"></div></aside></div>';
+    LT_partsBar(m.noteMode !== 'none') +
+    '</div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b>' + '<span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span>' +
+    '<span class="lv-parts" id="ltLiveParts"></span><label class="inline"><input type="checkbox" id="ltLiveOn"' + (DB.settings.livePreview === false ? '' : ' checked') + '> চালু</label></div><div class="lt-live-body" id="ltLive"></div></aside></div>';
   Array.prototype.forEach.call(pane.querySelectorAll('textarea.grow, .cards-ed textarea'), LT_grow);
   LT_liveSoon(0);
 }
@@ -4608,6 +4693,9 @@ function LT_buildLetter(subId) {
 /* ---------- নথির নোট ---------- */
 /** পত্রের লেখা থেকে নোটের খসড়া: "করা হলো" → "করা যেতে পারে", শেষে অনুমোদনের বাক্য */
 var LT_NOTE_TABLE = '[ছক: পত্রের ছকের মতো]';
+var LT_NOTE_END_MUL = 'মুদ্রিত পত্র সদয় অনুমোদনের জন্য পেশ করা হলো।';
+var LT_NOTE_END_DRAFT = 'খসড়া পত্র অনুমোদনের জন্য নথিতে পেশ করা হলো।';
+var LT_NOTE_END_JIO = 'মুদ্রিত খসড়া পত্র মহোদয় কর্তৃক অনুমোদিত। চূড়ান্ত পত্র স্বাক্ষরের জন্য পেশ করা হলো।';
 function LT_noteEndText(k) {
   return (typeof X86_NOTE_END !== 'undefined' && X86_NOTE_END[k]) || (k === 'sign' ? 'মুদ্রিত পত্র সদয় স্বাক্ষরের জন্য নথি পেশ করা হলো।' : k === 'dg' ? 'মহাপরিচালক মহোদয়ের সদয় অনুমোদনের জন্য নথিতে পেশ করা হলো।' : 'সদয় বিবেচনা ও অনুমোদনের জন্য নথিতে পেশ করা হলো।');
 }
@@ -4660,6 +4748,17 @@ function LT_buildNote(subId) {
   var found = LT_findSub(subId), m = LT_common(found.sub);
   var lines = String(m.noteText || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
   if (!lines.length) lines = LT_noteDraft(subId).split('\n');
+  /* ১.১.২: টিক অনুযায়ী নোটের শেষ লাইন (অরণ্যের দেওয়া বাক্য):
+     খসড়া থাকলে "খসড়া পত্র অনুমোদনের জন্য নথিতে পেশ করা হলো।"; জিও-ও থাকলে স্বাক্ষরের পরে আরেক অনুচ্ছেদ ও আবার স্বাক্ষর;
+     খসড়া ছাড়া জিও হলে শুধু সেই অনুচ্ছেদ; শুধু মূল পত্র হলে "মুদ্রিত পত্র সদয় অনুমোদনের জন্য পেশ করা হলো।" */
+  var pp = LT_parts(), endLine = '', jio2 = false;
+  if (pp.draft !== false) { endLine = LT_NOTE_END_DRAFT; jio2 = pp.jio !== false; }
+  else if (pp.jio !== false) endLine = LT_NOTE_END_JIO;
+  else if (pp.mul !== false) endLine = LT_NOTE_END_MUL;
+  if (endLine && lines.length) {
+    var li = lines.length - 1;
+    if (/পেশ\s*(করা\s*)?(হলো|হল)[।.]?\s*$/.test(lines[li])) lines[li] = endLine; else lines.push(endLine);
+  }
   var subj = '';
   if (/^বিষয়\s*[ঃ:]/.test(lines[0])) subj = lines.shift().replace(/^বিষয়\s*[ঃ:]\s*/, '');
   var people = (m.noteSigners || []).filter(function (p) { return p.on && (String(p.name || '').trim() || String(p.desig || '').trim()); }).map(function (p) {
@@ -4670,8 +4769,40 @@ function LT_buildNote(subId) {
   if (ti >= 0 && found.sub.table) nb = [{ t: 'para', text: lines.slice(0, ti).map(TO_bnDigits).join('\n') }, found.sub.table.call(found.sub, LT_bv(LT_draft(found.sub))), { t: 'para', text: lines.slice(ti + 1).map(TO_bnDigits).join('\n'), after: 160 }];
   else nb = [{ t: 'para', text: lines.filter(function (x) { return x !== LT_NOTE_TABLE; }).map(TO_bnDigits).join('\n'), after: 160 }];
   return { kind: 'letter', grade: 'নোট', isNote: true, noHead: true, title: '', subject: TO_bnDigits(subj), subjectPlain: true,
-    blocks: nb.concat([{ t: 'sigs4', people: people }]),
+    blocks: (function () {
+      var sg = { t: 'sigs4', people: people, perRow: parseInt(DB.settings.notePerRow, 10) || 4 };
+      var bl = nb.concat([sg]);
+      if (jio2) bl = bl.concat([{ t: 'blank' }, { t: 'para', text: LT_NOTE_END_JIO, after: 160, keepNext: true }, sg]);
+      return bl;
+    })(),
     signName: '', signDesig: '', signExtra: '', copies: [], info: [], sign2: [], dateLines: TO_dateLines(null, new Date()), officers: [] };
+}
+
+/* ---------- ১.১.২: চার অংশ: মূল পত্র, খসড়া, জিও, নোট (যেগুলোতে টিক, সেগুলোই দৃশ্যে ও Word-এ, এই ক্রমে) ---------- */
+var LT_PARTS = [['mul', 'মূল পত্র'], ['draft', 'খসড়া'], ['jio', 'জিও'], ['note', 'নোট']];
+function LT_parts() { var p = DB.settings.parts; if (!p || typeof p !== 'object') p = DB.settings.parts = { mul: true, draft: true, jio: true }; return p; }
+function LT_partsBar(noteOn, noNote) {
+  var p = LT_parts();
+  return '<div class="parts-bar"><b>যা দেখাবে ও Word-এ নামবে:</b>' + LT_PARTS.filter(function (x) { return !(noNote && x[0] === 'note'); }).map(function (x, i) {
+    var on = x[0] === 'note' ? noteOn : p[x[0]] !== false;
+    return '<label class="inline"><input type="checkbox" data-part="' + x[0] + '"' + (on ? ' checked' : '') + '> ' + bn(i + 1) + '. ' + x[1] + '</label>';
+  }).join('') + '</div>';
+}
+function LT_partOrders(subId) {
+  var p = LT_parts(), m = LT_common(LT_findSub(subId).sub), lets = [], names = [];
+  ['mul', 'draft', 'jio'].forEach(function (k, i) { if (p[k] !== false) { var L = LT_buildLetter(subId); L.variant = k; lets.push(L); names.push(LT_PARTS[i][1]); } });
+  var N = m.noteMode && m.noteMode !== 'none' ? LT_buildNote(subId) : null;
+  if (N) names.push('নোট');
+  return { letters: lets, note: N, orders: N ? lets.concat([N]) : lets, label: names.join(', ') };
+}
+/* বদলি আদেশ: নোট নেই, তিন অংশ */
+function LT_orderParts(make) {
+  var p = LT_parts(), out = [], names = [];
+  ['mul', 'draft', 'jio'].forEach(function (k, i) {
+    if (p[k] === false) return; names.push(LT_PARTS[i][1]);
+    if (make) make().forEach(function (o) { o.variant = k; out.push(o); });
+  });
+  return { orders: out, label: names.join(', ') };
 }
 
 /* ---------- সরাসরি দৃশ্য (লিখতে লিখতে ডান পাশে) ---------- */
@@ -4681,7 +4812,8 @@ function LT_ordersHtml(orders) {
     var docXml = parts.filter(function (p) { return p.name === 'word/document.xml'; })[0].text;
     var img = parts.filter(function (p) { return /^word\/media\//.test(p.name); })[0];
     var h = LT_docxToHtml(docXml, img ? ('data:image/' + (/png$/.test(img.name) ? 'png' : 'jpeg') + ';base64,' + img.b64) : '');
-    var tag = o.isNote ? 'নোটাংশ (একই Word ফাইলে, পত্রের পরের পাতায়)' : (orders.length > 1 ? (i === 0 ? 'পত্র' : 'পরের আদেশ (নতুন পাতা)') : '');
+    var vlab = { mul: '১. মূল পত্র', draft: '২. খসড়া', jio: '৩. জিও' }[o.variant];
+    var tag = o.isNote ? '৪. নোট (নোটাংশ)' : vlab ? vlab + (o.kind !== 'letter' && o.grade ? ' · ' + o.grade + ' গ্রেড' : '') : (orders.length > 1 ? (i === 0 ? 'পত্র' : 'পরের আদেশ (নতুন পাতা)') : '');
     return (tag ? '<div class="pv-sep' + (o.isNote ? ' note' : '') + '">' + tag + '</div>' : '') + h;
   }).join('');
 }
@@ -4724,14 +4856,16 @@ function LT_liveRender() {
     if (on.id === 'tab-letter' && LT_cur && LT_findSub(LT_cur)) {
       box = $('#ltLive'); if (!box) return;
       var m = LT_common(LT_findSub(LT_cur).sub);
-      var L = LT_buildLetter(LT_cur);
-      var N = m.noteMode && m.noteMode !== 'none' ? LT_buildNote(LT_cur) : null;
-      html = LT_ordersHtml(N ? [L, N] : [L]);
+      var L = LT_buildLetter(LT_cur), PO = LT_partOrders(LT_cur);
+      var lp = $('#ltLiveParts'); if (lp) lp.textContent = PO.label ? 'দেখাচ্ছে: ' + PO.label : 'কোনো অংশে টিক নেই';
+      html = PO.orders.length ? LT_ordersHtml(PO.orders) : '<p class="muted" style="padding:20px;font-size:26px">নিচের টিক-ঘরে মূল পত্র, খসড়া, জিও বা নোট বাছলে এখানে দেখা যাবে।</p>';
       var ca = $('#ltCopies'); if (ca && !m.copiesCustom && document.activeElement !== ca) ca.value = L.copies.join('\n');
     } else if (on.id === 'tab-order') {
       box = $('#ordLive'); if (!box) return;
       var rows = (DB.draft.rows || []).filter(function (r) { return r.name; });
-      html = rows.length ? LT_ordersHtml(buildOrdersFromDraft(rows)) : '<p class="muted" style="padding:20px;font-size:26px">কর্মকর্তা যোগ করলে এখানে আদেশ দেখা যাবে।</p>';
+      var opo = LT_orderParts(rows.length ? function () { return buildOrdersFromDraft(rows); } : null);
+      var olp = $('#ordLiveParts'); if (olp) olp.textContent = opo.label ? 'দেখাচ্ছে: ' + opo.label : 'কোনো অংশে টিক নেই';
+      html = rows.length ? (opo.orders.length ? LT_ordersHtml(opo.orders) : '<p class="muted" style="padding:20px;font-size:26px">নিচের টিক-ঘরে মূল পত্র, খসড়া বা জিও বাছলে এখানে দেখা যাবে।</p>') : '<p class="muted" style="padding:20px;font-size:26px">কর্মকর্তা যোগ করলে এখানে আদেশ দেখা যাবে।</p>';
     } else return;
   } catch (e) { html = '<p class="muted" style="padding:20px;font-size:26px">এই মুহূর্তে দৃশ্য দেখানো গেল না: ' + esc(e.message) + '</p>'; }
   if (box) { var y = box.parentNode.scrollTop; box.innerHTML = html; box.parentNode.scrollTop = y; }
@@ -4975,6 +5109,7 @@ function LT_init() {
       if (lf && lf.cols[+lp[2]] && lf.cols[+lp[2]].inp === 'date') {
         var wi = lf.cols.findIndex(function (c) { return c.inp === 'weekday'; }), dd = isoToDate(el.value);
         if (wi >= 0) { v[lp[0]][+lp[1]][wi] = dd ? LT_WEEKDAYS[dd.getDay()] : ''; var ws = pane.querySelector('[data-lr="' + lp[0] + '.' + lp[1] + '.' + wi + '"]'); if (ws) ws.value = v[lp[0]][+lp[1]][wi]; }
+        var wu = pane.querySelector('[data-wdfor="' + k + '"]'); if (wu) wu.textContent = dd ? LT_WEEKDAYS[dd.getDay()] : '';
       }
       saveSoon(); return;
     }
@@ -5006,6 +5141,10 @@ function LT_init() {
       var mk = String(mr[mi] || '').split('|').filter(Boolean), mx = mk.indexOf(el.value);
       if (el.checked && mx < 0) mk.push(el.value); if (!el.checked && mx >= 0) mk.splice(mx, 1);
       mr[mi] = mk.join('|'); saveSoon(); return;
+    }
+    if ((lpk = el.getAttribute('data-nsper'))) { DB.settings.notePerRow = parseInt(el.value, 10) || 4; saveSoon(); LT_liveSoon(0); return; }
+    if ((lpk = el.getAttribute('data-part')) === 'note') {
+      var nm3 = LT_common(found.sub); nm3.noteMode = el.checked ? (nm3.noteModeYes || 'same') : 'none'; (nm3.ovr = nm3.ovr || {}).noteOn = true; saveSoon(); LT_renderLetter(); return;
     }
     if ((lpk = el.getAttribute('data-lnote'))) {
       var nm2 = LT_common(found.sub); nm2.noteMode = lpk === '1' ? (nm2.noteModeYes || 'same') : 'none'; (nm2.ovr = nm2.ovr || {}).noteOn = true; saveSoon(); LT_renderLetter(); return;
@@ -5153,14 +5292,15 @@ function LT_init() {
       saveDB(); LT_renderLetter(); return;
     }
     if (el.id === 'ltWord' || el.id === 'ltPreview') {
-      var L = LT_buildLetter(sub.id);
-      var N = m.noteMode && m.noteMode !== 'none' ? LT_buildNote(sub.id) : null;
+      var PO = LT_partOrders(sub.id);
+      if (!PO.orders.length) { toast('নিচের টিক-ঘর থেকে অন্তত একটি অংশ (মূল পত্র, খসড়া, জিও বা নোট) বাছুন', true); return; }
+      var L = LT_buildLetter(sub.id), N = PO.note;
       var od = isoToDate(m.date) || new Date(), now = new Date();
       var name = safeName(LT_fileKey(sub, LT_bv(v), L)) + '_' + bn(TO_pad2(od.getDate()) + '-' + TO_pad2(od.getMonth() + 1) + '-' + od.getFullYear()) + '_' + bn(TO_pad2(now.getHours()) + TO_pad2(now.getMinutes())) + '.docx';
-      var orders = N ? [L, N] : [L];
-      var files = !N ? [{ orders: [L], name: name }] : m.noteMode === 'same' ? [{ orders: [L, N], name: name.replace(/\.docx$/, '_নোটসহ.docx') }] :
-        [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }, { orders: [L], name: name }];
-      var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + sub.name + (N ? ' (নোটসহ)' : '');
+      var orders = PO.orders, lets = PO.letters;
+      var files = !N ? [{ orders: lets, name: name }] : !lets.length ? [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }] : m.noteMode === 'same' ? [{ orders: orders, name: name.replace(/\.docx$/, '_নোটসহ.docx') }] :
+        [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }, { orders: lets, name: name }];
+      var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + sub.name + ' (' + PO.label + ')';
       if (el.id === 'ltPreview') LT_previewThenDownload(orders, files, dmsg);
       else LT_downloadFiles(files, dmsg);
     }
@@ -5708,9 +5848,9 @@ var X90_VIP = X86_send({
     { k: 'city', label: 'বিমানবন্দরের শহর (ফাঁকা রাখলে তালিকা থেকে নিজে বসবে)', t: 'text', def: '' },
     { k: 'dest', label: 'গন্তব্য (ঐচ্ছিক; যেমন: সিলেট, থাইল্যান্ডের ব্যাংকক)', t: 'text', def: '', showIf: function (v) { return v.scope !== 'আন্তর্জাতিক'; } },
     { k: 'country', label: 'যে দেশ/শহরে যাবেন (যেমন: থাইল্যান্ডের ব্যাংকক)', t: 'text', def: '', showIf: function (v) { return v.scope === 'আন্তর্জাতিক'; } },
-    { k: 'purpose', label: 'উদ্দেশ্য (যেমন: হবিগঞ্জ কৃষি বিশ্ববিদ্যালয়ের ৬ষ্ঠ প্রতিষ্ঠা বার্ষিকী অনুষ্ঠানে যোগদান; "-এর উদ্দেশ্যে" ও "শেষে" নিজে বসবে)', t: 'text', def: '' },
+    { k: 'purpose', label: 'ভ্রমণের বিবরণ / উদ্দেশ্য (যেমন: হবিগঞ্জ কৃষি বিশ্ববিদ্যালয়ের ৬ষ্ঠ প্রতিষ্ঠা বার্ষিকী অনুষ্ঠানে যোগদান; "-এর উদ্দেশ্যে" ও "শেষে" নিজে বসবে)', t: 'ta', rows: 3, big: true, def: '' },
     { k: 'flights', label: 'ফ্লাইট (প্রতি ফ্লাইট আলাদা সারি; সংযোগ ফ্লাইট থাকলে আরও সারি যোগ করুন; "দিক" বোতামে যাত্রা/ফেরা)', t: 'rows', addLabel: '+ আরও ফ্লাইট যোগ করুন',
-      cols: [{ h: 'দিক', opts: ['যাত্রা', 'ফেরা'], noFree: true, cw: '8.5em' }, { h: 'তারিখ', inp: 'date', cw: '9.5em' }, { h: 'বার', inp: 'weekday', cw: '8.5em' }, { h: 'সময় (যেমন: সকাল ০৭:১৫)', cw: '8em' }, { h: 'এয়ারলাইন্স' }, { h: 'ফ্লাইট নম্বর', cw: '7em' }, { h: 'রুট (ঐচ্ছিক)' }],
+      cols: [{ h: 'দিক', opts: ['যাত্রা', 'ফেরা'], noFree: true, cw: '8.5em' }, { h: 'তারিখ ও বার', inp: 'date', wd: true, cw: '9em' }, { h: 'বার', inp: 'weekday', hidden: true }, { h: 'সময় (যেমন: সকাল ০৭:১৫)', cw: '8em', big: true }, { h: 'এয়ারলাইন্স' }, { h: 'ফ্লাইট নম্বর', cw: '7em' }, { h: 'রুট (ঐচ্ছিক)' }],
       def: [['যাত্রা', '', '', '', '', '', ''], ['ফেরা', '', '', '', '', '', '']] },
     { k: 'comp', label: 'সফরসঙ্গী (ঐচ্ছিক; প্রতিজন আলাদা সারি; লাউঞ্জ ব্যবহারের অনুরোধে ও অনুলিপিতে বসবে)', t: 'rows', order: true, addLabel: '+ আরও সফরসঙ্গী যোগ করুন', cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি' }, { h: 'দপ্তর/ঠিকানা' }], def: [['', '', '']] },
     { k: 'prot', label: 'প্রটোকলের দায়িত্বে কর্মকর্তা (ঐচ্ছিক; প্রতিজন আলাদা সারি; প্রটোকল পাশ এঁদের অনুকূলে)', t: 'rows', order: true, addLabel: '+ আরও প্রটোকল কর্মকর্তা যোগ করুন', cols: [{ h: 'নাম', k: 'name' }, { h: 'পদবি (যেমন: প্রাণিসম্পদ কোয়ারেন্টাইন অফিসার)' }, { h: 'দপ্তর/ঠিকানা (অনুলিপির জন্য)' }], def: [['', '', '']] },
@@ -5734,7 +5874,7 @@ var X90_VIP = X86_send({
     var W = X90_who(v), A = X90_airport(v), ap = A.name, intl = v.scope === 'আন্তর্জাতিক';
     var out = X90_legs(v, 'যাত্রা'), back = X90_legs(v, 'ফেরা');
     var where = String((intl ? v.country : v.dest) || '').trim();
-    var pur = String(v.purpose || '').trim().replace(/\s*(এর|-এর)?\s*উদ্দেশ্যে$/, '');
+    var pur = String(v.purpose || '').replace(/\s*\n\s*/g, ' ').trim().replace(/\s*(এর|-এর)?\s*উদ্দেশ্যে$/, '');
     var conn = function (legs) { return legs.length ? ' (সংযোগ ফ্লাইট: ' + legs.map(function (r) { return X90_leg(r, false).replace(/ফ্লাইটযোগে$/, 'ফ্লাইট'); }).join('; ') + ')' : ''; };
     var s1 = '', s2 = '';
     if (out.length) {
@@ -6179,14 +6319,35 @@ function AU_setTheme(id) {
 }
 
 /* ---------- মূল পাতার শুভেচ্ছা অংশ ---------- */
-/* ১.১.১: সময় অনুযায়ী শুভেচ্ছা: ভোর ৫টা-১১:৫৯ সকাল, ১২টা-২:৫৯ দুপুর, ৩টা-৫:৫৯ অপরাহ্ন, ৬টা-৭:৫৯ সন্ধ্যা, রাত ৮টা-ভোর ৪:৫৯ রাত্রি */
-function AU_greet(h) { return h >= 5 && h < 12 ? 'শুভ সকাল' : h >= 12 && h < 15 ? 'শুভ দুপুর' : h >= 15 && h < 18 ? 'শুভ অপরাহ্ন' : h >= 18 && h < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি'; }
+/* ১.১.২: শুভেচ্ছার সময়সূচি (অরণ্যের দেওয়া): ভোর ৪:০০-৬:৫৯ সুপ্রভাত; ৭:০০-১১:৫৯ শুভ সকাল; ১২:০০-সূর্যাস্ত শুভ অপরাহ্ন;
+   সূর্যাস্ত-৭:৫৯ পিএম শুভ সন্ধ্যা; রাত ৮:০০-৩:৫৯ শুভরাত্রি। সূর্যাস্ত ইন্টারনেট ছাড়াই তারিখ ধরে ঢাকার হিসাবে গণনা। */
+var AU_GREETS = ['সুপ্রভাত', 'শুভ সকাল', 'শুভ অপরাহ্ন', 'শুভ সন্ধ্যা', 'শুভরাত্রি', 'শুভ দুপুর', 'শুভ রাত্রি'];
+/** ঢাকায় সেই দিনের সূর্যাস্ত, দিনের শুরু থেকে মিনিটে (বাংলাদেশ সময়, UTC+6); NOAA-র সহজ সূত্র */
+function AU_sunsetMin(d) {
+  d = d || new Date();
+  var lat = 23.8103, lon = 90.4125, tz = 6, rad = Math.PI / 180;
+  var start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 864e5);
+  var g = 2 * Math.PI / 365 * (doy - 1 + (18 - 12) / 24);
+  var eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  var ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl)) / rad;
+  return 720 - 4 * (lon - ha) - eqt + tz * 60;
+}
+function AU_greet(x) {
+  var d = x instanceof Date ? x : null, mins = d ? d.getHours() * 60 + d.getMinutes() : (+x || 0) * 60;
+  if (mins >= 240 && mins < 420) return 'সুপ্রভাত';
+  if (mins >= 420 && mins < 720) return 'শুভ সকাল';
+  var ss = AU_sunsetMin(d || new Date());
+  if (mins >= 720 && mins < ss) return 'শুভ অপরাহ্ন';
+  if (mins >= ss && mins < 1200) return 'শুভ সন্ধ্যা';
+  return 'শুভরাত্রি';
+}
 /* ১.১.১: ঘড়ি (যন্ত্রের সময়), বাংলা ও ইংরেজি তারিখ, বার */
 function AU_tickClock() {
   var t = $('#hcTime'); if (!t) return;
   var d = new Date(), h = d.getHours(), h12 = h % 12 || 12;
   t.textContent = TO_bnDigits(h12 + ':' + TO_pad2(d.getMinutes()) + ':' + TO_pad2(d.getSeconds()));
-  var hi = $('#heroHi'), g = AU_greet(h); if (hi && hi.textContent !== g && /^শুভ/.test(hi.textContent)) hi.textContent = g;
+  var hi = $('#heroHi'), g = AU_greet(d); if (hi && hi.textContent !== g && AU_GREETS.indexOf(hi.textContent) >= 0) hi.textContent = g;
   $('#hcAmpm').textContent = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 16 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
   var key = d.toDateString(); if (AU_tickClock._k === key) return; AU_tickClock._k = key;
   var dl = null; try { dl = TO_dateLines(d); } catch (e) {}
@@ -6204,15 +6365,14 @@ function AU_greetIntro() {
   var fly = function () {
     if (done) return; var b = ov.firstChild, r1 = b.getBoundingClientRect(), r2 = hi.getBoundingClientRect();
     var sc = r1.width ? r2.width / r1.width : .4, dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2), dy = (r2.top + r2.height / 2) - (r1.top + r1.height / 2);
-    ov.classList.add('go'); b.style.animation = 'none'; b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ') skewX(-6deg)';
+    ov.classList.add('go'); b.style.animation = 'none'; b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')';
     setTimeout(end, 950);
   };
   ov.addEventListener('click', end); setTimeout(fly, 1300); setTimeout(end, 2600);
 }
 function AU_renderHero() {
   var hi = $('#heroHi'); if (!hi) return;
-  var h = new Date().getHours();
-  var greet = AU_greet(h);
+  var greet = AU_greet(new Date());
   var u = AU_user(), a = DB.auth || {};
   var who = u ? (u.name || u.id) : (a.enabled ? 'অ্যাডমিন' : '');
   hi.textContent = greet + (who ? ', ' + who : '');
@@ -6498,6 +6658,157 @@ function AU_init() {
   if (a.enabled && !AU_restore()) { AU_refresh(); AU_showLogin(); return; }
   AU_refresh();
 }
+
+</script>
+<script>
+/* ===== সংস্করণ ১.১.২ (২০/১২/২০২৬): চার অংশের টিক, নিজস্ব তারিখ-বাছাই, বড় লেখার পপআপ, পূর্ণ দৃশ্যের নিচের বোতাম ===== */
+
+/* ---------- চার অংশ (মূল পত্র/খসড়া/জিও): সব পত্রে একই টিক, যন্ত্রে মনে থাকে ---------- */
+function X112_syncParts() {
+  var p = LT_parts();
+  $$('input[data-part]').forEach(function (c) { var k = c.getAttribute('data-part'); if (k !== 'note') c.checked = p[k] !== false; });
+}
+function X112_orderBar() {
+  var act = $('#tab-order .actions'); if (!act) return;
+  var old = $('#ordParts'); if (old) old.remove();
+  var d = document.createElement('div'); d.id = 'ordParts'; d.innerHTML = LT_partsBar(false, true);
+  act.parentNode.insertBefore(d, act.nextSibling);
+}
+document.addEventListener('change', function (e) {
+  var k = e.target && e.target.getAttribute && e.target.getAttribute('data-part');
+  if (!k || k === 'note') return;
+  LT_parts()[k] = e.target.checked; saveSoon(); X112_syncParts(); LT_liveSoon(0);
+});
+
+/* ---------- তারিখ: চাপলে নিজস্ব ক্যালেন্ডার; "ঠিক আছে" চাপলে তবেই বসে ---------- */
+var X112_WD = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+function X112_iso(d) { return d.getFullYear() + '-' + TO_pad2(d.getMonth() + 1) + '-' + TO_pad2(d.getDate()); }
+function X112_close(box) { if (box && box.parentNode) box.parentNode.removeChild(box); document.body.classList.remove('x112-open'); }
+function X112_fire(el) {
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function X112_datePick(el) {
+  if ($('.x112-modal')) return;
+  var cur = isoToDate(el.value), sel = cur, now = new Date();
+  var view = new Date((cur || now).getFullYear(), (cur || now).getMonth(), 1);
+  var lab = el.closest('label'), title = lab ? (lab.querySelector('span') || lab).textContent.replace(/\s*\?\s*$/, '').trim() : 'তারিখ বাছুন';
+  if (!lab) { var td = el.closest('td'), tb = el.closest('table'); if (td && tb) { var th = tb.querySelectorAll('thead th')[Array.prototype.indexOf.call(td.parentNode.children, td)]; if (th) title = th.textContent; } }
+  if (title.length > 70) title = title.slice(0, 68) + '…';
+  var box = document.createElement('div'); box.className = 'x112-modal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  function show() {
+    var y = view.getFullYear(), mo = view.getMonth(), first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
+    var cells = X112_WD.map(function (w) { return '<span>' + w + '</span>'; });
+    for (var i = 0; i < first; i++) cells.push('<span></span>');
+    for (var dd = 1; dd <= days; dd++) {
+      var dt = new Date(y, mo, dd), cls = [];
+      if (sel && X112_iso(sel) === X112_iso(dt)) cls.push('sel');
+      if (X112_iso(now) === X112_iso(dt)) cls.push('today');
+      cells.push('<button type="button" class="' + cls.join(' ') + '" data-dpd="' + dd + '">' + TO_bnDigits(dd) + '</button>');
+    }
+    var yrs = []; for (var yy = now.getFullYear() - 6; yy <= now.getFullYear() + 4; yy++) yrs.push(yy);
+    if (yrs.indexOf(y) < 0) yrs.push(y);
+    box.innerHTML = '<div class="x112-card dp-card"><h3>' + esc(title) + '</h3>' +
+      '<div class="dp-head"><button type="button" class="small" data-dp="prev" title="আগের মাস">‹</button><b>' + LT_BN_MON[mo] + '</b>' +
+      '<select data-dpy="1">' + yrs.sort().map(function (v) { return '<option value="' + v + '"' + (v === y ? ' selected' : '') + '>' + TO_bnDigits(v) + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="small" data-dp="next" title="পরের মাস">›</button></div>' +
+      '<div class="dp-grid">' + cells.join('') + '</div>' +
+      '<div class="dp-show">' + (sel ? 'বাছা হয়েছে: ' + TO_bnDigits(sel.getDate()) + ' ' + LT_BN_MON[sel.getMonth()] + ' ' + TO_bnDigits(sel.getFullYear()) + ', ' + LT_WEEKDAYS[sel.getDay()] : 'একটি তারিখ বাছুন') + '</div>' +
+      '<div class="x112-foot"><button type="button" class="small" data-dp="today">আজ</button><button type="button" class="small danger" data-dp="clear">মুছুন</button><span style="flex:1"></span>' +
+      '<button type="button" data-dp="cancel">বাতিল</button><button type="button" class="primary" data-dp="ok">ঠিক আছে</button></div></div>';
+  }
+  box.addEventListener('click', function (e) {
+    if (e.target === box) { X112_close(box); return; }
+    var b = e.target.closest('button'); if (!b) return;
+    var a = b.getAttribute('data-dp'), d = b.getAttribute('data-dpd');
+    if (d) { sel = new Date(view.getFullYear(), view.getMonth(), +d); show(); return; }
+    if (a === 'prev') { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); show(); }
+    if (a === 'next') { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); show(); }
+    if (a === 'today') { sel = new Date(now.getFullYear(), now.getMonth(), now.getDate()); view = new Date(now.getFullYear(), now.getMonth(), 1); show(); }
+    if (a === 'cancel') X112_close(box);
+    if (a === 'clear') { X112_close(box); if (el.value) { el.value = ''; X112_fire(el); } }
+    if (a === 'ok') { X112_close(box); var nv = sel ? X112_iso(sel) : ''; if (nv !== el.value) { el.value = nv; X112_fire(el); } }
+  });
+  box.addEventListener('change', function (e) { if (e.target.getAttribute('data-dpy')) { view = new Date(+e.target.value, view.getMonth(), 1); show(); } });
+  show(); document.body.appendChild(box); document.body.classList.add('x112-open');
+  var okb = box.querySelector('[data-dp="ok"]'); if (okb) okb.focus();
+}
+function X112_lockDates(root) { $$('input[type=date]:not([readonly])', root || document).forEach(function (i) { i.setAttribute('readonly', ''); i.setAttribute('inputmode', 'none'); }); }
+document.addEventListener('pointerdown', function (e) { var t = e.target; if (t && t.matches && t.matches('input[type=date]')) { X112_lockDates(t.parentNode); e.preventDefault(); } }, true);
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t || !t.matches) return;
+  if (t.matches('input[type=date]')) { e.preventDefault(); t.blur(); X112_datePick(t); }
+}, true);
+document.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (t && t.matches && t.matches('input[type=date]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); X112_datePick(t); }
+  if (e.key === 'Escape') { var m = $('.x112-modal'); if (m) { e.stopPropagation(); var ta = m.querySelector('textarea'); if (ta && m._save) m._save(); X112_close(m); } }
+}, true);
+
+/* ---------- বড় লেখার ঘর (ভ্রমণসূচির সময়/বিবরণ, ভিআইপি লাউঞ্জের ভ্রমণের বিবরণ): চাপলে বড় পপআপ; বাইরে চাপলে লেখা ঘরে বসে ---------- */
+function X112_bigEdit(el) {
+  if ($('.x112-modal')) return;
+  var title = '';
+  var td = el.closest('td'), tb = el.closest('table');
+  if (td && tb) { var th = tb.querySelectorAll('thead th')[X112_colIndex(td)]; title = th ? th.textContent : ''; }
+  if (!title) { var lab = el.closest('label'); title = lab ? (lab.querySelector('span') || lab).textContent : 'লিখুন'; }
+  title = title.replace(/\s*\?\s*$/, '').trim(); if (title.length > 80) title = title.slice(0, 78) + '…';
+  var box = document.createElement('div'); box.className = 'x112-modal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<div class="x112-card"><h3>' + esc(title) + '</h3><textarea class="x112-ta"></textarea>' +
+    '<div class="x112-foot"><span class="muted" style="font-size:13px;margin-right:auto">বাইরে চাপলেও লেখা বসে যাবে</span><button type="button" data-bx="cancel">বাতিল</button><button type="button" class="primary" data-bx="ok">ঠিক আছে</button></div></div>';
+  var ta = box.querySelector('textarea'); ta.value = el.value;
+  box._save = function () { var nv = el.tagName === 'INPUT' ? ta.value.replace(/\s*\n\s*/g, ' ') : ta.value; if (nv !== el.value) { el.value = nv; X112_fire(el); if (el.tagName === 'TEXTAREA' && typeof LT_grow === 'function') LT_grow(el); } };
+  box.addEventListener('click', function (e) {
+    if (e.target === box) { box._save(); X112_close(box); return; }
+    var a = e.target.getAttribute && e.target.getAttribute('data-bx');
+    if (a === 'ok') { box._save(); X112_close(box); }
+    if (a === 'cancel') X112_close(box);
+  });
+  document.body.appendChild(box); document.body.classList.add('x112-open');
+  ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+}
+function X112_colIndex(td) {
+  /* লুকানো (hidden) কলাম ঘরে আসে না, তাই সরাসরি অবস্থান = শিরোনামের অবস্থান */
+  return Array.prototype.indexOf.call(td.parentNode.children, td);
+}
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t || !t.closest) return;
+  var b = t.closest('[data-big]'); if (!b || b.closest('.x112-modal')) return;
+  e.preventDefault(); b.blur(); X112_bigEdit(b);
+}, true);
+
+/* ---------- Word নামানো: আইফোন/আইপ্যাডে হোম-স্ক্রিন অ্যাপ থেকে নামালে শেয়ার পর্দা ("ফাইলে রাখুন") ---------- */
+(function () {
+  var _dl = download;
+  function viaLink(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.type = blob.type; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+  }
+  download = function (blob, name) {
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (ios && standalone && typeof File === 'function' && navigator.canShare) {
+      try {
+        var f = new File([blob], name, { type: blob.type });
+        if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: name }).catch(function (er) { if (!er || er.name !== 'AbortError') viaLink(blob, name); }); return; }
+      } catch (e) {}
+    }
+    viaLink(blob, name);
+  };
+  void _dl;
+})();
+
+document.addEventListener('DOMContentLoaded', function () {
+  X112_orderBar(); X112_lockDates();
+  var b2 = $('#pvBack2'), g2 = $('#pvGo2');
+  if (b2) b2.addEventListener('click', LT_pvClose);
+  if (g2) g2.addEventListener('click', LT_pvGo);
+  if (typeof MutationObserver === 'function') new MutationObserver(function () { X112_lockDates(); }).observe(document.body, { childList: true, subtree: true });
+  /* টেনে সরানোর দাগ বাদ: পাশের দৃশ্য নির্দিষ্ট মাপে */
+  delete DB.settings.liveW; document.body.style.removeProperty('--livew');
+});
 
 </script>
 <script>
