@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <body>
 <header>
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.০</small>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
 </header>
@@ -683,7 +683,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1846,7 +1846,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -3364,7 +3364,7 @@ function LT_tourWho(v, dg) {
   var sel = LT_TOUR_PERSONS.filter(function (p) { return (v.persons || []).indexOf(p.k) >= 0; });
   return sel.length ? LT_joinOr(sel.map(function (p) { return p.desig; })) + ' মহোদয়ের' : '';
 }
-var LT_TOUR_MEMO = '৩৩.০১.০০০০.১০১.১৯.৩১১.২৫-';
+var LT_TOUR_MEMO = '৩৩.০১.০০০০.০০০.১০১.১৯.৩১১.২৫-';
 function LT_tour(id, name, dg) {
   var cols = [{ h: 'তারিখ ও বার', w: 1.6, c: true, merge: true, b: true, k: 'tdate' }, { h: 'সময়', w: 1.3 }, { h: 'বিবরণ', w: 4.4 },
     { h: 'যাতায়াত', w: 1.2, c: true }, { h: 'মন্তব্য/ব্যবস্থাপনা', w: 1.9, c: true, mergeSame: true }];
@@ -3981,7 +3981,15 @@ function LT_draft(sub) {
 var LT_MEMO_PREFIX = '৩৩.০১.০০০০.০০০.১০১.';
 function LT_memoDef(id) { var st = LT_store(); return st.memos[id] || (typeof LT_SAMPLE_MEMO !== 'undefined' && LT_SAMPLE_MEMO[id]) || LT_MEMO_PREFIX; }
 function LT_memoFillAll() {
-  var st = LT_store(); if (st._memo11) return; st._memo11 = 1;
+  var st = LT_store();
+  /* ১.২: সব পত্রের স্মারক একই শুরু (৩৩.০১.০০০০.০০০.১০১.); আগের "০০০" ছাড়া ও অন্য শাখার নমুনা-স্মারক বদলে যায় */
+  if (!st._memo12) {
+    st._memo12 = 1;
+    var fix = function (m) { m = String(m || ''); if (m.indexOf('৩৩.০১.০০০০.১০১.') === 0) return '৩৩.০১.০০০০.০০০.১০১.' + m.slice(15); if (m === '৩৩.০১.০০০০.০০০.৩০০.৩৫.০০০২.২৪-') return '৩৩.০১.০০০০.০০০.১০১.'; return m; };
+    Object.keys(st.memos || {}).forEach(function (k) { st.memos[k] = fix(st.memos[k]); });
+    Object.keys(st.meta || {}).forEach(function (k) { if (st.meta[k] && st.meta[k].memo) st.meta[k].memo = fix(st.meta[k].memo); });
+  }
+  if (st._memo11) return; st._memo11 = 1;
   LT_TYPES.forEach(function (g) { (g.subs || []).forEach(function (sb) { if (!sb.id) return; var m = st.meta[sb.id]; if (m && !String(m.memo || '').trim()) m.memo = LT_memoDef(sb.id); }); });
 }
 function LT_common(sub) {
@@ -4046,13 +4054,13 @@ var LT_NOTE_SIGNERS = [
 ];
 /* তাঁর দেওয়া নমুনা পত্রের স্মারক (শেষের ক্রমিক ছাড়া), ধরন অনুযায়ী ডিফল্ট */
 var LT_SAMPLE_MEMO = {
-  'tr-dg': '৩৩.০১.০০০০.১০১.১৯.৩১১.২৫-', 'tr-officer': '৩৩.০১.০০০০.১০১.১৯.৩১১.২৫-',
-  'oo-attach': '৩৩.০১.০০০০.১০১.১৯.৬৭৬(২).২১-', 'oo-attach-change': '৩৩.০১.০০০০.১০১.১৯.৩১০(১).২১-',
-  'oo-cancel': '৩৩.০১.০০০০.০০০.১০১.১৯.০৬৭৬(২).২২-', 'oo-staff': '৩৩.০১.০০০০.১০১.১৯.৩৯০(৬).২৬-',
-  'ddo-extra-many': '৩৩.০১.০০০০.১০১.০২.০৯৩(৫).২৫-', 'ddo-own-many': '৩৩.০১.০০০০.১০১.০২.৯৩(৩).২২-',
-  'ddo-one-other': '৩৩.০১.০০০০.১০১.০২.০৯৩(৩).২৪-', 'ddo-one-own': '৩৩.০১.০০০০.১০১.০২.০৯৩(৩).২৪-',
-  'cm-sub': '৩৩.০১.০০০০.১০১.০৬.৮১০(১).১৭-', 'mt-notice': '৩৩.০১.০০০০.১০১.২৯.৬৮২(১).২৬-',
-  'mt-decision': '৩৩.০১.০০০০.১০১.০৬.৮১০(১).১৭-', 'lt-warning': '৩৩.০১.০০০০.০০০.৩০০.৩৫.০০০২.২৪-'
+  'tr-dg': '৩৩.০১.০০০০.০০০.১০১.১৯.৩১১.২৫-', 'tr-officer': '৩৩.০১.০০০০.০০০.১০১.১৯.৩১১.২৫-',
+  'oo-attach': '৩৩.০১.০০০০.০০০.১০১.১৯.৬৭৬(২).২১-', 'oo-attach-change': '৩৩.০১.০০০০.০০০.১০১.১৯.৩১০(১).২১-',
+  'oo-cancel': '৩৩.০১.০০০০.০০০.১০১.১৯.০৬৭৬(২).২২-', 'oo-staff': '৩৩.০১.০০০০.০০০.১০১.১৯.৩৯০(৬).২৬-',
+  'ddo-extra-many': '৩৩.০১.০০০০.০০০.১০১.০২.০৯৩(৫).২৫-', 'ddo-own-many': '৩৩.০১.০০০০.০০০.১০১.০২.৯৩(৩).২২-',
+  'ddo-one-other': '৩৩.০১.০০০০.০০০.১০১.০২.০৯৩(৩).২৪-', 'ddo-one-own': '৩৩.০১.০০০০.০০০.১০১.০২.০৯৩(৩).২৪-',
+  'cm-sub': '৩৩.০১.০০০০.০০০.১০১.০৬.৮১০(১).১৭-', 'mt-notice': '৩৩.০১.০০০০.০০০.১০১.২৯.৬৮২(১).২৬-',
+  'mt-decision': '৩৩.০১.০০০০.০০০.১০১.০৬.৮১০(১).১৭-', 'lt-warning': '৩৩.০১.০০০০.০০০.১০১.'
 };
 
 /* ---------- মূল পাতা ---------- */
@@ -5708,7 +5716,7 @@ var X90_VIP = X86_send({
 
 /* ---------- ৪৬: ডি-নথির স্মারক কাঠামো ---------- */
 var X86_MEMO = {
-  'st-resign': '৩৩.০১.০০০০.১০১.১৮.৯৪২.২৬-', 'tr-vip': '৩৩.০১.০০০০.০০০.১০১.৯৯.০০০৩(৪).২৪-',
+  'st-resign': '৩৩.০১.০০০০.০০০.১০১.১৮.৯৪২.২৬-', 'tr-vip': '৩৩.০১.০০০০.০০০.১০১.৯৯.০০০৩(৪).২৪-',
   'lv-abroad-gen': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-hajj': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-hu': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.', 'lv-abroad-umrah': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.১৭.',
   'lv-rnr': '৩৩.০১.০০০০.০০০.১০১.০৮.০১০১.১৭.', 'lv-maternity': '৩৩.০১.০০০০.০০০.১০১.০৮.০০০৫.২২.', 'lv-earned': '৩৩.০১.০০০০.০০০.১০১.০৮.০৬০৮.২৫.',
   'lv-prl': '৩৩.০১.০০০০.০০০.১০১.১৩.০০৯৪.১৭.', 'lv-nocase': '৩৩.০১.০০০০.০০০.১০১.১৩.০০৯৪.১৭.', 'lv-pension': '৩৩.০১.০০০০.০০০.১০১.১৩.০৮৩৪.২২.',
