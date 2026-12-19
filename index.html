@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.2 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.3 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -601,6 +601,8 @@ body.nolive .lt-split { grid-template-columns:1fr !important; }
 .dp-grid button.sel { background:#2563eb !important; color:#fff !important; border-color:#2563eb !important; }
 .dp-show { text-align:center; font-size:16px; min-height:1.4em; }
 input[type=date][readonly] { cursor:pointer; background:var(--inbg, #fff); }
+.ns-after { margin-top:8px; padding-top:6px; border-top:1px dashed var(--line); }
+.ns-after .lt-opts { margin:4px 0; }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -612,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.২</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৩</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -1043,7 +1045,7 @@ function TO_lines(arr, o) {
 /* ---------------- আদেশের অংশগুলো ---------------- */
 
 /* ১.১.২: খসড়া কপির ওপরে মোটা "খসড়া" */
-function TO_draftMark(alone) { return TO_p('খসড়া', { jc: 'right', b: true, sz: alone ? 40 : 36, after: alone ? 60 : 0 }); }
+function TO_draftMark(alone) { return TO_p('খসড়া', { jc: 'right', b: true, after: alone ? 60 : 0 }); }   /* ১.১.৩: স্লোগানের সমান মাপ, বোল্ড */
 /* ১.১.২: চার রকম কপি: mul = মূল পত্র (স্বাঃ নেই, হাতে সইয়ের ফাঁকা, পক্ষে-সই নেই), draft = খসড়া (ওপরে "খসড়া", বাকি মূলের মতো), jio = জিও (স্বাঃ/- ও পক্ষে-সই আগের মতো) */
 function TO_variantSig(o) { return o.variant === 'mul' || o.variant === 'draft' ? 'blank' : o.variant === 'jio' ? 'signed' : ''; }
 function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
@@ -1294,7 +1296,7 @@ function TO_letterBody(L) {
       for (var rr = 0; rr < cells.length; rr += per) {
         r4.push(TO_tr(g4.map(function (gw, k) {
           var c = cells[rr + k];
-          return TO_tc(c ? TO_p('') + TO_p('') + (rr > 0 ? TO_p('') + TO_p('') : '') + TO_lines(c, { jc: 'center', sz: 20 }) : TO_p(''), { w: gw, vAlign: 'bottom' });
+          return TO_tc(c ? TO_p('') + TO_p('') + (rr > 0 ? TO_p('') : '') + TO_lines(c, { jc: 'center', sz: 20 }) : TO_p(''), { w: gw, vAlign: 'bottom' });   /* ১.১.৩: নিচের সারির ফাঁকা সামান্য কম */
         }), {}));
       }
       x += TO_p('') + TO_tbl(g4, r4, { ind: 0 });
@@ -1999,7 +2001,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.2';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.3';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2427,13 +2429,30 @@ function saveMemosToList() {
 
 function rowComplete(r) { return !!(r.name && (r.newDesig || r.newOffice)); }
 
+/* ১.১.৩: গ্রেড ঠিক রাখা: যে ফর্ম খোলা (৯ম/৬ষ্ঠ) ও পদবি দেখে নিজে; গ্রেড নিজে বদলালে আর নিজে বদলায় না।
+   গ্রেড ঠিক থাকলে স্মারকও সেই গ্রেডের (৬ষ্ঠ = memoDef6, ৯ম = memoDef9) */
+function gradeFromDesig(d) {
+  d = String(d || '');
+  if (/উপজেলা\s*প্রাণিসম্পদ\s*কর্মকর্তা|ইউএলও|\bULO\b/i.test(d)) return '৬ষ্ঠ';
+  if (/ভেটেরিনারি\s*সার্জন|ভিএস|\bVS\b/i.test(d)) return '৯ম';
+  return '';
+}
+function syncRowGrades() {
+  var sg = (DB.draft.meta || {}).subGrade || '';
+  (DB.draft.rows || []).forEach(function (r) {
+    if (r.gradeManual) return;
+    var gd = gradeFromDesig(r.desig) || gradeFromDesig(r.newDesig);
+    if (gd) r.grade = gd; else if (r.gradeAuto && sg) r.grade = sg;
+  });
+}
 function addRowFrom(hit) {
-  var row = { id: uid('r'), fromType: null, fromId: null, gradation: '', name: '', desig: '', office: '', grade: '৯ম',
+  var sg0 = (DB.draft.meta || {}).subGrade || '';
+  var row = { id: uid('r'), fromType: null, fromId: null, gradation: '', name: '', desig: '', office: '', grade: sg0 || '৯ম', gradeAuto: !hit,
     toPostId: null, newDesig: '', newOffice: '', div: '', dist: '' };
   if (hit) {
     row.fromType = hit.type; row.fromId = hit.id;
     row.gradation = hit.occ.gradation || ''; row.name = hit.occ.name || '';
-    row.desig = hit.desig || ''; row.office = hit.office || ''; row.grade = hit.grade || '৯ম';
+    row.desig = hit.desig || ''; row.office = hit.office || ''; row.grade = hit.grade || gradeFromDesig(hit.desig) || sg0 || '৯ম';
     var fp = hit.type === 'post' ? postById(hit.id) : null;
     if (fp) { row.fromDist = fp.district; row.fromDiv = fp.division; row.fromUz = fp.upazila; }
     var already = DB.draft.rows.some(function (r) { return r.fromId === hit.id; });
@@ -2700,6 +2719,7 @@ function updateDatePreview() {
 
 var lastGradeKey = null;
 function renderRows() {
+  syncRowGrades();
   var box = $('#rows'), rows = DB.draft.rows;
   $('#rowCount').textContent = bn(rows.length);
   var gk = draftGrades().join('|');
@@ -3065,7 +3085,7 @@ function bindEvents() {
     else if (f === 'dist') { r.dist = e.target.value; }
     else if (f === 'toPostId') { setRowPost(r, postById(e.target.value)); if (!e.target.value) r.toPostId = null; else if (rowComplete(r)) r.collapsed = true; }
     else if (f === 'allGrades') { r.allGrades = e.target.checked; }
-    else if (f === 'grade') { r.grade = TO_normGrade(e.target.value); }
+    else if (f === 'grade') { r.grade = TO_normGrade(e.target.value); r.gradeManual = true; }
     else return;
     saveSoon(); renderRows();
   });
@@ -4329,6 +4349,8 @@ function LT_open(typeId, subIdx, grpId) {
     var ob = $('#ordBar'); if (ob) { var ti = subIdx || 0, tit = g0.items.filter(function (x) { return x.key === 'transfer:' + ti; })[0]; ob.innerHTML = LT_barHtml(g0, 'transfer:' + ti, tit ? tit.name : 'বদলি'); }
     LT_showTab('tab-order');
     var s = t.subs[subIdx || 0];
+    /* ১.১.৩: কোন গ্রেডের বদলি খোলা হলো তা মনে রাখা; নতুন সারির গ্রেড ও স্মারক সেই অনুযায়ী */
+    if (DB.draft && DB.draft.meta) { DB.draft.meta.subGrade = (s && s.grade) || ''; saveSoon(); if (typeof renderRows === 'function') renderRows(); }
     if (s && s.grade && subIdx != null) toast(s.name + ': খোঁজার ঘরে গ্রেডেশন নম্বর লিখে Enter চাপুন');
     return;
   }
@@ -4563,7 +4585,9 @@ function LT_renderLetter() {
         return '<div class="ns-row"><input type="checkbox" data-ns="' + i + '.on"' + (p.on ? ' checked' : '') + ' title="নোটে রাখুন">' +
           '<input data-ns="' + i + '.name" value="' + esc(p.name) + '" placeholder="নাম"><input data-ns="' + i + '.desig" value="' + esc(p.desig) + '" placeholder="পদবি">' +
           '<button class="small" data-nsup="' + i + '" title="ওপরে">↑</button><button class="small" data-nsdown="' + i + '" title="নিচে">↓</button><button class="small danger" data-nsdel="' + i + '" title="বাদ দিন">✕</button></div>';
-      }).join('') + '<button class="small" data-nsadd="1">+ আরেকজন</button></div>' +
+      }).join('') + '<button class="small" data-nsadd="1">+ আরেকজন</button>' +
+      '<div class="ns-after"><b>খসড়া পত্র অনুমোদনের পরে কার স্বাক্ষর থাকবে</b> <span class="muted">(নাম বদলাতে ওপরের তালিকায়)</span><div class="lt-opts">' +
+      m.noteSigners.map(function (p, i) { return p.on && String(p.name || '').trim() ? '<label class="inline"><input type="checkbox" data-nsafter="' + i + '"' + (LT_nsAfter(p) ? ' checked' : '') + '> ' + esc(LT_nsShort(p.name)) + '</label>' : ''; }).join('') + '</div></div></div>' +
       '<button class="small" id="ltNoteSignSave">এই স্বাক্ষরের তালিকা সব নোটে রাখুন</button>') + '</div>' +
     '<div class="actions"><button id="ltPreview">চিঠিটা দেখুন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
     LT_partsBar(m.noteMode !== 'none') +
@@ -4697,7 +4721,10 @@ function LT_buildLetter(subId) {
 var LT_NOTE_TABLE = '[ছক: পত্রের ছকের মতো]';
 var LT_NOTE_END_MUL = 'মুদ্রিত পত্র সদয় অনুমোদনের জন্য পেশ করা হলো।';
 var LT_NOTE_END_DRAFT = 'খসড়া পত্র অনুমোদনের জন্য নথিতে পেশ করা হলো।';
-var LT_NOTE_END_JIO = 'মুদ্রিত খসড়া পত্র মহোদয় কর্তৃক অনুমোদিত। চূড়ান্ত পত্র স্বাক্ষরের জন্য পেশ করা হলো।';
+var LT_NOTE_END_JIO = 'খসড়া পত্র মহোদয় কর্তৃক অনুমোদিত। চূড়ান্ত পত্র স্বাক্ষরের জন্য পেশ করা হলো।';
+/* ১.১.৩: খসড়া অনুমোদনের পরের সই: নামের পাশে টিক; শুরুতে আঃ রাজ্জাক ও তারেক স্যার */
+function LT_nsAfter(p) { return p.after != null ? !!p.after : /রাজ্জাক|তারেক/.test(String(p.name || '')); }
+function LT_nsShort(n) { return String(n || '').replace(/^\(|\)$/g, '').replace(/(^|\s)(ডাঃ|ডা\.|ড\.|মোঃ|মোছাঃ|জনাব|বেগম)\s*/g, ' ').trim(); }
 function LT_noteEndText(k) {
   return (typeof X86_NOTE_END !== 'undefined' && X86_NOTE_END[k]) || (k === 'sign' ? 'মুদ্রিত পত্র সদয় স্বাক্ষরের জন্য নথি পেশ করা হলো।' : k === 'dg' ? 'মহাপরিচালক মহোদয়ের সদয় অনুমোদনের জন্য নথিতে পেশ করা হলো।' : 'সদয় বিবেচনা ও অনুমোদনের জন্য নথিতে পেশ করা হলো।');
 }
@@ -4763,7 +4790,13 @@ function LT_buildNote(subId) {
   }
   var subj = '';
   if (/^বিষয়\s*[ঃ:]/.test(lines[0])) subj = lines.shift().replace(/^বিষয়\s*[ঃ:]\s*/, '');
-  var people = (m.noteSigners || []).filter(function (p) { return p.on && (String(p.name || '').trim() || String(p.desig || '').trim()); }).map(function (p) {
+  var signersOn = (m.noteSigners || []).filter(function (p) { return p.on && (String(p.name || '').trim() || String(p.desig || '').trim()); });
+  var toPeople = function (arr) { return arr.map(function (p) {
+    var nm = String(p.name || '').trim();
+    return [nm ? '(' + TO_bnDigits(nm.replace(/^\(|\)$/g, '')) + ')' : ''].concat(String(p.desig || '').split(/\s*\/\s*/).filter(Boolean).map(TO_bnDigits));
+  }); };
+  var people2 = toPeople(signersOn.filter(LT_nsAfter));
+  var people = signersOn.map(function (p) {
     var nm = String(p.name || '').trim();
     return [nm ? '(' + TO_bnDigits(nm.replace(/^\(|\)$/g, '')) + ')' : ''].concat(String(p.desig || '').split(/\s*\/\s*/).filter(Boolean).map(TO_bnDigits));
   });
@@ -4774,7 +4807,7 @@ function LT_buildNote(subId) {
     blocks: (function () {
       var sg = { t: 'sigs4', people: people, perRow: parseInt(DB.settings.notePerRow, 10) || 4 };
       var bl = nb.concat([sg]);
-      if (jio2) bl = bl.concat([{ t: 'blank' }, { t: 'para', text: LT_NOTE_END_JIO, after: 160, keepNext: true }, sg]);
+      if (jio2) bl = bl.concat([{ t: 'blank' }, { t: 'para', text: LT_NOTE_END_JIO, after: 160, keepNext: true }, { t: 'sigs4', people: people2, perRow: sg.perRow }]);
       return bl;
     })(),
     signName: '', signDesig: '', signExtra: '', copies: [], info: [], sign2: [], dateLines: TO_dateLines(null, new Date()), officers: [] };
@@ -5103,7 +5136,7 @@ function LT_init() {
     }
     if ((k = el.getAttribute('data-lmcb'))) { m[k] = el.checked; if (k === 'slogan' || k === 'logo') (m.ovr = m.ovr || {})[k] = true; saveSoon(); return; }
     if ((k = el.getAttribute('data-lo'))) { LT_setPath(v, k, el.value); saveSoon(); return; }
-    if ((k = el.getAttribute('data-ns'))) { var nsp = k.split('.'); m.noteSigners[+nsp[0]][nsp[1]] = nsp[1] === 'on' ? el.checked : el.value; saveSoon(); return; }
+    if ((k = el.getAttribute('data-ns'))) { var nsp = k.split('.'); m.noteSigners[+nsp[0]][nsp[1]] = nsp[1] === 'on' ? el.checked : el.value; saveSoon(); if (nsp[1] === 'on') LT_renderLetter(); return; }
     if ((k = el.getAttribute('data-lr'))) {
       LT_setPath(v, k, el.value);
       if (el.tagName === 'TEXTAREA') LT_grow(el);
@@ -5144,6 +5177,7 @@ function LT_init() {
       if (el.checked && mx < 0) mk.push(el.value); if (!el.checked && mx >= 0) mk.splice(mx, 1);
       mr[mi] = mk.join('|'); saveSoon(); return;
     }
+    if ((lpk = el.getAttribute('data-nsafter'))) { var nsa = LT_common(found.sub).noteSigners[+lpk]; if (nsa) nsa.after = el.checked; saveSoon(); LT_liveSoon(0); return; }
     if ((lpk = el.getAttribute('data-nsper'))) { DB.settings.notePerRow = parseInt(el.value, 10) || 4; saveSoon(); LT_liveSoon(0); return; }
     if ((lpk = el.getAttribute('data-part')) === 'note') {
       var nm3 = LT_common(found.sub); nm3.noteMode = el.checked ? (nm3.noteModeYes || 'same') : 'none'; (nm3.ovr = nm3.ovr || {}).noteOn = true; saveSoon(); LT_renderLetter(); return;
