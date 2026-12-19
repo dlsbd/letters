@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v9.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -433,7 +434,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
 <body>
 <header>
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ৯.০</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.০</small>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
 </header>
@@ -650,7 +651,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ৯.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1813,7 +1814,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '9.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -3947,7 +3948,7 @@ function LT_draft(sub) {
 function LT_common(sub) {
   var st = LT_store(), m = st.meta[sub.id];
   if (!m) {
-    m = st.meta[sub.id] = { memo: st.memos[sub.id] || '', date: '', signName: '', _v85: 1, _v86: 1,
+    m = st.meta[sub.id] = { memo: st.memos[sub.id] || (typeof LT_SAMPLE_MEMO !== 'undefined' && LT_SAMPLE_MEMO[sub.id]) || '', date: '', signName: '', _v85: 1, _v86: 1,
       signDesig: sub.noSign ? '' : (DB.settings.signDesig || DB.draft.meta.signDesig || ''), signExtra: '' };
   }
   if (m.copies == null) m.copies = (st.copies[sub.id] || sub.copies || []).join('\n');
@@ -5535,7 +5536,7 @@ function X90_leg(r, first) {
 }
 var X90_VIP = X86_send({
   id: 'tr-vip', name: 'বিমানবন্দরে ভিআইপি লাউঞ্জ ব্যবহার ও প্রটোকল পাশ', sample: true, sendNote: true, noCopyMemo: true, sign2: '', sign2SameName: false,
-  signName: 'ডাঃ মোঃ তারেক হোসেন', signDesig: 'উপপরিচালক, প্রশাসন', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, বাংলাদেশ, ঢাকা।\nমোবাইলঃ ............',
+  signName: 'ডাঃ মোঃ তারেক হোসেন', signDesig: 'উপপরিচালক, প্রশাসন', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, বাংলাদেশ, ঢাকা।\nমোবাইলঃ ০১৭০৯১৩০৭৭৫',
   copyHeading: 'অবগতির জন্য অনুলিপি:', copyHeadingBold: true, copySuf: 'none', infoHeading: 'সদয় অবগতির জন্য অনুলিপি:', info: [LT_C.secInfo],
   copies: ['{প্রটোকল কর্মকর্তা}', '{সফরসঙ্গী}', 'অফিস কপি।'],
   fields: [
@@ -5657,7 +5658,15 @@ var X86_OLDMEMO = {};
 Object.keys(X86_MEMO).forEach(function (k) { X86_OLDMEMO[k] = LT_SAMPLE_MEMO[k]; LT_SAMPLE_MEMO[k] = X86_MEMO[k]; });
 function X86_migrate() {
   var st = LT_store();
-  if (st._memo86) return; st._memo86 = 1;
+  /* ১.০: পরে যোগ হওয়া পত্রের (চাকরি হতে অব্যাহতি, ভিআইপি লাউঞ্জ, হজ্জ/ওমরাহ) স্মারক আগের যন্ত্রেও বসবে; ভিআইপি লাউঞ্জের খসড়া সংস্করণের পুরোনো তথ্য একবার মুছে নতুন ছক */
+  st._memoK = st._memoK || {};
+  if (!st._vip10) { st._vip10 = 1; delete st.meta['tr-vip']; delete st.drafts['tr-vip']; delete st.memos['tr-vip']; if (st.copies) delete st.copies['tr-vip']; }
+  Object.keys(X86_MEMO).forEach(function (k) {
+    if (st._memoK[k]) return; st._memoK[k] = 1;
+    if (!String(st.memos[k] || '').trim()) st.memos[k] = X86_MEMO[k];
+    var m0 = st.meta[k]; if (m0 && !String(m0.memo || '').trim()) m0.memo = X86_MEMO[k];
+  });
+  if (st._memo86) { saveSoon(); return; } st._memo86 = 1;
   Object.keys(X86_MEMO).forEach(function (k) {
     var old = X86_OLDMEMO[k];
     if (!st.memos[k] || (old && st.memos[k] === old)) st.memos[k] = X86_MEMO[k];
