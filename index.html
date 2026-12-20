@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.4 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.6 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -629,6 +629,19 @@ table.x114-rep input { width:100%; } table.x114-rep input.num { max-width:110px;
 table.x114-rep textarea { width:100%; min-height:44px; }
 tr.x114-sub td { background:rgba(0,0,0,.04); }
 @media (max-width:700px) { .x114-ul { columns:1; } .x114-yn > span:first-child { min-width:0; } }
+/* ===== ১.১.৬: কার্ডের নকশা সম্পূর্ণ: পত্র-সংখ্যা শিরোনামের নিচে, পাশে ছোট ৩ডি ঘনক, কোণে বড় লতাপাতা ===== */
+.dcard { padding:16px 40px 14px 78px !important; flex-wrap:wrap; align-content:center; row-gap:6px; }
+.dcard .dc-t { flex:1 1 100%; }
+.dcard .dc-n { position:static !important; margin-left:auto; align-self:flex-end; }
+.dcard::before { content:''; position:absolute; right:0; top:0; width:120px; height:80px; border-radius:0 18px 0 0; pointer-events:none; z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='white' fill-opacity='.2'%3E%3Cpath d='M118 4 C96 6 80 20 78 40 C98 36 114 24 118 4Z'/%3E%3Cpath d='M92 2 C76 2 64 10 60 24 C76 24 88 14 92 2Z'/%3E%3Cpath d='M118 44 C104 40 92 48 88 62 C102 64 114 56 118 44Z'/%3E%3C/g%3E%3Cg fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M120 2 C100 20 84 34 70 52'/%3E%3Cpath d='M78 40 L112 10'/%3E%3C/g%3E%3C/svg%3E") right top / 120px 80px no-repeat; }
+.dcard::after { content:''; position:absolute; right:-11px; top:50%; width:22px; height:22px; margin-top:-3px; border-radius:5px; z-index:2; pointer-events:none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c, #3b82f6) 45%, #fff), var(--c, #3b82f6) 60%, color-mix(in srgb, var(--c, #3b82f6) 80%, #000));
+  border:1px solid rgba(255,255,255,.85); transform:rotate(45deg) skew(-6deg, -6deg);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--c, #3b82f6) 55%, #000), 5px 7px 10px rgba(15,23,42,.28), inset 0 1px 1px rgba(255,255,255,.7); }
+.dcard.main::after { margin-top:-24px; }
+.dcard:nth-child(even)::after { top:auto; bottom:14px; margin-top:0; }
+@media (max-width:720px) { .dcard { padding:14px 22px 12px 54px !important; } .dcard::after { width:16px; height:16px; right:-8px; } .dcard::before { width:84px; height:56px; background-size:84px 56px; } }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -640,7 +653,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৪</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৬</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -855,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৬ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2041,7 +2054,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.4';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.6';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2535,6 +2548,7 @@ function clashInfo(row) {
   return { others: others, occupant: occupant, key: key, sig: ids.join(',') + '|' + (occupant || '') };
 }
 function clashConfirmed(row, ci) {
+  return true; /* ১.১.৬: সতর্কতা শুধু জানানোর জন্য, কোনো বাধা বা নিশ্চিত করার ধাপ নেই */
   ci = ci || clashInfo(row); if (!ci) return true;
   return !!(DB.draft.clashOk && DB.draft.clashOk[ci.key] === ci.sig);
 }
@@ -3741,7 +3755,7 @@ var LT_TYPES = [
     { id: 'oo-staff', name: 'কর্মচারী বদলি', sample: true, swa: true, signDesig: 'পরিচালক, প্রশাসন', sign2: 'পক্ষে-পরিচালক, প্রশাসন\nপ্রাণিসম্পদ অধিদপ্তর, ঢাকা।', copySuf: 'n',
       copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি (জ্যেষ্ঠতার ভিত্তিতে নহে):', info: [], fields: [
       { k: 'mode', label: 'বদলির ধরন', t: 'select', opts: ['পারস্পরিক বদলি', 'বদলি'], def: 'পারস্পরিক বদলি' },
-      { k: 'rows', label: 'কর্মচারী (প্রতি সারিতে একজন)', t: 'rows', cols: [{ h: 'ক্রমিক নং', serial: true, w: 0.9, c: true }, { h: 'কর্মচারীর নাম, পদবি ও বর্তমান কর্মস্থল', k: 'person', w: 5 }, { h: 'বদলিকৃত পদ ও কর্মস্থল', w: 4, c: true }], def: [['', '', ''], ['', '', '']] }],
+      { k: 'rows', label: 'কর্মচারী (প্রতি সারিতে একজন)', t: 'rows', noSearch: true, cols: [{ h: 'ক্রমিক নং', serial: true, w: 0.9, c: true }, { h: 'কর্মচারীর নাম, পদবি ও বর্তমান কর্মস্থল', k: 'person', w: 5 }, { h: 'বদলিকৃত পদ ও কর্মস্থল', w: 4, c: true }], def: [['', '', ''], ['', '', '']] }],
       copies: ['{কর্মচারীগণ}', 'জেলা প্রাণিসম্পদ কর্মকর্তা, ............।', 'উপজেলা প্রাণিসম্পদ কর্মকর্তা, ............।', 'উপজেলা হিসাব রক্ষণ কর্মকর্তা, ............।', LT_C.acc, 'অফিস কপি।'],
       tokens: function (v) { return { 'কর্মচারীগণ': LT_rowsFilled(v.rows).map(function (r) { return String(r[1] || '').replace(/[।.]\s*$/, '') + '।'; }).filter(function (s) { return s.length > 1; }) }; },
       build: function (v) {
@@ -4158,8 +4172,7 @@ var LT_TYPES = [
       } },
     LT_letter('lt-info', 'তথ্য প্রেরণ', 'উপর্যুক্ত বিষয় ও সূত্রের প্রেক্ষিতে ............ সংক্রান্ত তথ্য সদয় অবগতি ও প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য এতদসঙ্গে প্রেরণ করা হলো।'),
     LT_letter('lt-instruct', 'নির্দেশনা', 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে ............ বিষয়ে নিম্নবর্ণিত নির্দেশনা যথাযথভাবে প্রতিপালনের জন্য অনুরোধ করা হলো:', { k: 'points', label: 'নির্দেশনাগুলো (প্রতি লাইনে একটি)', t: 'lines', def: '' }),
-    LT_letter('lt-coop', 'সহযোগিতার অনুরোধ', 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ............।\n০২। এ বিষয়ে আপনার সার্বিক সহযোগিতা প্রদানের জন্য অনুরোধ করা হলো।'),
-    LT_letter('lt-free', 'নিজে লিখুন', '............')
+    LT_letter('lt-coop', 'সহযোগিতার অনুরোধ', 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ............।\n০২। এ বিষয়ে আপনার সার্বিক সহযোগিতা প্রদানের জন্য অনুরোধ করা হলো।')
   ] },
   { id: 'notice', name: 'নোটিশ/বিজ্ঞপ্তি', desc: 'সবার জন্য জানানো, বিতরণ তালিকাসহ', subs: [
     { id: 'nt-general', name: 'নোটিশ/বিজ্ঞপ্তি', fields: [
@@ -4167,7 +4180,8 @@ var LT_TYPES = [
       { k: 'subject', label: 'বিষয় (ঐচ্ছিক)', t: 'text', def: '' },
       { k: 'body', label: 'লেখা (প্রতি লাইনে একটি অনুচ্ছেদ)', t: 'ta', rows: 6, def: 'এতদ্বারা সংশ্লিষ্ট সকলের অবগতির জন্য জানানো যাচ্ছে যে, ............।' }],
       copies: ['............', 'নোটিশ বোর্ড।', 'অফিস কপি।'], copyHeading: 'বিতরণ (জ্যেষ্ঠতার ক্রমানুসারে নয়) :',
-      build: function (v) { return { title: v.title, subject: v.subject, blocks: [{ t: 'para', text: v.body }] }; } }
+      build: function (v) { return { title: v.title, subject: v.subject, blocks: [{ t: 'para', text: v.body }] }; } },
+    LT_letter('lt-free', 'নিজে লিখুন', '............')
   ] }
 ];
 
@@ -4536,7 +4550,7 @@ function LT_fieldHtml(f, v) {
   }
   if (f.t === 'rows') {
     var rows = val || [], cols = f.cols;
-    var hasPerson = cols.some(function (c) { return /^(namedesig|person|namegr|name)$/.test(c.k || ''); });
+    var hasPerson = !f.noSearch && cols.some(function (c) { return /^(namedesig|person|namegr|name)$/.test(c.k || ''); });
     return '<fieldset class="wide rows-ed"><legend>' + esc(f.label) + '</legend>' +
       (hasPerson ? '<div class="search-wrap"><input data-lsearch="' + f.k + '" placeholder="গ্রেডেশন নম্বর বা নাম লিখে খুঁজুন: পাওয়া গেলে নতুন সারিতে বসবে" autocomplete="off"><div class="sugg" data-lsugg="' + f.k + '"></div></div>' : '') +
       '<table><thead><tr>' + cols.map(function (c) { return c.hidden ? '' : '<th' + (c.cw ? ' style="width:' + c.cw + '"' : '') + '>' + esc(c.h) + '</th>'; }).join('') + '<th class="rc-th"></th></tr></thead><tbody>' +
@@ -6949,6 +6963,9 @@ function X114_gid(o) { return o.grad ? o.grad : (o.batch ? 'ব্যাচ ' + 
       base.push({ type: 'x114', id: 'x' + o.i, occ: { gradation: X114_gid(o), name: o.name }, desig: o.desig, office: o.office, grade: o.grade, score: sc - 1 });
     });
     base.sort(function (a, b) { return b.score - a.score; });
+    /* ১.১.৬: বদলি পাতায় ৬ষ্ঠ/৯ম গ্রেডের ফাইল খুললে নাম-তালিকায় শুধু সেই গ্রেডের কর্মকর্তা */
+    var sgf = TO_normGrade(((DB.draft || {}).meta || {}).subGrade || ''), os = document.getElementById('officerSearch');
+    if (sgf && os && os.offsetParent !== null) base = base.filter(function (h) { var hg = TO_normGrade(h.grade || ''); return !hg || hg === sgf; });
     return base.slice(0, limit || 12);
   };
   /* খোঁজের প্রস্তাবে শুধু নাম, গ্রেডেশন নম্বর (না থাকলে ব্যাচ) ও বর্তমান গ্রেড; পত্রে বসে পত্রের দরকারি অংশটুকু */
@@ -6959,7 +6976,8 @@ function X114_gid(o) { return o.grad ? o.grad : (o.batch ? 'ব্যাচ ' + 
     box.innerHTML = hits.map(function (h, i) {
       var g = String(h.occ.gradation || '').trim(), gl = !g ? '' : /ব্যাচ/.test(g) ? g : 'গ্রেডেশন ' + TO_bnDigits(g);
       return '<div class="sg' + (i === 0 ? ' first' : '') + '" data-type="' + h.type + '" data-id="' + h.id + '"><b>' + esc(h.occ.name) + '</b>' +
-        (gl ? ' <span class="x114-gid">' + esc(gl) + '</span>' : '') + (h.grade ? ' <span class="muted">· ' + esc(TO_normGrade(h.grade) || h.grade) + ' গ্রেড</span>' : '') + '</div>';
+        (gl ? ' <span class="x114-gid">' + esc(gl) + '</span>' : '') + (h.grade ? ' <span class="muted">· ' + esc(TO_normGrade(h.grade) || h.grade) + ' গ্রেড</span>' : '') +
+        (box.id === 'officerSugg' && h.desig ? ' <span class="muted">· ' + esc(h.desig) + '</span>' : '') + '</div>';
     }).join('');
   };
 })();
@@ -6981,7 +6999,7 @@ function X114_trNote(orders) {
   var lines = intro.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).concat([LT_NOTE_TABLE]);
   var one = function (a) { return a.map(function (s) { return oneLine(String(s || '')).replace(/[।.]\s*$/, ''); }).filter(Boolean).join(', '); };
   var rows = offs.map(function (x) { return ['', TO_bnDigits(gradationText(x.gradation) || ''), one([x.name, x.desig, x.office]), one([x.newDesig, x.newOffice])]; });
-  var table = { t: 'table', cols: [{ h: 'ক্রম', serial: true, w: 0.6, c: true }, { h: 'গ্রেডেশন নম্বর', w: 1.1, c: true }, { h: 'নাম, পদবি ও বর্তমান কর্মস্থল', w: 3.6 }, { h: 'বদলি/পদায়নকৃত পদ ও দপ্তর', w: 3.2 }], rows: rows, sz: 21 };
+  var table = { t: 'table', cols: [{ h: 'ক্রম', serial: true, w: 0.6, c: true }, { h: 'গ্রেডেশন নম্বর', w: 1.1, c: true }, { h: 'নাম, পদবি ও বর্তমান কর্মস্থল', w: 3.6 }, { h: 'বদলি/পদায়নকৃত পদ ও দপ্তর', w: 3.2, c: true }], rows: rows, sz: 21 };
   return LT_noteFinish(lines, X114_trSigners(), subj, function (ls) {
     var ti = ls.indexOf(LT_NOTE_TABLE);
     return [{ t: 'para', text: ls.slice(0, ti).map(TO_bnDigits).join('\n') }, table, { t: 'para', text: ls.slice(ti + 1).map(TO_bnDigits).join('\n'), after: 160 }];
@@ -7086,10 +7104,19 @@ document.addEventListener('change', function (e) {
     _rm();
     var sw = $('.search-wrap'), ab = $('#addBlank'), q = $('#officerSearch');
     if (sw) sw.style.display = '';
-    if (q) q.placeholder = 'গ্রেডেশন নম্বর (যেমন ১৯২২) বা নাম লিখুন — মিললে Enter বা তালিকায় চাপলেই কর্মকর্তা যোগ হবে';
+    if (q) q.placeholder = 'গ্রেডেশন নম্বর (যেমন ১৯২২) বা নাম লিখুন — মিললে Enter বা তালিকায় চাপলেই যোগ হবে; তালিকায় না থাকলে নাম লিখে Enter দিলে হাতে লেখা সারি হবে';
     if (ab) { ab.textContent = '+ হাতে লিখে কর্মকর্তা যোগ করুন'; ab.classList.add('primary'); }
   };
 })();
+document.addEventListener('keydown', function (e) {
+  var t = e.target; if (!t || t.id !== 'officerSearch' || e.key !== 'Enter') return;
+  var qv = String(t.value || '').trim(); if (!qv || /^[০-৯0-9\s]+$/.test(qv)) return;
+  if (searchOfficers(qv).length) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  addRowFrom(null); var rr = DB.draft.rows[DB.draft.rows.length - 1]; if (rr) { rr.name = qv; saveSoon(); renderRows(); }
+  t.value = ''; var sgb = $('#officerSugg'); if (sgb) { sgb.innerHTML = ''; sgb.style.display = 'none'; }
+  toast('তালিকায় নেই, তাই হাতে লেখা সারি হিসেবে "' + qv + '" যোগ হলো। পদবি ও কর্মস্থল নিজে লিখুন।');
+}, true);
 /* সারির গ্রেডেশন ঘরে নম্বর লিখলে তালিকায় মিললে নাম (ফাঁকা থাকলে পদবি ও কর্মস্থলও) বসে */
 document.addEventListener('change', function (e) {
   var t = e.target; if (!t || !t.matches || !t.matches('#rows [data-f="gradation"]')) return;
@@ -7357,7 +7384,7 @@ function X114_csvBlob(head, rows) {
 function X114_stamp() { var d = new Date(); return TO_bnDigits(TO_pad2(d.getDate()) + '-' + TO_pad2(d.getMonth() + 1) + '-' + d.getFullYear()); }
 
 /* ---------- দপ্তর ও জনবল (ড্যাশবোর্ডের আলাদা অংশ) ---------- */
-var X114S = { view: 'off', gen: -1, oi: -1, oq: '', div: '', dist: '', grade: '', q: '', limit: 200, cols: null };
+var X114S = { view: 'off', gen: -1, oi: -1, oq: '', div: '', dist: '', grade: '', batch: '', q: '', limit: 200, cols: null };
 var X114_OCOLS = [['serial', 'ক্রমিক'], ['name', 'নাম'], ['grad', 'গ্রেডেশন নম্বর'], ['batch', 'ব্যাচ'], ['desig', 'পদবি'], ['grade', 'গ্রেড'], ['office', 'বর্তমান কর্মস্থল']];
 function X114_org() { return (typeof X114_D !== 'undefined' && X114_D.org) || []; }
 function X114_posts(o) { return String(o[5] || '').split(',').filter(Boolean).map(function (s) { var a = s.split(':'); var p = X114_D.pd[+a[0]] || ['', 0]; return { name: p[0], grade: p[1], n: +a[1] || 0 }; }); }
@@ -7376,8 +7403,9 @@ function X114_openOrg(view) {
 }
 function X114_renderOrg() {
   var s = X114_section(), V = X114S.view;
-  var tabs = [['off', 'দপ্তর ও পদ'], ['find', 'কর্মকর্তা খুঁজুন'], ['rep', 'মাসিক ও ত্রৈমাসিক প্রতিবেদন']];
-  var body = V === 'find' ? X114_findHtml() : V === 'rep' ? X114_repHtml() : X114_offHtml();
+  if (V === 'rep') V = X114S.view = 'repm';
+  var tabs = [['off', 'দপ্তর'], ['find', 'জনবল'], ['repm', 'মাসিক প্রতিবেদন'], ['repq', 'ত্রৈমাসিক প্রতিবেদন']];
+  var body = V === 'find' ? X114_findHtml() : V === 'repm' ? X114_repHtml('m') : V === 'repq' ? X114_repHtml('q') : X114_offHtml();
   s.innerHTML = '<div id="x114Org"><div class="lt-bar"><button data-goto-home="1">← ড্যাশবোর্ড</button><nav class="crumb"><button class="linkish" data-goto-home="1">ড্যাশবোর্ড</button><span class="sep">›</span><b>দপ্তর ও জনবল</b></nav></div>' +
     '<div class="x114-tabs">' + tabs.map(function (t) { return '<button type="button" class="choice' + (t[0] === V ? ' on' : '') + '" data-x114v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' + body + '</div>';
 }
@@ -7429,7 +7457,7 @@ function X114_officeHtml(i) {
 function X114_findRows() {
   var S = X114S, qk = bnKey(S.q || ''), qd = gradKey(S.q || ''), only = /^[০-৯0-9\s]+$/.test(S.q || '') && String(S.q).trim();
   return X114_offs().filter(function (o) {
-    if (S.grade === '46') { if (!o.n46) return false; } else if (S.grade && o.grade !== S.grade) return false;
+    if (S.batch) { if (o.batch !== S.batch) return false; } else if (S.grade && o.grade !== S.grade) return false;
     if (!qk) return true;
     if (only) return gradKey(o.grad) === qd || gradKey(o.grad).indexOf(qd) === 0 || gradKey(o.batch) === qd;
     return bnKey(o.name + ' ' + o.desig + ' ' + o.office).indexOf(qk) >= 0;
@@ -7437,14 +7465,14 @@ function X114_findRows() {
 }
 function X114_cols() { if (!X114S.cols) X114S.cols = (DB.settings.x114cols && DB.settings.x114cols.slice()) || ['serial', 'name', 'grad', 'batch', 'desig', 'office']; return X114S.cols; }
 function X114_val(o, k) { return k === 'serial' ? o.serial : k === 'grade' ? o.grade + ' গ্রেড' : k === 'grad' ? o.grad : k === 'batch' ? (o.batch ? TO_bnDigits(o.batch) : '') : o[k] || ''; }
-function X114_findTitle() { var g = X114S.grade; return g === '46' ? '৪৬তম বিসিএস (পশুসম্পদ) ব্যাচের কর্মকর্তার তালিকা' : (g ? g + ' গ্রেডের' : 'বিসিএস (পশুসম্পদ) ক্যাডারের সকল') + ' কর্মকর্তার তালিকা'; }
+function X114_findTitle() { var g = X114S.grade; if (X114S.batch) return TO_bnDigits(X114S.batch) + 'তম বিসিএস (পশুসম্পদ) ব্যাচের কর্মকর্তার তালিকা'; return (g ? g + ' গ্রেডের' : 'বিসিএস (পশুসম্পদ) ক্যাডারের সকল') + ' কর্মকর্তার তালিকা'; }
 function X114_findHtml() {
   var S = X114S, rows = X114_findRows(), C = X114_cols(), cols = X114_OCOLS.filter(function (c) { return C.indexOf(c[0]) >= 0; });
-  var grades = [['', 'সব গ্রেড'], ['৩য়', '৩য় গ্রেড'], ['৪র্থ', '৪র্থ গ্রেড'], ['৫ম', '৫ম গ্রেড'], ['৬ষ্ঠ', '৬ষ্ঠ গ্রেড'], ['৯ম', '৯ম গ্রেড'], ['46', '৪৬তম ব্যাচ (প্রস্তাবিত পদায়ন)']];
-  var cnt = {}; X114_offs().forEach(function (o) { cnt[o.grade] = (cnt[o.grade] || 0) + 1; if (o.n46) cnt['46'] = (cnt['46'] || 0) + 1; });
+  var grades = [['', 'সব গ্রেড'], ['৩য়', '৩য় গ্রেড'], ['৪র্থ', '৪র্থ গ্রেড'], ['৫ম', '৫ম গ্রেড'], ['৬ষ্ঠ', '৬ষ্ঠ গ্রেড'], ['৯ম', '৯ম গ্রেড']];
+  var cnt = {}, bc = {}; X114_offs().forEach(function (o) { cnt[o.grade] = (cnt[o.grade] || 0) + 1; if (o.batch) bc[o.batch] = (bc[o.batch] || 0) + 1; });
   return '<div class="card"><div class="x114-gens">' + grades.map(function (g) {
-      return '<button type="button" class="choice' + (S.grade === g[0] ? ' on' : '') + '" data-x114g="' + g[0] + '">' + g[1] + ' <span class="muted">(' + bn(g[0] ? cnt[g[0]] || 0 : X114_offs().length) + ')</span></button>'; }).join('') + '</div>' +
-    '<div class="x114-row" style="margin-top:8px"><input data-x114q="1" placeholder="নাম, গ্রেডেশন নম্বর, পদবি বা কর্মস্থল লিখে খুঁজুন" value="' + esc(S.q || '') + '" autocomplete="off"></div>' +
+      return '<button type="button" class="choice' + (!S.batch && S.grade === g[0] ? ' on' : '') + '" data-x114g="' + g[0] + '">' + g[1] + ' <span class="muted">(' + bn(g[0] ? cnt[g[0]] || 0 : X114_offs().length) + ')</span></button>'; }).join('') + '</div>' +
+    '</div><div class="card"><b>ব্যাচভিত্তিক তালিকা (১৯তম–৪৬তম)</b> <span class="muted">— ৪৬তম ব্যাচ ৯ম গ্রেডেই গণনায়; ডেটায় ব্যাচ লেখা না থাকলে ঘর ধূসর</span><div class="x114-gens" style="margin-top:6px">' + (function () { var h = ''; for (var b = 19; b <= 46; b++) { var bk = TO_bnDigits(String(b)), n = bc[bk] || 0; h += '<button type="button" class="choice' + (S.batch === bk ? ' on' : '') + '"' + (n ? '' : ' disabled style="opacity:.45"') + ' data-x114b="' + bk + '">' + bk + 'তম <span class="muted">(' + (n ? bn(n) : 'তথ্য নেই') + ')</span></button>'; } return h; })() + '</div></div><div class="card"><div class="x114-row" style="margin-top:0"><input data-x114q="1" placeholder="নাম, গ্রেডেশন নম্বর, পদবি বা কর্মস্থল লিখে খুঁজুন" value="' + esc(S.q || '') + '" autocomplete="off"></div>' +
     '<div class="x114-row" style="margin-top:8px"><b>ছকের কলাম:</b>' + X114_OCOLS.map(function (c) {
       return '<label class="inline"><input type="checkbox" data-x114c="' + c[0] + '"' + (C.indexOf(c[0]) >= 0 ? ' checked' : '') + '> ' + c[1] + '</label>'; }).join('') + '</div>' +
     '<div class="x114-row" style="margin-top:8px"><b>' + esc(X114_findTitle()) + ': ' + bn(rows.length) + ' জন</b><span style="flex:1"></span>' +
@@ -7483,7 +7511,7 @@ function X114_download(kind) {
   toast('ফাইল নামানো হলো: ' + name);
 }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('#x114Org [data-x114v],#x114Org [data-x114gen],#x114Org [data-x114oi],#x114Org [data-x114g],#x114Org [data-x114more],#x114Org [data-x114dl],[data-x114open]');
+  var b = e.target.closest && e.target.closest('#x114Org [data-x114v],#x114Org [data-x114gen],#x114Org [data-x114oi],#x114Org [data-x114g],#x114Org [data-x114b],#x114Org [data-x114more],#x114Org [data-x114dl],[data-x114open]');
   if (!b) return;
   var k;
   if ((k = b.getAttribute('data-x114open'))) { X114_openOrg(k); return; }
@@ -7491,7 +7519,8 @@ document.addEventListener('click', function (e) {
   if ((k = b.getAttribute('data-x114v'))) X114S.view = k;
   else if (b.hasAttribute('data-x114gen')) { X114S.gen = +b.getAttribute('data-x114gen'); X114S.oi = -1; if (X114S.gen < 0) X114S.oq = ''; }
   else if (b.hasAttribute('data-x114oi')) X114S.oi = +b.getAttribute('data-x114oi');
-  else if (b.hasAttribute('data-x114g')) { X114S.grade = b.getAttribute('data-x114g'); X114S.limit = 200; }
+  else if (b.hasAttribute('data-x114g')) { X114S.grade = b.getAttribute('data-x114g'); X114S.batch = ''; X114S.limit = 200; }
+  else if (b.hasAttribute('data-x114b')) { X114S.batch = X114S.batch === b.getAttribute('data-x114b') ? '' : b.getAttribute('data-x114b'); if (X114S.batch) X114S.grade = ''; X114S.limit = 200; }
   else if (b.hasAttribute('data-x114more')) X114S.limit += 300;
   X114_renderOrg();
 });
@@ -7526,8 +7555,7 @@ document.addEventListener('change', function (e) {
     var q = bnKey(($('#homeSearch') || {}).value || '');
     if (q && bnKey('দপ্তর ও জনবল কর্মকর্তা খুঁজুন প্রতিবেদন মাসিক ত্রৈমাসিক খামার').indexOf(q) < 0) return;
     var d = document.createElement('div');
-    d.innerHTML = '<button type="button" class="set-card dcard" data-x114open="off" style="--c:#0f766e"><span class="sc-n">🏢</span><span class="dc-t"><b>দপ্তর ও জনবল</b></span><span class="dc-n">দপ্তর, কর্মকর্তা খুঁজুন ›</span></button>' +
-      '<button type="button" class="set-card dcard" data-x114open="rep" style="--c:#7c3aed"><span class="sc-n">📊</span><span class="dc-t"><b>মাসিক ও ত্রৈমাসিক প্রতিবেদন</b></span><span class="dc-n">ছক পূরণ, Word ›</span></button>';
+    d.innerHTML = '<button type="button" class="set-card dcard" data-x114open="off" style="--c:#0f766e"><span class="sc-n">🏢</span><span class="dc-t"><b>দপ্তর ও জনবল</b></span><span class="dc-n">দপ্তর, জনবল, প্রতিবেদন ›</span></button>';
     while (d.firstChild) hc.appendChild(d.firstChild);
   };
 })();
@@ -7546,39 +7574,44 @@ function X114_repDef() {
     ['c4', 17, '১৭ গ্রেড', '৩৭', '৩৩', ''], ['c4', 18, '১৮ গ্রেড', '৫৮৬', '৫১৭', ''], ['c4', 19, '১৯ গ্রেড', '১৭৪', '১৩৯', ''], ['c4', 20, '২০ গ্রেড', '২০৪৫', '১০৯৯', '']];
   return { month: '', k1note: '', k2note: '', k2: ['', '', '', '', '', ''], k3: [['-', '-', '-', '-']],
     k4: { label: 'জেলা প্রাণিসম্পদ কর্মকর্তা/সমমান পদ', po: '', ps: '', no: '', ns: '', note: '-' }, k5: '',
-    grades: g.map(function (r) { return { cls: r[0], g: r[1], label: r[2], san: r[3], work: r[4], vac: '', step: r[5] }; }), sub: {},
+    grades: g.map(function (r) { return { cls: r[0], g: r[1], label: r[2], san: r[3], work: r[4], vac: '', step: r[5], ex: (r[0] === 'cadre' && r[1] === 1) }; }), sub: {},
     q: { memo: '৩৩.০১.০০০০.০০০.১০১.১৯.০০৪৮(১).২২-', date: '', refDate: '', refNo: '', from: '', to: '', appt: ['', '', '', ''], apptTot: '', vac9: '',
       outs: ['৩০৮', '৩০৮', '৩০৮', 'নাই'], signName: TO_DG_NAME, signDesig: TO_DG_DESIG } };
 }
-function X114_rep() { var r = DB.settings.x114rep; if (!r || !r.grades) r = DB.settings.x114rep = X114_repDef(); return r; }
+function X114_rep() {
+  var r = DB.settings.x114rep; if (!r || !r.grades) r = DB.settings.x114rep = X114_repDef();
+  /* ১.১.৬: ১ম গ্রেডে ভারপ্রাপ্ত (আসলে ৩য় গ্রেডের) কর্মকর্তা ৩য় গ্রেডেই গণনায়; ১ম গ্রেডের সারি যোগফলে ধরা হয় না */
+  if (!r._v116) { r._v116 = 1; r.grades.forEach(function (x) { if (x.cls === 'cadre' && +x.g === 1 && x.ex == null) x.ex = true; }); saveSoon(); }
+  return r;
+}
 function X114_num(s) { var m = toAsciiDigits(String(s == null ? '' : s)).replace(/,/g, '').match(/-?\d+/); return m ? +m[0] : 0; }
 function X114_n(n) { return TO_bnDigits(String(n)); }
 function X114_vac(r) { return String(r.vac || '').trim() ? X114_num(r.vac) : X114_num(r.san) - X114_num(r.work); }
 function X114_sums(R) {
   var S = {};
   X114_CLS.forEach(function (c) {
-    var rs = R.grades.filter(function (r) { return r.cls === c[0]; }), o = (R.sub || {})[c[0]] || {};
+    var rs = R.grades.filter(function (r) { return r.cls === c[0] && !r.ex; }), o = (R.sub || {})[c[0]] || {};
     var calc = { san: rs.reduce(function (a, r) { return a + X114_num(r.san); }, 0), work: rs.reduce(function (a, r) { return a + X114_num(r.work); }, 0), vac: rs.reduce(function (a, r) { return a + X114_vac(r); }, 0) };
     S[c[0]] = { calc: calc, san: String(o.san || '').trim() ? X114_num(o.san) : calc.san, work: String(o.work || '').trim() ? X114_num(o.work) : calc.work, vac: String(o.vac || '').trim() ? X114_num(o.vac) : calc.vac };
   });
   var all = ['san', 'work', 'vac'].reduce(function (a, k) { a[k] = X114_CLS.reduce(function (b, c) { return b + S[c[0]][k]; }, 0); return a; }, {});
   S.all = all; return S;
 }
-function X114_k2(R) { return X114_K2.map(function (k) { return R.grades.filter(function (r) { return r.g >= k[1] && r.g <= k[2]; }).reduce(function (a, r) { return a + X114_vac(r); }, 0); }); }
+function X114_k2(R) { return X114_K2.map(function (k) { return R.grades.filter(function (r) { return !r.ex && r.g >= k[1] && r.g <= k[2]; }).reduce(function (a, r) { return a + X114_vac(r); }, 0); }); }
 function X114_inp(path, val, ph, cls) { return '<input class="' + (cls || '') + '" data-x114r="' + path + '" value="' + esc(val == null ? '' : val) + '"' + (ph != null ? ' placeholder="' + esc(ph) + '"' : '') + '>'; }
-function X114_repHtml() {
+function X114_repHtml(part) {
   var R = X114_rep(), S = X114_sums(R), K2 = X114_k2(R), Q = R.q;
   var gt = '<table class="list x114-rep"><thead><tr><th>গ্রেড</th><th>মঞ্জুরীকৃত</th><th>কর্মরত</th><th>শূন্য</th><th>শূন্যপদ পূরণে গৃহীত উদ্যোগ</th></tr></thead><tbody>';
   X114_CLS.forEach(function (c) {
     R.grades.forEach(function (r, i) { if (r.cls !== c[0]) return;
-      gt += '<tr><td>' + X114_inp('grades.' + i + '.label', r.label) + '</td><td>' + X114_inp('grades.' + i + '.san', r.san, '', 'num') + '</td><td>' + X114_inp('grades.' + i + '.work', r.work, '', 'num') + '</td><td>' +
+      gt += '<tr' + (r.ex ? ' class="x114-ex"' : '') + '><td>' + X114_inp('grades.' + i + '.label', r.label) + (r.ex ? '<div class="muted" style="font-size:.85em">ভারপ্রাপ্ত কর্মকর্তা ৩য় গ্রেডে গণনাভুক্ত; এই সারি যোগফলে ধরা হয় না</div>' : '') + '</td><td>' + X114_inp('grades.' + i + '.san', r.san, '', 'num') + '</td><td>' + X114_inp('grades.' + i + '.work', r.work, '', 'num') + '</td><td>' +
         X114_inp('grades.' + i + '.vac', r.vac, X114_n(X114_num(r.san) - X114_num(r.work)), 'num') + '</td><td><textarea data-x114r="grades.' + i + '.step" rows="2">' + esc(r.step) + '</textarea></td></tr>'; });
     var o = (R.sub || {})[c[0]] || {}, cc = S[c[0]].calc;
     gt += '<tr class="x114-sub"><td><b>' + c[1] + ' =</b></td><td>' + X114_inp('sub.' + c[0] + '.san', o.san, X114_n(cc.san), 'num') + '</td><td>' + X114_inp('sub.' + c[0] + '.work', o.work, X114_n(cc.work), 'num') + '</td><td>' +
       X114_inp('sub.' + c[0] + '.vac', o.vac, X114_n(cc.vac), 'num') + '</td><td class="muted">ফাঁকা রাখলে ওপরের সারির যোগফল বসে</td></tr>';
   });
   gt += '<tr class="x114-sub"><td><b>সর্বমোট পদ সংখ্যা =</b></td><td><b>' + X114_n(S.all.san) + '</b></td><td><b>' + X114_n(S.all.work) + '</b></td><td><b>' + X114_n(S.all.vac) + '</b></td><td></td></tr></tbody></table>';
-  return '<div class="card"><h2>মাসিক প্রতিবেদন (পাতা খাড়া)</h2><div class="meta"><label><span>প্রতিবেদনের মাস (যেমন: নভেম্বর ২০২৬)</span>' + X114_inp('month', R.month, 'নভেম্বর ২০২৬') + '</label>' +
+  var _mon = '<div class="card"><h2>মাসিক প্রতিবেদন (পাতা খাড়া)</h2><div class="meta"><label><span>প্রতিবেদনের মাস (যেমন: নভেম্বর ২০২৬)</span>' + X114_inp('month', R.month, 'নভেম্বর ২০২৬') + '</label>' +
     '<label class="wide"><span>ক.১ মন্তব্য (পদের সংখ্যা আগের মাসের চেয়ে কম/বেশি হলে ব্যাখ্যা)</span>' + X114_inp('k1note', R.k1note) + '</label></div>' +
     '<h3>ক.২ শূন্যপদের বিন্যাস (ফাঁকা ঘরে নিচের ছক থেকে হিসাব বসে)</h3><div class="x114-k2">' + X114_K2.map(function (k, i) { return '<label><span>' + k[0] + '</span>' + X114_inp('k2.' + i, R.k2[i], X114_n(K2[i]) + 'টি') + '</label>'; }).join('') +
     '<label class="wide"><span>ক.২ মন্তব্য</span>' + X114_inp('k2note', R.k2note) + '</label></div>' +
@@ -7588,8 +7621,8 @@ function X114_repHtml() {
     X114_inp('k4.no', R.k4.no, 'নিয়োগ: কর্মকর্তা', 'num') + X114_inp('k4.ns', R.k4.ns, 'নিয়োগ: কর্মচারী', 'num') + X114_inp('k4.note', R.k4.note, 'মন্তব্য') + '</div>' +
     '<h3>ক.৫ শূন্যপদ পূরণে বড় সমস্যা (প্রতি লাইনে একটি দফা; নম্বর নিজে বসবে)</h3><textarea data-x114r="k5" rows="5">' + esc(R.k5) + '</textarea>' +
     '<h3>১ম হতে ২০তম গ্রেড পর্যন্ত শূন্য পদের তথ্যাদি</h3>' + gt +
-    '<div class="btns" style="margin-top:10px"><button type="button" class="primary" data-x114rep="m">মাসিক প্রতিবেদন Word-এ নামান</button><button type="button" class="small danger" data-x114rep="reset">নমুনার মানে ফিরিয়ে দিন</button></div></div>' +
-    '<div class="card"><h2>ত্রৈমাসিক প্রতিবেদন (অগ্রায়নপত্র + মাসিক ছক + রাজস্ব খাতের ছক আড়াআড়ি + আউটসোর্সিং ছক)</h2><div class="meta">' +
+    '<div class="btns" style="margin-top:10px"><button type="button" class="primary" data-x114rep="m">মাসিক প্রতিবেদন Word-এ নামান</button><button type="button" class="small danger" data-x114rep="reset">নমুনার মানে ফিরিয়ে দিন</button></div></div>';
+  var _qtr = '<div class="card"><h2>ত্রৈমাসিক প্রতিবেদন (অগ্রায়নপত্র + মাসিক ছক + রাজস্ব খাতের ছক আড়াআড়ি + আউটসোর্সিং ছক)</h2><div class="meta">' +
     '<label><span>স্মারক নং</span>' + X114_inp('q.memo', Q.memo) + '</label><label><span>পত্রের তারিখ</span><input type="date" data-x114r="q.date" value="' + esc(Q.date || '') + '"></label>' +
     '<label><span>মন্ত্রণালয়ের পত্রের তারিখ (সূত্র)</span><input type="date" data-x114r="q.refDate" value="' + esc(Q.refDate || '') + '"></label><label><span>মন্ত্রণালয়ের পত্রের নম্বর</span>' + X114_inp('q.refNo', Q.refNo, '৩৩.০০.০০০০.০০০.১০৮...') + '</label>' +
     '<label><span>ত্রৈমাসিক: শুরু</span><input type="date" data-x114r="q.from" value="' + esc(Q.from || '') + '"></label><label><span>ত্রৈমাসিক: শেষ</span><input type="date" data-x114r="q.to" value="' + esc(Q.to || '') + '"></label>' +
@@ -7599,6 +7632,7 @@ function X114_repHtml() {
     '<p class="muted">অনুমোদিত, কর্মরত ও শূন্য পদের সংখ্যা ওপরের মাসিক ছক থেকে নিজে বসে (৯ম ও তদুর্ধ্ব = ক্যাডার + ১ম শ্রেণি নন-ক্যাডার)।</p>' +
     '<h3>আউটসোর্সিং ও কনসালটেন্ট খাত</h3><div class="x114-k2">' + ['অনুমোদিত পদ', 'মোট কর্মরত', 'নিয়োগকৃত', 'শূন্য পদ'].map(function (h, i) { return '<label><span>' + h + '</span>' + X114_inp('q.outs.' + i, Q.outs[i]) + '</label>'; }).join('') + '</div>' +
     '<div class="btns" style="margin-top:10px"><button type="button" class="primary" data-x114rep="q">ত্রৈমাসিক প্রতিবেদন Word-এ নামান</button></div></div>';
+  return part === 'q' ? _qtr : _mon;
 }
 function X114_setPath(o, path, val) { var a = path.split('.'), x = o; for (var i = 0; i < a.length - 1; i++) { var k = /^\d+$/.test(a[i]) ? +a[i] : a[i]; if (x[k] == null) x[k] = /^\d+$/.test(a[i + 1]) ? [] : {}; x = x[k]; } x[/^\d+$/.test(a[a.length - 1]) ? +a[a.length - 1] : a[a.length - 1]] = val; }
 function X114_monthXml(R) {
@@ -7630,7 +7664,7 @@ function X114_monthXml(R) {
     B('প্রাণিসম্পদ অধিদপ্তরাধীন ১ম গ্রেড হতে ২০ তম গ্রেড পর্যন্ত শূন্য পদের তথ্যাদি :', { b: true, u: true, after: 60, keepNext: true });
   var rows = [], n = 0;
   X114_CLS.forEach(function (c) {
-    R.grades.forEach(function (r) { if (r.cls !== c[0]) return; n++; rows.push([X114_n(n) + '.', r.label, r.san, r.work, String(r.vac || '').trim() || X114_n(X114_vac(r)), r.step || '-']); });
+    R.grades.forEach(function (r) { if (r.cls !== c[0]) return; n++; rows.push([X114_n(n) + '.', r.label, r.ex ? '-' : r.san, r.ex ? '-' : r.work, r.ex ? '-' : (String(r.vac || '').trim() || X114_n(X114_vac(r))), r.step || '-']); });
     var s = S[c[0]];
     rows.push([{ t: c[1] + ' =', b: true, span: 2 }, { t: X114_n(s.san), b: true }, { t: X114_n(s.work), b: true }, { t: X114_n(s.vac), b: true }, '']);
   });
