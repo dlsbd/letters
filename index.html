@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.6 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.7 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -642,6 +642,9 @@ tr.x114-sub td { background:rgba(0,0,0,.04); }
 .dcard.main::after { margin-top:-24px; }
 .dcard:nth-child(even)::after { top:auto; bottom:14px; margin-top:0; }
 @media (max-width:720px) { .dcard { padding:14px 22px 12px 54px !important; } .dcard::after { width:16px; height:16px; right:-8px; } .dcard::before { width:84px; height:56px; background-size:84px 56px; } }
+/* ===== ১.১.৭: কর্মকর্তার নাম-তালিকা অন্য কার্ডের ওপরে ভাসবে, ছিঁড়ে যাবে না ===== */
+.card:has(#officerSugg) { position:relative; z-index:40; overflow:visible !important; }
+#officerSugg { z-index:60; max-height:340px; overflow-y:auto; }
 </style>
 <script>
 /* অ্যাপের মূল কপি (ব্যবহারকারীসহ নতুন ফাইল বানাতে লাগে) — কোনো কিছু আঁকার আগেই রাখা */
@@ -653,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৬</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৭</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -868,7 +871,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৬ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৭ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2054,7 +2057,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.6';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.7';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -6026,10 +6029,12 @@ var X90_VIP = X86_send({
 (function () {
   var at = LT_TYPES.findIndex(function (t) { return t.id === 'office'; }) + 1;
   LT_TYPES.splice(at, 0,
-    { id: 'leave', name: 'ছুটি, পিআরএল ও পেনশন', desc: 'বহিঃবাংলাদেশ ছুটি (সাধারণ, হজ্জ, ওমরাহ), শ্রান্তি-বিনোদন, মাতৃত্বকালীন ও অর্জিত ছুটি, পিআরএল ও লাম্প এমাউন্ট, পেনশন, মামলা নেই প্রত্যয়ন (ডি-নথির নমুনা থেকে)', subs: [
-      X86_abroad('lv-abroad-gen', 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (সাধারণ)', 'gen'),
+    { id: 'leave', name: 'ছুটি', desc: 'বহিঃবাংলাদেশ ছুটি (সাধারণ, হজ্জ, ওমরাহ), শ্রান্তি-বিনোদন, মাতৃত্বকালীন ও অর্জিত ছুটি', subs: [
+      X86_abroad('lv-abroad-gen', 'বহিঃবাংলাদেশ ছুটির আবেদন মন্ত্রণালয়ে প্রেরণ (সাধারণ)', 'gen'),
       X86_hajjUmrah(),
-      X86_RNR, X86_MAT, X86_EARN, X86_PRL, X86_PEN, X86_NOCASE] },
+      X86_RNR, X86_MAT, X86_EARN] },
+    { id: 'prlpen', name: 'পিআরএল ও পেনশন', desc: 'পিআরএল ছুটিসহ লাম্প এমাউন্ট, পেনশন ও আনুতোষিক, মামলা নেই প্রত্যয়ন (ডি-নথির নমুনা থেকে)', subs: [
+      X86_PRL, X86_PEN, X86_NOCASE] },
     { id: 'study', name: 'উচ্চশিক্ষা ও চাকরি হতে অব্যাহতি', desc: 'বিদেশি বৃত্তি/উচ্চশিক্ষার আবেদন ও চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ', subs: [X86_SCH, X90_RESIGN] });
 })();
 
@@ -6299,7 +6304,7 @@ function X86_fitLive() {
 
 /* ---------- শুরু ---------- */
 function X86_init() {
-  if (typeof AU_LOOK !== 'undefined') { AU_LOOK.leave = { i: '🏖️', c: '#0d9488' }; AU_LOOK.study = { i: '🎓', c: '#4f46e5' }; }
+  if (typeof AU_LOOK !== 'undefined') { AU_LOOK.leave = { i: '🏖️', c: '#0d9488' }; AU_LOOK.prlpen = { i: '🧓', c: '#b45309' }; AU_LOOK.study = { i: '🎓', c: '#4f46e5' }; }
   X86_migrate(); LT_memoFillAll(); X86_applyFont(); X86_applyMargins();
   // সহায়িকা: আগের নিয়মে বন্ধনীর ব্যাখ্যা "?"-এ যায়, তারপর তালিকার ব্যাখ্যা যোগ হয়
   if (typeof AU_tidy === 'function') { var _t = AU_tidy; AU_tidy = function (r) { _t(r); X86_addHelp(r || document); }; AU_tidy(document); }
@@ -7096,6 +7101,42 @@ document.addEventListener('change', function (e) {
   else return;
   saveSoon(); X114_renderTr(); LT_liveSoon(0);
 });
+
+/* ---------- ১.১.৭: ৬ষ্ঠ/৯ম গ্রেড বদলিতে খোঁজার ঘরে চাপ দিলেই (কিছু না লিখেই) সেই গ্রেডের নাম-তালিকা আসে ---------- */
+(function () {
+  var _s2 = searchOfficers;
+  searchOfficers = function (q, limit) {
+    if (String(q || '').trim()) return _s2(q, limit);
+    var sgf = TO_normGrade(((DB.draft || {}).meta || {}).subGrade || ''), os = document.getElementById('officerSearch');
+    if (!sgf || !os || os.offsetParent === null) return [];
+    var seenG = {}, seenN = {}, out = [];
+    function nk(n) { return bnKey(String(n || '').replace(/^(ডাঃ|ডা\.|জনাব|বেগম)\s*/, '')); }
+    function take(type, id, occ, desig, office, grade) {
+      if (!occ || !occ.name) return;
+      var g = gradKey(occ.gradation), n = nk(occ.name);
+      if ((g && g.length > 2 && seenG[g]) || seenN[n]) return;
+      if (g && g.length > 2) seenG[g] = 1; seenN[n] = 1;
+      out.push({ type: type, id: id, occ: occ, desig: desig, office: office, grade: grade, score: 0 });
+    }
+    DB.posts.forEach(function (p) { if (TO_normGrade(p.grade || '') === sgf) take('post', p.id, p.occupant, p.desig, p.office, p.grade); });
+    DB.pool.forEach(function (o) { if (TO_normGrade(o.grade || '') === sgf) take('pool', o.id, o, o.desig || 'পদায়নের অপেক্ষায়', o.office || '', o.grade); });
+    X114_offs().forEach(function (o) { if (TO_normGrade(o.grade || '') === sgf) take('x114', 'x' + o.i, { gradation: X114_gid(o), name: o.name }, o.desig, o.office, o.grade); });
+    out.sort(function (a, b) {
+      var ga = parseInt(gradKey(a.occ.gradation), 10), gb = parseInt(gradKey(b.occ.gradation), 10);
+      ga = isNaN(ga) ? 1e9 : ga; gb = isNaN(gb) ? 1e9 : gb;
+      return ga - gb || String(a.occ.name).localeCompare(String(b.occ.name), 'bn');
+    });
+    return out;
+  };
+  function showAll() {
+    var q = document.getElementById('officerSearch'), sg = document.getElementById('officerSugg');
+    if (!q || !sg || String(q.value || '').trim()) return;
+    showSuggestions(sg, searchOfficers(''), 'officer');
+  }
+  document.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'officerSearch') showAll(); });
+  document.addEventListener('click', function (e) { if (e.target && e.target.id === 'officerSearch') showAll(); });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'officerSearch' && !String(e.target.value || '').trim()) showAll(); });
+})();
 
 /* ---------- বদলি: দুই পদ্ধতিতেই গ্রেডেশন নম্বর দিয়ে খোঁজ, পাশাপাশি হাতে লিখে যোগ ---------- */
 (function () {
