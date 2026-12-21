@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.7 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.9 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৭</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৯</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৭ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৯ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2057,7 +2057,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.7';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.9';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2790,7 +2790,7 @@ function renderRows() {
   box.innerHTML = rows.map(function (r, i) {
     var dists = districtsOf(r.div);
     var postsHere = postsIn(r.div, r.dist, r.grade, r.allGrades);
-    var fromHere = manual ? postsIn(r.fromDiv, r.fromDist, r.grade, r.allGrades) : [];
+    var fromHere = postsIn(r.fromDiv, r.fromDist, r.grade, r.allGrades);
     var warns = rowWarnings(r), clashOpen = r.name && !clashConfirmed(r);
     if (clashOpen) r.collapsed = false;
     if (r.collapsed) {
@@ -2809,12 +2809,12 @@ function renderRows() {
       '<label>গ্রেডেশন নম্বর/ব্যাচ<input data-f="gradation" value="' + esc(r.gradation) + '"></label>' +
       '<label>গ্রেড<input data-f="grade" list="gradeList" value="' + esc(r.grade) + '"></label>' +
       '<label>নাম<input data-f="name" value="' + esc(r.name) + '"></label>' +
-      (manual ? '<div class="cascade"><label>বিভাগ<select data-f="fdiv">' + optionList(divs, r.fromDiv || '', '— সব —') + '</select></label>' +
+      ('<div class="cascade"><label>বিভাগ<select data-f="fdiv">' + optionList(divs, r.fromDiv || '', '— সব —') + '</select></label>' +
         '<label>জেলা<select data-f="fdist">' + optionList(districtsOf(r.fromDiv), r.fromDist || '', '— জেলা —') + '</select></label></div>' +
         '<label>বর্তমান পদ (জেলার তালিকা)<select data-f="fromPostId"><option value="">' + (r.fromDist ? '— পদ বাছাই —' : '— আগে জেলা বাছাই —') + '</option>' +
-        fromHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.fromPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>' : '') +
-      '<label>পদবি<input data-f="desig" list="desigList" value="' + esc(r.desig) + '"></label>' +
+        fromHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.fromPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>') +
       '<label>বর্তমান কর্মস্থল<textarea data-f="office" rows="2">' + esc(r.office) + '</textarea></label>' +
+      '<label>বর্তমান পদবি<input data-f="desig" list="desigList" value="' + esc(r.desig) + '"></label>' +
       '</fieldset><fieldset><legend>বদলি/সংযুক্তি</legend>' +
       '<div class="cascade"><label>বিভাগ<select data-f="div">' + optionList(divs, r.div, '— সব —') + '</select></label>' +
       '<label>জেলা<select data-f="dist">' + optionList(dists, r.dist, '— জেলা —') + '</select></label></div>' +
@@ -2822,8 +2822,8 @@ function renderRows() {
       postsHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.toPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>' +
       '<label class="inline"><input type="checkbox" data-f="allGrades"' + (r.allGrades ? ' checked' : '') + '> অন্য গ্রেডের পদও দেখান</label>' +
       '<label>অথবা উপজেলা/দপ্তরের নাম লিখে খুঁজুন<input data-f="postSearch" placeholder="যেমন: শ্রীমঙ্গল" autocomplete="off"></label><div class="sugg" data-sugg="post"></div>' +
-      '<label>নতুন পদবি<input data-f="newDesig" list="desigList" value="' + esc(r.newDesig) + '"></label>' +
       '<label>নতুন দপ্তর (Word-এ যেভাবে যাবে)<textarea data-f="newOffice" rows="2">' + esc(r.newOffice) + '</textarea></label>' +
+      '<label>নতুন পদবি<input data-f="newDesig" list="desigList" value="' + esc(r.newDesig) + '"></label>' +
       '</fieldset></div>' +
       (warns.length ? '<div class="warn">' + warns.map(esc).join('<br>') + (clashOpen ? '<div style="margin-top:6px"><button data-act="clashok" class="small">তবুও রাখুন</button></div>' : '') + '</div>' : '') +
       '</div>';
@@ -5869,8 +5869,9 @@ function X90_basisText(v, nb) {
 }
 /* ১.১.৪: অব্যাহতি পত্রের সূত্র: "[প্রতিষ্ঠান]-এর [তারিখ] তারিখের [নম্বর] সংখ্যক স্মারক।" */
 function X90_resRef(v) {
-  var org = String(v.refOrg || '').trim(); if (!org) return '';
-  return org.replace(/[।,]\s*$/, '') + '-এর ' + LT_d(v.refDate) + ' তারিখের ' + LT_v(v.refMemo) + ' সংখ্যক স্মারক।';
+  var org = String(v.refOrg || '').trim(), on = v.refOn == null || (v.refOn || []).indexOf('on') >= 0;
+  if (!org && !on) return '';
+  return (org ? org.replace(/[।,]\s*$/, '') : '............') + '-এর ' + LT_d(v.refDate) + ' তারিখের ' + LT_v(v.refMemo) + ' সংখ্যক স্মারক।';
 }
 var X90_RESIGN = X86_send({
   id: 'st-resign', name: 'চাকরি হতে অব্যাহতির আবেদন মন্ত্রণালয়ে প্রেরণ', sample: true, noCopyMemo: true, sign2: '', sign2SameName: false,
@@ -5887,9 +5888,11 @@ var X90_RESIGN = X86_send({
     { k: 'permDate', label: 'অনুমতিপত্রের তারিখ (ঐচ্ছিক)', t: 'date', showIf: function (v) { return v.basis === X90_BASIS[0]; } },
     { k: 'basisText', label: 'এই বাক্য নিজে লিখতে চাইলে (ফাঁকা রাখলে বোতাম অনুযায়ী বসবে)', t: 'ta', rows: 2, def: '' },
     { k: 'effDate', label: 'যে তারিখ অপরাহ্ণে অব্যাহতি চেয়েছেন', t: 'date' },
+    { k: 'clearOn', label: 'মামলা ও সরকারি পাওনা', t: 'ticks', opts: [{ k: 'on', label: 'শেষ অনুচ্ছেদের আগে "মামলা রুজু বা নিষ্পত্তির অপেক্ষায় নেই এবং সরকারি পাওনা নেই" বাক্যটি বসান' }], def: ['on'] },
     { k: 'keep', label: '"চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক" কথাটি (একটি নমুনায় আছে, অন্যটিতে নেই)', t: 'select', opts: X86_YN, def: 'না' },
     { k: 'subject', label: 'বিষয় (ফাঁকা রাখলে নিজে বসবে)', t: 'text', def: '' },
-    { k: 'refOrg', label: 'সূত্র: যে প্রতিষ্ঠান/দপ্তর পত্র পাঠিয়েছে (যেমন: বাংলাদেশ সরকারি কর্ম কমিশন সচিবালয়; ফাঁকা রাখলে সূত্র লাইন বসবে না)', t: 'text', def: '' },
+    { k: 'refOn', label: 'সূত্র', t: 'ticks', opts: [{ k: 'on', label: 'বিষয়ের পরে সূত্র লাইন বসান (নোটেও "বিষয়"-এর জায়গায় সূত্র আসবে)' }], def: ['on'] },
+    { k: 'refOrg', label: 'সূত্র: সর্বশেষ যে দপ্তর ফরওয়ার্ডিংসহ পত্র পাঠিয়েছে (যেমন: পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ঢাকা; ফাঁকা রাখলে ডট বসবে)', t: 'text', list: ['প্রাণিসম্পদ অধিদপ্তরের পরিচালক (প্রশাসন)', 'বাংলাদেশ সরকারি কর্ম কমিশন সচিবালয়'], def: '' },
     { k: 'refMemo', label: 'সূত্র: সেই পত্রের স্মারক নম্বর', t: 'text', def: '' },
     { k: 'refDate', label: 'সূত্র: সেই পত্রের তারিখ', t: 'date' },
     { k: 'recipient', label: 'প্রাপক (স্বাক্ষরের নিচে বাঁ পাশে বসবে)', t: 'lines', def: 'সচিব\nমৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়,\nবাংলাদেশ সচিবালয়, ঢাকা।' },
@@ -5899,24 +5902,25 @@ var X90_RESIGN = X86_send({
     var o = v.off || {}, who = X86_who(o), name = LT_v(o.name), post = LT_v(o.desig);
     var nb = LT_v(v.newBatch, '........'), nc = LT_v(v.newCadre), np = LT_v(v.newPost);
     var keep = X86_on(v.keep) ? 'চাকরিকাল গণনা ও বেতন ধারাবাহিকতা সংরক্ষণ পূর্বক ' : '';
-    var p1 = 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ' + who + ' ' + LT_v(v.curBatch, '........') + ' ' + LT_v(v.curCadre) + ' ক্যাডারে নিয়োগ প্রাপ্ত হয়ে ' + LT_d(v.joinDate) +
+    var p1 = 'উপর্যুক্ত বিষয়' + (X90_resRef(v) ? ' ও সূত্রের' : 'ের') + ' প্রেক্ষিতে জানানো যাচ্ছে যে, ' + who + ' ' + LT_v(v.curBatch, '........') + ' ' + LT_v(v.curCadre) + ' ক্যাডারে নিয়োগ প্রাপ্ত হয়ে ' + LT_d(v.joinDate) +
       ' তারিখ অধিদপ্তরে যোগদান করেন (কপি সংযুক্ত)। বর্ণিত কর্মকর্তা বাংলাদেশ সরকারি কর্ম কমিশন কর্তৃক গৃহীত ' + nb + ' বিসিএস পরীক্ষায় চূড়ান্তভাবে উত্তীর্ণ হয়ে ' + nc + ' ক্যাডারে “' + np + '” পদে সুপারিশপ্রাপ্ত হয়েছেন।' +
       X90_basisText(v, nb);
     var p2 = 'উল্লেখ্য, বর্ণিত কর্মকর্তা ' + nc + ' ক্যাডারে “' + np + '” পদে যোগদানের নিমিত্ত বর্তমান চাকরি ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + post + ' পদ থেকে অব্যাহতি প্রদানের জন্য যথাযথ কর্তৃপক্ষের মাধ্যমে আবেদন করেছেন (আবেদনপত্র সংযুক্ত)।';
     var p3 = 'এমতাবস্থায়, ' + name + ', ' + post + '-কে ' + LT_d(v.effDate) + ' তারিখ অপরাহ্ণে ' + (keep ? keep + 'চাকরি হতে' : 'বর্তমান চাকুরি থেকে') + ' অব্যাহতি প্রদানের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য তাঁর আবেদনপত্র সংযুক্ত করে প্রেরণ করা হলো।';
     var subj = String(v.subject || '').trim() || who + ' এর ' + keep + 'চাকরি হতে অব্যাহতি প্রদানের আবেদন প্রেরণ প্রসঙ্গে।';
-    return { p1: p1, p2: p2, p3: p3, subj: subj };
+    var pc = (v.clearOn == null || (v.clearOn || []).indexOf('on') >= 0) ? 'উল্লেখ্য, উক্ত কর্মকর্তার বিরুদ্ধে দুর্নীতি দমন কমিশন, বিভাগীয়, ফৌজদারি বা অন্য কোনো মামলা রুজু বা নিষ্পত্তির অপেক্ষায় নেই এবং তাঁর নিকট সরকারের কোনো পাওনা নেই।' : '';
+    return { p1: p1, p2: p2, pc: pc, p3: p3, subj: subj };
   },
   build: function (v) {
-    var X = this.paras(v), b = [{ t: 'para', text: X.p1 }, { t: 'para', text: X.p2 }, { t: 'para', text: X.p3 }];
+    var X = this.paras(v), b = [{ t: 'para', text: X.p1 }, { t: 'para', text: X.p2 }].concat(X.pc ? [{ t: 'para', text: X.pc }] : [], [{ t: 'para', text: X.p3 }]);
     if (String(v.attach || '').trim()) b.push({ t: 'para', noIndent: true, text: 'সংযুক্তি- ' + v.attach.trim() });
     return { recipient: LT_lines(v.recipient), recipientAfter: true, recipientNoLabel: true, subject: X.subj, subjectPlain: true, ref: X90_resRef(v), blocks: b };
   },
   /* ১.১.৪: সূত্র থাকলে নোটে "বিষয়" নয়, সূত্র দিয়ে শুরু, তারপর "সূত্রোক্ত পত্রটি সদয় দেখা যেতে পারে।" */
   note: function (v, L, m) {
     var X = this.paras(v), r = X90_resRef(v);
-    if (r) return { subject: '', paras: ['সূত্রঃ ' + r, 'সূত্রোক্ত পত্রটি সদয় দেখা যেতে পারে।', X86_toNote(X.p1), X86_toNote(X.p2), X86_toNote(X.p3)] };
-    return { subject: X.subj, paras: [X86_noteStart(m) + ' ' + X86_toNote(X.p1), X86_toNote(X.p2), X86_toNote(X.p3)] };
+    if (r) return { subject: '', paras: ['সূত্রঃ ' + r, 'সূত্রোক্ত পত্রটি সদয় দেখা যেতে পারে।', X86_toNote(X.p1), X86_toNote(X.p2)].concat(X.pc ? [X.pc] : [], [X86_toNote(X.p3)]) };
+    return { subject: X.subj, paras: [X86_noteStart(m) + ' ' + X86_toNote(X.p1), X86_toNote(X.p2)].concat(X.pc ? [X.pc] : [], [X86_toNote(X.p3)]) };
   }
 });
 
@@ -7250,7 +7254,8 @@ function X114_plus3(iso) { var d = isoToDate(iso); if (!d) return ''; return X11
 
 /* (১) মাসিক সমন্বয় সভা — জারি করা অফিস আদেশের ভাষা */
 var X114_MONTHLY = {
-  id: 'mt-monthly', name: 'মাসিক সমন্বয় সভা (অফিস আদেশ)', sample: true, isNew: true, copySuf: 'none',
+  id: 'mt-monthly', name: 'মাসিক সমন্বয় সভা (অফিস আদেশ)', sample: true, isNew: true, copySuf: 'n', sign2: LT_C.sign2DG,
+  signDesig: 'উপপরিচালক, প্রশাসন', signExtra: 'পক্ষে-মহাপরিচালক\nপ্রাণিসম্পদ অধিদপ্তর, বাংলাদেশ, ঢাকা।',
   copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি প্রেরণ করা হলো (জ্যেষ্ঠতার ক্রমানুসারে নয়):-', copyHeadingBold: true,
   infoHeading: 'সদয় অবগতির জন্য :', info: [],
   fields: [
@@ -7259,20 +7264,48 @@ var X114_MONTHLY = {
     { k: 'time', label: 'সময় (যেমন: ১০.৩০)', t: 'text', list: ['০৯.৩০', '১০.০০', '১০.৩০', '১১.০০', '১২.০০', '০৩.০০'], def: '১০.৩০' },
     { k: 'place', label: 'স্থান', t: 'text', list: ['প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে'], def: 'প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে' },
     { k: 'chair', label: 'সভাপতিত্ব করবেন (নাম ও পদবি)', t: 'text', def: 'জনাব ' + TO_DG_NAME + ', মহাপরিচালক, প্রাণিসম্পদ অধিদপ্তর, ঢাকা' },
-    { k: 'who', label: 'যাঁদের উপস্থিত থাকতে অনুরোধ', t: 'text', def: 'বিভাগীয় সকল পরিচালক ও ঢাকাস্থ পরিচালক/সমমান পর্যায়ের সকল কর্মকর্তাগণকে' }
+    { k: 'who', label: 'যাঁদের (ঢাকায়) উপস্থিত থাকতে অনুরোধ', t: 'text', list: ['ঢাকাস্থ সকল পরিচালক ও পরিচালক সমমানের কর্মকর্তাগণকে', 'বিভাগীয় সকল পরিচালক ও ঢাকাস্থ পরিচালক/সমমান পর্যায়ের সকল কর্মকর্তাগণকে'], def: 'ঢাকাস্থ সকল পরিচালক ও পরিচালক সমমানের কর্মকর্তাগণকে' },
+    { k: 'zoomOn', label: 'ভার্চুয়াল (জুম) অংশগ্রহণ', t: 'ticks', opts: [{ k: 'on', label: 'ঢাকার বাইরের কর্মকর্তাদের জন্য জুম আইডি ও পাসওয়ার্ডসহ বাক্যটি যোগ করুন' }], def: ['on'] },
+    { k: 'remoteWho', label: 'ভার্চুয়ালি যাঁরা অংশ নেবেন', t: 'text', def: 'ঢাকার বাইরে কর্মরত সংশ্লিষ্ট কর্মকর্তাগণকে' },
+    { k: 'zoomId', label: 'Zoom Meeting ID (ফাঁকা রাখলে ডট বসবে, হাতে লিখবেন)', t: 'text', def: '' },
+    { k: 'zoomPass', label: 'Zoom Password (ফাঁকা রাখলে ডট বসবে, হাতে লিখবেন)', t: 'text', def: '' }
   ],
   copies: [],
   build: function (v) {
-    return { title: '“অফিস আদেশ”', blocks: [
+    var zoom = (v.zoomOn || []).indexOf('on') >= 0;
+    var p2 = zoom
+      ? 'উক্ত সভায় ' + LT_v(v.who) + ' সরাসরি উপস্থিত থাকার জন্য এবং ' + LT_v(v.remoteWho) + ' নিম্নোক্ত জুম আইডি ও পাসওয়ার্ড ব্যবহার করে যথাসময়ে সভায় ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ করা হলো।'
+      : 'উক্ত সভায় ' + LT_v(v.who) + ' যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।';
+    var b = [
       { t: 'para', text: 'প্রাণিসম্পদ অধিদপ্তরের পরিচালকগণের উপস্থিতিতে মাসিক সমন্বয় সভা আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.ampm) + ' ' + LT_v(v.time) +
         ' ঘটিকায় ' + LT_v(v.place) + ' অনুষ্ঠিত হবে। উক্ত সভায় সভাপতিত্ব করবেন ' + String(LT_v(v.chair)).replace(/[।.]\s*$/, '') + '।' },
-      { t: 'para', text: 'উক্ত সভায় ' + LT_v(v.who) + ' যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।' }] };
+      { t: 'para', text: p2 }];
+    if (zoom) b.push({ t: 'kv', colon: true, kb: false, grid: [2600, 7323], items: [['Zoom Meeting ID', LT_v(v.zoomId)], ['Zoom Password', LT_v(v.zoomPass)]] });
+    return { title: '“অফিস আদেশ”', blocks: b };
   },
   note: function (v) {
     return { subject: 'প্রাণিসম্পদ অধিদপ্তরের মাসিক সমন্বয় সভা আহ্বান প্রসঙ্গে।',
-      paras: ['প্রাণিসম্পদ অধিদপ্তরের পরিচালকগণের উপস্থিতিতে মাসিক সমন্বয় সভা আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.ampm) + ' ' + LT_v(v.time) + ' ঘটিকায় ' + LT_v(v.place) + ' আয়োজন করা যেতে পারে।'] };
+      paras: ['প্রাণিসম্পদ অধিদপ্তরের পরিচালকগণের উপস্থিতিতে মাসিক সমন্বয় সভা আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.ampm) + ' ' + LT_v(v.time) + ' ঘটিকায় ' + LT_v(v.place) + ' আয়োজন করা যেতে পারে।',
+        'উক্ত সভায় ' + LT_v(v.who) + ' সরাসরি উপস্থিত থাকার জন্য এবং ঢাকার বাইরে কর্মরত সংশ্লিষ্ট কর্মকর্তাগণকে ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ জানিয়ে পত্র প্রেরণ করা যেতে পারে।'] };
   }
 };
+/* মাসিক সমন্বয় সভার অনুলিপি: জারি করা আদেশের ক্রম ও ভাষায় (শেষে স্টাফ অফিসার, ফাঁকা লাইন, অফিস কপি) */
+var X118_MONTHLY_COPIES = ['পরিচালক, প্রশাসন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, সম্প্রসারণ, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, উৎপাদন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
+  'পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা [উক্ত তারিখ ও সময়ে ............ (............) জনের আপ্যায়নের ব্যবস্থা গ্রহণের জন্য অনুরোধসহ]।',
+  'পরিচালক, পরিকল্পনা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, কৃত্রিম প্রজনন দপ্তর, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
+  'পরিচালক, গবেষণা, প্রশিক্ষণ ও মূল্যায়ন, প্রাণিসম্পদ গবেষণা প্রতিষ্ঠান, মহাখালী, ঢাকা।', 'পরিচালক, প্রাণিসম্পদ ঔষধাগার, ৪৮, কাজী আলাউদ্দিন রোড, ঢাকা।',
+  'পরিচালক, কেন্দ্রীয় ভেটেরিনারি হাসপাতাল, ৪৮, কাজী আলাউদ্দিন রোড, ঢাকা।', 'পরিচালক, বাংলাদেশ জাতীয় চিড়িয়াখানা, মিরপুর, ঢাকা।', 'পরিচালক, কেন্দ্রীয় মুরগী খামার, মিরপুর, ঢাকা।',
+  'পরিচালক, বিসিএস লাইভস্টক একাডেমি, সাভার, ঢাকা।', 'পরিচালক, কেন্দ্রীয় গো-প্রজনন ও দুগ্ধ খামার, সাভার, ঢাকা।',
+  'পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, চট্টগ্রাম/ময়মনসিংহ/সিলেট/রাজশাহী/রংপুর/খুলনা/বরিশাল।',
+  'চীফ সায়েন্টিফিক অফিসার, ভাইরোলজি/টক্সিকোলজি এন্ড জুরিসপ্রুডেন্স/প্যাথলজি/এক্টোপ্যারাসাইটোলজি/এন্ডোপ্যারাসাইটোলজি অনুবিভাগ, ৪৮, কাজী আলাউদ্দিন রোড, ঢাকা।',
+  'পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ঢাকা।', 'পরিচালক, ভেটেরিনারি ট্রেনিং ইনস্টিটিউট, ............।', 'পরিচালক, লাইভস্টক ট্রেনিং ইনস্টিটিউট, ............।',
+  'অধ্যক্ষ, ইনস্টিটিউট অব লাইভস্টক সায়েন্স এন্ড টেকনোলজি, ............।', 'উপপরিচালক/জেলা প্রাণিসম্পদ কর্মকর্তা, ............।',
+  'উপপরিচালক, প্রাণিস্বাস্থ্য শাখা/খামার/মানব সম্পদ উন্নয়ন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'উপপরিচালক (লেজিসলেশন, নিবন্ধন ও সার্টিফিকেশন) শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
+  'উপপরিচালক ঝুঁকি ব্যবস্থাপনা/ট্রেড শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'প্রিন্সিপাল সায়েন্টিফিক অফিসার, প্রাণিপুষ্টি ও পশুখাদ্য অনুবিভাগ, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
+  'সহকারী পরিচালক (পশুসংগ নিরোধ), এপিডেমিওলজি সেল, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'প্রিন্সিপাল সায়েন্টিফিক অফিসার, ............।', 'উপপরিচালক, কৃত্রিম প্রজনন ল্যাবরেটরী, ............।',
+  'প্রকল্প পরিচালক (সকল), প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'সিনিয়র সায়েন্টিফিক অফিসার, কোয়ালিটি কন্ট্রোল ল্যাবরেটরি ফর লাইভস্টক এন্ড লাইভস্টক প্রোডাক্টস (কিউসি ল্যাব), সাভার, ঢাকা।',
+  'জেলা প্রাণিসম্পদ কর্মকর্তা, ঢাকা।', LT_C.staffInfo, '............।', 'অফিস কপি।'];
+X114_MONTHLY.copies = X118_MONTHLY_COPIES.slice();
 
 /* (২) কর্মকর্তা ও বিভিন্ন সংগঠনের প্রতিনিধিদের সমন্বয়ে কমিটি */
 var X114_ORGS = ['সভাপতি/মহাসচিব, ভেটেরিনারি ডক্টরস’ এসোসিয়েশন অব বাংলাদেশ (ভ্যাব)।', 'আহ্বায়ক/সদস্য সচিব, বাংলাদেশ ভেটেরিনারি এসোসিয়েশন (বিভিএ)।',
@@ -7372,7 +7405,6 @@ var X114_RNRS = X86_order({
 });
 (function () {
   var mt = X114_type('meeting'), cm = X114_type('committee'), lv = X114_type('leave'), mn = X114_sub('mt-notice');
-  if (mn) X114_MONTHLY.copies = mn.copies.slice();
   if (mt && !X114_sub('mt-monthly')) mt.subs.splice(1, 0, X114_MONTHLY);
   if (cm && !X114_sub('cm-org')) cm.subs.push(X114_CMORG);
   if (lv && !X114_sub('lv-rnr-staff')) { var ri = lv.subs.findIndex(function (s) { return s.id === 'lv-rnr'; }); lv.subs.splice(ri >= 0 ? ri + 1 : lv.subs.length, 0, X114_RNRS); }
@@ -7790,6 +7822,46 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 /* ৮.৯: ফোন/পিসিতে ইনস্টল ও ইন্টারনেট ছাড়া চালানো (শুধু ওয়েবসাইট থেকে খুললে; ফাইল হিসেবে খুললে কিছু হয় না) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+
+<script>
+/* ===== ১.১.৮: মন্ত্রণালয়ে প্রেরণের অন্য পত্রেও ঐচ্ছিক "সূত্র" (সর্বশেষ যে দপ্তর ফরওয়ার্ডিংসহ পাঠিয়েছে); ফাঁকা থাকলে আগের মতোই, কিছু বদলায় না ===== */
+(function () {
+  function refOf(v) {
+    var org = String(v.refOrg || '').trim(); if (!org) return '';
+    return org.replace(/[।,]\s*$/, '') + '-এর ' + LT_d(v.refDate) + ' তারিখের ' + LT_v(v.refMemo) + ' সংখ্যক স্মারক।';
+  }
+  var SKIP = { 'st-resign': 1 };
+  LT_TYPES.forEach(function (t) { t.subs.forEach(function (s) {
+    if (!s.sendNote || SKIP[s.id] || !s.fields || typeof s.build !== 'function') return;
+    var has = s.fields.some(function (f) { return /^(ref|refs|refBy|refOrg)$/.test(f.k); });
+    if (has) return;
+    var at = s.fields.findIndex(function (f) { return f.k === 'attach' || f.t === 'attach'; });
+    var add = [
+      { k: 'refOrg', label: 'সূত্র (ঐচ্ছিক): সর্বশেষ যে দপ্তর ফরওয়ার্ডিংসহ পত্র পাঠিয়েছে (যেমন: পরিচালক, বিভাগীয় প্রাণিসম্পদ দপ্তর, ঢাকা; ফাঁকা রাখলে সূত্র লাইন বসবে না)', t: 'text', def: '' },
+      { k: 'refMemo', label: 'সূত্র: সেই পত্রের স্মারক নম্বর', t: 'text', def: '' },
+      { k: 'refDate', label: 'সূত্র: সেই পত্রের তারিখ', t: 'date' }];
+    s.fields = at >= 0 ? s.fields.slice(0, at).concat(add, s.fields.slice(at)) : s.fields.concat(add);
+    var ob = s.build;
+    s.build = function (v) {
+      var out = ob.apply(this, arguments), r = refOf(v || {});
+      if (r && out) {
+        out.ref = r;
+        var done = false;
+        (out.blocks || []).forEach(function (b) { if (!done && b.t === 'para' && /^উপর্যুক্ত বিষয়ের প্রেক্ষিতে/.test(b.text || '')) { b.text = b.text.replace(/^উপর্যুক্ত বিষয়ের/, 'উপর্যুক্ত বিষয় ও সূত্রের'); done = true; } });
+      }
+      return out;
+    };
+    if (typeof s.note === 'function') {
+      var on = s.note;
+      s.note = function (v) {
+        var out = on.apply(this, arguments), r = refOf(v || {});
+        if (r && out && out.paras) out.paras = ['সূত্রঃ ' + r].concat(out.paras);
+        return out;
+      };
+    }
+  }); });
+})();
 </script>
 </body>
 </html>
