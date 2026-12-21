@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.3.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.3.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৩.০</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৩.১</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -810,8 +810,6 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div class="meta">
       <label>সাধারণ স্মারক নং (গ্রেডের ঘর ফাঁকা থাকলে এটা বসবে)<input data-meta="memo" list="memoList" placeholder="তালিকা থেকে বাছাই বা নিজে লিখুন"></label>
       <label>আদেশের তারিখ (ফাঁকা রাখা যায়)<input type="date" data-meta="orderDate"></label>
-      <label>যোগদানের শেষ তারিখ<input type="date" data-meta="joinBy"></label>
-      <label>অবমুক্তির তারিখ (Stand Released)<input type="date" data-meta="releaseFrom"></label>
       <label>স্বাক্ষরকারীর নাম<input data-meta="signName"></label>
       <label>স্বাক্ষরকারীর পদবি<input data-meta="signDesig"></label>
       <label>স্বাক্ষরের নিচে অতিরিক্ত লাইন<input data-meta="signExtra" placeholder="ঐচ্ছিক"></label>
@@ -832,8 +830,8 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
       <div class="sugg" id="officerSugg"></div>
     </div>
     <p class="muted" id="trModeNote" style="margin:6px 0 0"></p>
-    <p class="muted" style="margin:6px 0 0">গ্রেড অনুযায়ী (৯ম, ৬ষ্ঠ…) আলাদা আদেশ নিজে থেকেই তৈরি হবে। <button id="addBlank" class="small">তালিকার বাইরের কাউকে হাতে লিখে যোগ করুন</button></p>
-    <details id="rowTableBox" class="rt-box"><summary><b>ছকে হাতে লিখে যোগ করুন</b> <span class="muted">(গ্রেডেশন নম্বর ছাড়াই; সব গ্রেডের কর্মকর্তা; তালিকা থেকে যোগ করাদের সাথে মিশে চলবে)</span></summary><div id="rowTable"></div></details>
+    <p class="muted" style="margin:6px 0 0">গ্রেড অনুযায়ী (৯ম, ৬ষ্ঠ…) আলাদা আদেশ নিজে থেকেই তৈরি হবে।</p><button id="addBlank" class="small" style="display:none">+ যোগ করুন</button>
+    <div id="rowTableBox" class="rt-box"><div id="rowTable"></div></div>
     <div id="rows"></div>
   </div>
 
@@ -872,7 +870,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৩.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৩.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1261,10 +1259,10 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
     x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
   });
   // অনুলিপির স্বাক্ষরকারী (যেমন উপপরিচালক, প্রশাসন — পক্ষে-মহাপরিচালক)
-  var csg = String(order.copySigner || '').trim() || TO_COPY_SIGNER_DEF;
-  if (csg && csg !== '-') {   /* ১.৩.০: জিও-সহ সব রূপে উপপরিচালক (প্রশাসন)-এর স্বাক্ষরের জায়গা */
-    x += TO_p(''); if (ovs === 'blank') x += TO_p('');
-    x += TO_lines((ovs === 'signed' ? ['স্বাঃ/-'] : []).concat([csg]), { jc: 'center', ind: { left: 5040 }, keepNext: true });
+  var csg = String(order.copySigner || '').trim() || (ovs === 'signed' ? TO_COPY_SIGNER_DEF : '');
+  if (csg && csg !== '-' && ovs !== 'blank') {   /* ১.৩.১: শুধু জিও-তে (বা সেটিংসে নিজের লেখা থাকলে) উপপরিচালক (প্রশাসন)-এর স্বাক্ষরের ফাঁকা জায়গা */
+    x += TO_p(''); x += TO_p('');
+    x += TO_lines([csg], { jc: 'center', ind: { left: 5040 }, keepNext: true });
   }
   // সদয় অবগতির জন্য
   var info = order.infoCopies || [];
@@ -2090,7 +2088,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.3.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.3.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2817,7 +2815,7 @@ var lastGradeKey = null;
 function renderRows() {
   syncRowGrades();
   var box = $('#rows'), rows = DB.draft.rows;
-  $('#rowCount').textContent = bn(rows.length);
+  $('#rowCount').textContent = bn(rows.filter(function (r) { return r.name; }).length);
   var gk = draftGrades().join('|');
   if (gk !== lastGradeKey) { lastGradeKey = gk; renderGradeMemos(); }
   renderRecipients();
@@ -2826,6 +2824,7 @@ function renderRows() {
   var manual = trManual();
   var divs = divisionsList();
   box.innerHTML = rows.map(function (r, i) {
+    if (!r.fromType && !r.fromId && !r.cardOpen) return '';   /* ১.৩.১: হাতে-লেখা সারি শুধু ছকে; কার্ড খুলতে চাইলে ছকের "⋯" */
     var dists = districtsOf(r.div);
     var postsHere = postsIn(r.div, r.dist, r.grade, r.allGrades);
     var fromHere = postsIn(r.fromDiv, r.fromDist, r.grade, r.allGrades);
@@ -7200,9 +7199,10 @@ function X114_renderTr() {
       '<label class="wide"><span>বাতিলের কারণ (ঐচ্ছিক; তালিকা থেকে বাছুন বা লিখুন; ফাঁকা রাখলে কারণ ছাড়াই বসবে)</span><input data-x114m="cxReason" list="x128cxr" value="' + esc(m.cxReason || '') + '"><datalist id="x128cxr"><option value="প্রশাসনিক কারণে"><option value="জনস্বার্থে"><option value="সংশ্লিষ্ট কর্মকর্তার আবেদনের প্রেক্ষিতে"><option value="সংশ্লিষ্ট কর্মকর্তাগণের আবেদনের প্রেক্ষিতে"></datalist></label></div>' +
       '<div class="x114-yn"><span>"পূর্ববর্তী পদ ও কর্মস্থলেই বহাল থাকবেন" অনুচ্ছেদ রাখবেন?</span><span class="x114-ynb"><button type="button" class="choice small' + (m.cxKeep === false ? '' : ' on') + '" data-x114cx="k1">হ্যাঁ</button><button type="button" class="choice small' + (m.cxKeep === false ? ' on' : '') + '" data-x114cx="k0">না</button></span></div>' +
       '<p class="muted" style="margin:6px 0 0">নিচের ছকে কর্মকর্তার নাম, বর্তমান পদ-কর্মস্থল ও <b>যে পদ-কর্মস্থলে বদলি হয়েছিল</b> সেটি বসান (বদলির মতোই)। একই আদেশ নয় এমন বদলি আলাদা আলাদা বাতিল-আদেশে করুন।</p>' : '') + '<datalist id="x129pfx"><option value="জনাব"><option value="জনাবা"><option value="ডাঃ"><option value="ডাঃ মোঃ"><option value="জনাব মোঃ"></datalist></div>';
-  box.innerHTML = cxCard + (cxOn ? '' : '<div class="card"><h2>২ নম্বর অনুচ্ছেদ (যোগদান ও অবমুক্তি)</h2>' +
+  box.innerHTML = cxCard + (cxOn ? '' : '<div class="card"><h2>২ নম্বর অনুচ্ছেদ (যোগদান ও অবমুক্তি: বাক্য ও তারিখ)</h2>' +
     X114_yn('p2', '২ নম্বর অনুচ্ছেদ রাখবেন?', 'hidePara2') +
-    (p2 ? X114_yn('j', '"যোগদানের শেষ তারিখ"-এর বাক্য রাখবেন?', 'hideJoin') + X114_yn('r', '"স্ট্যান্ড রিলিজ" (অবমুক্তি)-এর বাক্য রাখবেন?', 'hideRelease') : '') +
+    (p2 ? X114_yn('j', '"যোগদানের শেষ তারিখ"-এর বাক্য রাখবেন?', 'hideJoin') + (m.hideJoin ? '' : '<div class="meta" style="margin:0 0 6px"><label><span>যোগদানের শেষ তারিখ</span><input type="date" data-x114m="joinBy" value="' + esc(m.joinBy || '') + '"></label></div>') +
+      X114_yn('r', '"স্ট্যান্ড রিলিজ" (অবমুক্তি)-এর বাক্য রাখবেন?', 'hideRelease') + (m.hideRelease ? '' : '<div class="meta" style="margin:0 0 6px"><label><span>অবমুক্তির তারিখ (Stand Released)</span><input type="date" data-x114m="releaseFrom" value="' + esc(m.releaseFrom || '') + '"></label></div>') : '') +
     '<p class="muted" style="margin:6px 0 0">"না" দিলে সেই বাক্য Word ও নমুনা থেকে বাদ যায়; ২ নম্বর পুরো বাদ দিলে পরের অনুচ্ছেদের নম্বর ২ হয়।</p></div>') +
     '<div class="card"><h2>নোট (নোটাংশ)</h2><label class="inline"><input type="checkbox" data-x114note="1"' + (noteOn ? ' checked' : '') + '> খসড়া/জিও-র পরে নতুন পাতায় নোট রাখুন</label>' +
     (noteOn ? '<div class="meta" style="margin-top:8px"><label class="wide"><span>নোটের প্রথম অনুচ্ছেদ (ফাঁকা রাখলে নিজে থেকে বসবে; এর পরে কর্মকর্তার ছক ও শেষ লাইন)</span><textarea data-x114m="noteIntro" rows="2">' + esc(m.noteIntro || '') + '</textarea></label></div>' +
@@ -7294,7 +7294,7 @@ document.addEventListener('change', function (e) {
     var sw = $('.search-wrap'), ab = $('#addBlank'), q = $('#officerSearch');
     if (sw) sw.style.display = '';
     if (q) q.placeholder = 'গ্রেডেশন নম্বর (যেমন ১৯২২) বা নাম লিখুন — মিললে Enter বা তালিকায় চাপলেই যোগ হবে; তালিকায় না থাকলে নাম লিখে Enter দিলে হাতে লেখা সারি হবে';
-    if (ab) { ab.textContent = '+ হাতে লিখে কর্মকর্তা যোগ করুন'; ab.classList.add('primary'); }
+    if (ab) { ab.style.display = 'none'; }
   };
 })();
 document.addEventListener('keydown', function (e) {
@@ -8055,24 +8055,25 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { windo
 var RT_COLS = [['pfx', 'নামের আগে', 'i'], ['name', 'নাম', 'i'], ['desig', 'বর্তমান পদবি', 'i'], ['extraTop', 'পদবির নিচে লাইন', 't'], ['office', 'বর্তমান কর্মস্থল', 't'], ['extraBottom', 'কর্মস্থলের নিচে লাইন', 't'], ['newOffice', 'নতুন কর্মস্থল', 't'], ['newDesig', 'নতুন পদবি', 'i']];
 function renderRowTable() {
   var box = document.getElementById('rowTable'); if (!box || !DB || !DB.draft) return;
+  if (!DB.draft.rows || !DB.draft.rows.length) { DB.draft.rows = []; addRowFrom(null); var br = DB.draft.rows[DB.draft.rows.length - 1]; if (br) br.collapsed = true; }   /* ১.৩.১: প্রথমে একটি ফাঁকা সারি */
   var rows = DB.draft.rows || [];
   box.innerHTML = '<div class="rt-wrap"><table class="rt-tbl"><thead><tr><th class="rt-sl">ক্রম</th><th class="rt-gr">গ্রেড</th>' +
-    RT_COLS.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="rt-x">✕</th></tr></thead><tbody>' +
+    RT_COLS.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="rt-x"></th></tr></thead><tbody>' +
     (rows.length ? rows.map(function (r, i) {
       return '<tr data-rt="' + esc(r.id) + '"><td class="rt-sl">' + bn(i + 1) + '</td>' +
         '<td class="rt-gr"><input data-rtf="grade" list="gradeList" value="' + esc(TO_normGrade(r.grade) || r.grade || '') + '"></td>' +
         RT_COLS.map(function (c) {
           return '<td>' + (c[2] === 't' ? '<textarea rows="2" data-rtf="' + c[0] + '">' + esc(r[c[0]] || '') + '</textarea>' : '<input data-rtf="' + c[0] + '"' + (c[0] === 'desig' || c[0] === 'newDesig' ? ' list="desigList"' : '') + ' value="' + esc(r[c[0]] || '') + '">') + '</td>';
-        }).join('') + '<td class="rt-x"><button type="button" class="danger small" data-rtdel="1" title="এই সারি বাদ দিন">✕</button></td></tr>';
+        }).join('') + '<td class="rt-x"><button type="button" class="small' + (r.cardOpen ? ' primary' : '') + '" data-rtcard="1" title="বিভাগ-জেলা-পদ থেকে বাছুন">⋯</button> <button type="button" class="danger small" data-rtdel="1" title="এই সারি বাদ দিন">✕</button></td></tr>';
     }).join('') : '<tr><td colspan="' + (RT_COLS.length + 3) + '" class="muted" style="padding:8px">এখনো কেউ নেই। নিচের "+ সারি যোগ করুন" চাপুন।</td></tr>') +
-    '</tbody></table></div><div class="rt-act"><button type="button" class="small primary" id="rtAdd">+ সারি যোগ করুন</button> <span class="muted">নাম লিখলেই সারিটি আদেশে যাবে। গ্রেড ফাঁকা রাখলে পদবি দেখে নিজে বসবে।</span></div>';
+    '</tbody></table></div><div class="rt-act"><button type="button" class="small primary" id="rtAdd">+ যোগ করুন</button> <span class="muted">নাম লিখলেই সারিটি আদেশে যাবে। বিভাগ-জেলা-পদ থেকে বাছতে সারির "⋯" চাপুন।</span></div>';
 }
 (function () {
   var _rr = renderRows;
   renderRows = function () {
     _rr();
     var a = document.activeElement;
-    if (!a || !a.closest || !a.closest('#rowTable')) renderRowTable();
+    if (!a || !a.closest || !a.closest('#rowTable') || !/^(INPUT|TEXTAREA)$/.test(a.tagName)) renderRowTable();
   };
   function rowOf(el) { var tr = el.closest && el.closest('tr[data-rt]'); return tr && DB.draft.rows.filter(function (x) { return x.id === tr.getAttribute('data-rt'); })[0]; }
   document.addEventListener('input', function (e) {
@@ -8088,8 +8089,10 @@ function renderRowTable() {
     var t = e.target; if (!t || !t.closest) return;
     if (t.id === 'rtAdd') {
       addRowFrom(null); var rs = DB.draft.rows, last = rs[rs.length - 1]; if (last) last.collapsed = false;
-      saveSoon(); renderRows();
+      saveSoon(); renderRows(); renderRowTable();
       var inp = document.querySelector('#rowTable tr[data-rt="' + last.id + '"] [data-rtf="name"]'); if (inp) inp.focus();
+    } else if (t.getAttribute && t.getAttribute('data-rtcard')) {
+      var rc = rowOf(t); if (!rc) return; rc.cardOpen = !rc.cardOpen; rc.collapsed = false; saveSoon(); renderRows();
     } else if (t.getAttribute && t.getAttribute('data-rtdel')) {
       var r = rowOf(t); if (!r) return;
       DB.draft.rows = DB.draft.rows.filter(function (x) { return x !== r; }); saveSoon(); renderRows();
