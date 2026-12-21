@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.1.9 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.1.10 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.৯</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.১.১০</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -833,6 +833,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     </div>
     <p class="muted" id="trModeNote" style="margin:6px 0 0"></p>
     <p class="muted" style="margin:6px 0 0">গ্রেড অনুযায়ী (৯ম, ৬ষ্ঠ…) আলাদা আদেশ নিজে থেকেই তৈরি হবে। <button id="addBlank" class="small">তালিকার বাইরের কাউকে হাতে লিখে যোগ করুন</button></p>
+    <details id="rowTableBox" class="rt-box"><summary><b>ছকে হাতে লিখে যোগ করুন</b> <span class="muted">(গ্রেডেশন নম্বর ছাড়াই; সব গ্রেডের কর্মকর্তা; তালিকা থেকে যোগ করাদের সাথে মিশে চলবে)</span></summary><div id="rowTable"></div></details>
     <div id="rows"></div>
   </div>
 
@@ -871,7 +872,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.৯ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.১.১০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2057,7 +2058,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.1.9';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.1.10';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -7861,6 +7862,71 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { windo
       };
     }
   }); });
+})();
+</script>
+
+<style>
+.rt-box{margin:8px 0;border:1px solid #c9d6ea;border-radius:10px;padding:6px 10px;background:#f7faff}
+.rt-box summary{cursor:pointer;padding:4px 0}
+.rt-wrap{overflow-x:auto;margin-top:6px}
+.rt-tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.rt-tbl th,.rt-tbl td{border:1px solid #c9d6ea;padding:2px;vertical-align:top}
+.rt-tbl th{background:#e8f0fc;font-weight:600;padding:4px;text-align:center}
+.rt-tbl input,.rt-tbl textarea{width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;padding:4px;resize:vertical}
+.rt-tbl input:focus,.rt-tbl textarea:focus{outline:2px solid #5b8def;background:#fff}
+.rt-tbl .rt-sl{text-align:center;width:34px}
+.rt-tbl .rt-gr{width:90px}
+.rt-tbl .rt-x{width:34px;text-align:center}
+.rt-act{margin-top:6px}
+</style>
+<script>
+/* ===== ১.১.১০: বদলিতে ছকে হাতে লিখে কর্মকর্তা যোগ (গ্রেডেশন ছাড়াই) — সারিগুলো আসল তালিকারই সারি, তাই Word ও কার্ডের সাথে মিলে চলে ===== */
+var RT_COLS = [['name', 'নাম', 'i'], ['desig', 'বর্তমান পদবি', 'i'], ['office', 'বর্তমান কর্মস্থল', 't'], ['newOffice', 'নতুন কর্মস্থল', 't'], ['newDesig', 'নতুন পদবি', 'i']];
+function renderRowTable() {
+  var box = document.getElementById('rowTable'); if (!box || !DB || !DB.draft) return;
+  var rows = DB.draft.rows || [];
+  box.innerHTML = '<div class="rt-wrap"><table class="rt-tbl"><thead><tr><th class="rt-sl">ক্রম</th><th class="rt-gr">গ্রেড</th>' +
+    RT_COLS.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="rt-x">✕</th></tr></thead><tbody>' +
+    (rows.length ? rows.map(function (r, i) {
+      return '<tr data-rt="' + esc(r.id) + '"><td class="rt-sl">' + bn(i + 1) + '</td>' +
+        '<td class="rt-gr"><input data-rtf="grade" list="gradeList" value="' + esc(TO_normGrade(r.grade) || r.grade || '') + '"></td>' +
+        RT_COLS.map(function (c) {
+          return '<td>' + (c[2] === 't' ? '<textarea rows="2" data-rtf="' + c[0] + '">' + esc(r[c[0]] || '') + '</textarea>' : '<input data-rtf="' + c[0] + '"' + (c[0] === 'desig' || c[0] === 'newDesig' ? ' list="desigList"' : '') + ' value="' + esc(r[c[0]] || '') + '">') + '</td>';
+        }).join('') + '<td class="rt-x"><button type="button" class="danger small" data-rtdel="1" title="এই সারি বাদ দিন">✕</button></td></tr>';
+    }).join('') : '<tr><td colspan="' + (RT_COLS.length + 3) + '" class="muted" style="padding:8px">এখনো কেউ নেই। নিচের "+ সারি যোগ করুন" চাপুন।</td></tr>') +
+    '</tbody></table></div><div class="rt-act"><button type="button" class="small primary" id="rtAdd">+ সারি যোগ করুন</button> <span class="muted">নাম লিখলেই সারিটি আদেশে যাবে। গ্রেড ফাঁকা রাখলে পদবি দেখে নিজে বসবে।</span></div>';
+}
+(function () {
+  var _rr = renderRows;
+  renderRows = function () {
+    _rr();
+    var a = document.activeElement;
+    if (!a || !a.closest || !a.closest('#rowTable')) renderRowTable();
+  };
+  function rowOf(el) { var tr = el.closest && el.closest('tr[data-rt]'); return tr && DB.draft.rows.filter(function (x) { return x.id === tr.getAttribute('data-rt'); })[0]; }
+  document.addEventListener('input', function (e) {
+    var f = e.target && e.target.getAttribute && e.target.getAttribute('data-rtf'); if (!f || !e.target.closest('#rowTable')) return;
+    var r = rowOf(e.target); if (!r) return;
+    r[f] = e.target.value; if (f === 'grade') { r.grade = TO_normGrade(e.target.value) || e.target.value; r.gradeManual = true; }
+    saveSoon();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#rowTable') && e.target.getAttribute('data-rtf')) renderRows();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.id === 'rtAdd') {
+      addRowFrom(null); var rs = DB.draft.rows, last = rs[rs.length - 1]; if (last) last.collapsed = false;
+      saveSoon(); renderRows();
+      var inp = document.querySelector('#rowTable tr[data-rt="' + last.id + '"] [data-rtf="name"]'); if (inp) inp.focus();
+    } else if (t.getAttribute && t.getAttribute('data-rtdel')) {
+      var r = rowOf(t); if (!r) return;
+      DB.draft.rows = DB.draft.rows.filter(function (x) { return x !== r; }); saveSoon(); renderRows();
+    }
+  });
+  var d = document.getElementById('rowTableBox');
+  if (d) d.addEventListener('toggle', function () { if (d.open) renderRowTable(); });
+  try { renderRowTable(); } catch (e) {}
 })();
 </script>
 </body>
