@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.2.5 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.2.7 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.২.৫</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.২.৭</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -872,7 +872,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.২.৫ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.২.৭ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1007,6 +1007,8 @@ function TO_run(text, o) {
 /**
  * অনুচ্ছেদ। o: {jc, ind:{left,right,firstLine,hanging}, after, line, keepNext, pageBreakBefore, b, u, sz}
  */
+/* 1.2.7: dirgho onulipir line '/'-er pore line bhangar shujog */
+function TO_brk(t) { return String(t == null ? '' : t).replace(/\/(?=[^\d\s\u200b\u09e6-\u09ef])/g, '/\u200b'); }
 function TO_p(text, o) {
   o = o || {};
   var ppr = '';
@@ -1228,7 +1230,7 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
   // অনুলিপি
   x += TO_p(S.copyHeading || 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি :', { u: true, keepNext: true });
   order.copies.forEach(function (c, i) {
-    x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
+    x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
   });
   // অনুলিপির স্বাক্ষরকারী (যেমন উপপরিচালক, প্রশাসন — পক্ষে-মহাপরিচালক)
   if (ovs !== 'blank' && order.copySigner && String(order.copySigner).trim()) {
@@ -1241,8 +1243,8 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
     x += TO_p('');
     x += TO_p(S.infoHeading || 'সদয় অবগতির জন্য :', { b: true, u: true, keepNext: true });
     info.forEach(function (c, i) {
-      if (info.length === 1) x += TO_p(c, { jc: 'both', ind: { firstLine: 720 }, sz: TO_COPY_SIZE });
-      else x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
+      if (info.length === 1) x += TO_p(TO_brk(c), { jc: 'both', ind: { firstLine: 720 }, sz: TO_COPY_SIZE });
+      else x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
     });
   }
   return x;
@@ -1393,7 +1395,7 @@ function TO_letterBody(L) {
   var dist = (L.dist || []).filter(function (s) { return String(s).trim(); });
   if (dist.length) {
     x += TO_p('') + TO_p('বিতরণ:', { b: true, u: true, keepNext: true });
-    dist.forEach(function (c, i) { x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE }); });
+    dist.forEach(function (c, i) { x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE }); });
   }
   var copies = (L.copies || []).filter(function (s) { return String(s).trim(); });
   var sign2 = vs === 'blank' ? [] : (L.sign2 || []).filter(function (s) { return String(s).trim(); });
@@ -1408,7 +1410,7 @@ function TO_letterBody(L) {
     if (!info.length) return '';
     var z = TO_p('') + TO_p(L.infoHeading || 'সদয় অবগতির জন্য অনুলিপি:', { b: true, u: true, keepNext: true });
     info.forEach(function (c, i) {
-      z += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });   // অনুলিপির মতো একই বাম ধার ও ক্রমিক (৮.৪)
+      z += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });   // অনুলিপির মতো একই বাম ধার ও ক্রমিক (৮.৪)
     });
     return z;
   }
@@ -1421,7 +1423,7 @@ function TO_letterBody(L) {
     x += TO_p(L.copyHeading || 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি :', { u: true, b: !!L.copyHeadingBold, keepNext: true });
     copies.forEach(function (c, i) {
       if (L.copyNoNum) x += TO_lines(String(c).split('\n'), { sz: TO_COPY_SIZE });   /* ৯.০: নমুনার মতো নম্বর ছাড়া, কয়েক লাইনে */
-      else x += TO_p(TO_bnDigits(i + 1) + '। ' + c, { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
+      else x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
     });
   }
   if (L.sign2Last) x += infoXml() + sign2Xml();
@@ -2058,7 +2060,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.2.5';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.2.7';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -3960,7 +3962,9 @@ var LT_TYPES = [
       { k: 'reqOn', label: 'অতিরিক্ত অনুরোধ', t: 'ticks', opts: [{ k: 'on', label: 'অতিরিক্ত অনুরোধের লাইন যোগ করুন (টিক দিলে তবেই পত্রে আসবে)' }], def: [] },
       { k: 'req', label: 'অতিরিক্ত অনুরোধের লেখা (তালিকা থেকে বাছুন বা নিজে লিখুন/বদলান; "…থাকার জন্য অনুরোধ করা হলো" নিজে মিলবে)', t: 'text', list: ['হালনাগাদ প্রতিবেদনসহ উপস্থিত থাকা', 'নিজ নিজ অগ্রগতি প্রতিবেদন প্রস্তুত করে উপস্থিত থাকা', 'প্রয়োজনীয় তথ্য-উপাত্তসহ উপস্থিত থাকা', 'সম্ভাব্য বাজেট প্রাক্কলন প্রস্তুত করে উপস্থিত থাকা'], def: '' },
       { k: 'reqWho', label: 'অতিরিক্ত অনুরোধ কাদের (ঐচ্ছিক; যেমন: সকল উপ কমিটির সদস্য সচিবগণকে)', t: 'text', def: '' },
-      { k: 'agenda', label: 'আলোচ্যসূচি (ঐচ্ছিক; প্রতিটি আলাদা ঘরে)', t: 'cards', def: [''] }, LT_ATTACH],
+      { k: 'agenda', label: 'আলোচ্যসূচি (ঐচ্ছিক; প্রতিটি আলাদা ঘরে)', t: 'cards', def: [''] },
+      { k: 'apOn', label: 'আপ্যায়ন', t: 'ticks', opts: [{ k: 'on', label: 'হিসাব, বাজেট ও নিরীক্ষা শাখার অনুলিপিতে আপ্যায়নের অনুরোধ যোগ করুন' }], def: [] },
+      { k: 'apCount', label: 'কতজনের আপ্যায়ন (যেমন: ৭০ (সত্তর); ফাঁকা রাখলে ডট বসবে)', t: 'text', def: '' }, LT_ATTACH],
       copies: ['পরিচালক, প্রশাসন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, সম্প্রসারণ, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, উৎপাদন, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
         'পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, পরিকল্পনা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', 'পরিচালক, কৃত্রিম প্রজনন দপ্তর, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।',
         'পরিচালক, গবেষণা, প্রশিক্ষণ ও মূল্যায়ন, প্রাণিসম্পদ গবেষণা প্রতিষ্ঠান, মহাখালী, ঢাকা।', 'পরিচালক, প্রাণিসম্পদ ঔষধাগার, ৪৮, কাজী আলাউদ্দিন রোড, ঢাকা।',
@@ -4697,7 +4701,7 @@ function LT_bv(v) {
   return (function conv(x) {
     if (typeof x === 'string') return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : TO_bnDigits(x);
     if (Array.isArray(x)) return x.map(function (y) { return conv(y); });
-    if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (k) { o[k] = conv(x[k]); }); return o; }
+    if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (k) { o[k] = (k === 'zoomId' || k === 'zoomPass') ? x[k] : conv(x[k]); }); return o; }
     return x;
   })(v);
 }
@@ -4788,6 +4792,7 @@ function LT_buildLetter(subId) {
   var places = LT_placesOf(sub, v);
   var copies = LT_fillPlaces(LT_expand(LT_lines(m.copies), tok), places).map(TO_bnDigits);
   if (m.copiesCustom) copies = LT_lines(m.copiesCustom).map(TO_bnDigits);
+  else if (sub.id === 'mt-monthly' || sub.id === 'mt-notice') copies = X126_ap(copies, bv);
   var info = LT_expand(LT_lines(m.info), tok).map(TO_bnDigits);
   var memo = TO_bnDigits(String(m.memo || '').trim());
   var sec2 = sub.secretary && !String(m.sign2Name || '').trim() && !LT_lines(m.sign2).length ? sub.secretary.call(sub, bv) : null;
@@ -7323,6 +7328,20 @@ function X114_sub(id) { var r = null; LT_TYPES.forEach(function (t) { t.subs.for
 function X114_dmy(iso) { var d = isoToDate(iso); return d ? TO_bnDigits(TO_pad2(d.getDate()) + '-' + TO_pad2(d.getMonth() + 1) + '-' + d.getFullYear()) : '............'; }
 function X114_plus3(iso) { var d = isoToDate(iso); if (!d) return ''; return X112_iso(new Date(d.getFullYear() + 3, d.getMonth(), d.getDate())); }
 
+/* ১.২.৬: ভাষার বিকল্প ও আপ্যায়ন */
+var X126_WORDS = ['১. আদেশের ভাষা (নোটিশের মতো)', '২. সংক্ষিপ্ত ভাষা', '৩. বিনীত ভাষা (সদয় উপস্থিতি)'];
+function X126_wIdx(v) { var i = X126_WORDS.indexOf(v.wording); return i < 0 ? 0 : i; }
+function X126_ap(copies, v) {
+  var ix = -1; copies.forEach(function (c, i) { if (ix < 0 && /হিসাব, বাজেট ও নিরীক্ষা/.test(c)) ix = i; });
+  if (ix < 0) return copies;
+  var base = String(copies[ix]).replace(/\s*\[[^\]]*আপ্যায়ন[^\]]*\]/, '').replace(/[।.]\s*$/, '');
+  if ((v.apOn || []).indexOf('on') >= 0) {
+    var n = String(v.apCount || '').trim();
+    n = n ? TO_bnDigits(n) : '............ (............)';
+    base += ' [উক্ত তারিখ ও সময়ে ' + n + ' জনের আপ্যায়নের ব্যবস্থা গ্রহণের জন্য অনুরোধসহ]';
+  }
+  copies = copies.slice(); copies[ix] = base + '।'; return copies;
+}
 /* (১) মাসিক সমন্বয় সভা — জারি করা অফিস আদেশের ভাষা */
 var X114_MONTHLY = {
   id: 'mt-monthly', name: 'মাসিক সমন্বয় সভা (অফিস আদেশ)', sample: true, isNew: true, copySuf: 'n', sign2: LT_C.sign2DG,
@@ -7338,19 +7357,26 @@ var X114_MONTHLY = {
     { k: 'who', label: 'যাঁদের (ঢাকায়) উপস্থিত থাকতে অনুরোধ', t: 'text', list: ['ঢাকাস্থ সকল পরিচালক ও পরিচালক সমমানের কর্মকর্তাগণকে', 'বিভাগীয় সকল পরিচালক ও ঢাকাস্থ পরিচালক/সমমান পর্যায়ের সকল কর্মকর্তাগণকে'], def: 'ঢাকাস্থ সকল পরিচালক ও পরিচালক সমমানের কর্মকর্তাগণকে' },
     { k: 'zoomOn', label: 'ভার্চুয়াল (জুম) অংশগ্রহণ', t: 'ticks', opts: [{ k: 'on', label: 'ঢাকার বাইরের কর্মকর্তাদের জন্য জুম আইডি ও পাসওয়ার্ডসহ বাক্যটি যোগ করুন' }], def: ['on'] },
     { k: 'remoteWho', label: 'ভার্চুয়ালি যাঁরা অংশ নেবেন', t: 'text', def: 'ঢাকার বাইরে কর্মরত সংশ্লিষ্ট কর্মকর্তাগণকে' },
-    { k: 'zoomId', label: 'Zoom Meeting ID (ফাঁকা রাখলে ডট বসবে, হাতে লিখবেন)', t: 'text', def: '' },
-    { k: 'zoomPass', label: 'Zoom Password (ফাঁকা রাখলে ডট বসবে, হাতে লিখবেন)', t: 'text', def: '' }
+    { k: 'zoomId', label: 'Zoom Meeting ID (আগে থেকে বসানো, বদলানো যাবে; ফাঁকা রাখলে ডট বসবে)', t: 'text', def: '4333366881' },
+    { k: 'zoomPass', label: 'Zoom Password (আগে থেকে বসানো, বদলানো যাবে; ফাঁকা রাখলে ডট বসবে)', t: 'text', def: 'dls12345' },
+    { k: 'wording', label: 'পত্রের ভাষা (পছন্দমতো বাছুন)', t: 'select', opts: X126_WORDS, def: X126_WORDS[0] },
+    { k: 'apOn', label: 'আপ্যায়ন', t: 'ticks', opts: [{ k: 'on', label: 'হিসাব, বাজেট ও নিরীক্ষা শাখার অনুলিপিতে আপ্যায়নের অনুরোধ যোগ করুন' }], def: ['on'] },
+    { k: 'apCount', label: 'কতজনের আপ্যায়ন (যেমন: ৭০ (সত্তর); ফাঁকা রাখলে ডট বসবে)', t: 'text', def: '' }
   ],
   copies: [],
   build: function (v) {
-    var zoom = (v.zoomOn || []).indexOf('on') >= 0;
-    var p2 = zoom
-      ? 'উক্ত সভায় ' + LT_v(v.who) + ' সরাসরি উপস্থিত থাকার জন্য এবং ' + LT_v(v.remoteWho) + ' নিম্নোক্ত জুম আইডি ও পাসওয়ার্ড ব্যবহার করে যথাসময়ে সভায় ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ করা হলো।'
-      : 'উক্ত সভায় ' + LT_v(v.who) + ' যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।';
-    var b = [
-      { t: 'para', text: 'প্রাণিসম্পদ অধিদপ্তরের পরিচালকগণের উপস্থিতিতে মাসিক সমন্বয় সভা আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.ampm) + ' ' + LT_v(v.time) +
-        ' ঘটিকায় ' + LT_v(v.place) + ' অনুষ্ঠিত হবে। উক্ত সভায় সভাপতিত্ব করবেন ' + String(LT_v(v.chair)).replace(/[।.]\s*$/, '') + '।' },
-      { t: 'para', text: p2 }];
+    var zoom = (v.zoomOn || []).indexOf('on') >= 0, wi = X126_wIdx(v);
+    var when = 'আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + LT_v(v.ampm) + ' ' + LT_v(v.time) + ' ঘটিকায় ' + LT_v(v.place) + ' অনুষ্ঠিত হবে।';
+    var chair = String(LT_v(v.chair)).replace(/[।.]\s*$/, '');
+    var p1 = wi === 1 ? 'প্রাণিসম্পদ অধিদপ্তরের মাসিক সমন্বয় সভা ' + when + ' সভায় সভাপতিত্ব করবেন ' + chair + '।'
+      : wi === 2 ? 'এতদ্বারা জানানো যাচ্ছে যে, প্রাণিসম্পদ অধিদপ্তরের মাসিক সমন্বয় সভা ' + when + ' উক্ত সভায় সভাপতিত্ব করবেন ' + chair + '।'
+      : 'প্রাণিসম্পদ অধিদপ্তরের পরিচালকগণের উপস্থিতিতে মাসিক সমন্বয় সভা ' + when + ' উক্ত সভায় সভাপতিত্ব করবেন ' + chair + '।';
+    var p2;
+    if (zoom) p2 = wi === 1 ? 'উক্ত সভায় ' + LT_v(v.who) + ' সরাসরি এবং ' + LT_v(v.remoteWho) + ' নিম্নোক্ত জুম আইডি ও পাসওয়ার্ডের মাধ্যমে ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ করা হলো।'
+      : wi === 2 ? 'উক্ত সভায় ' + LT_v(v.who) + ' সদয় উপস্থিত থাকার জন্য এবং ' + LT_v(v.remoteWho) + ' নিম্নোক্ত জুম আইডি ও পাসওয়ার্ড ব্যবহার করে সদয় ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ করা হলো।'
+      : 'উক্ত সভায় ' + LT_v(v.who) + ' সরাসরি উপস্থিত থাকার জন্য এবং ' + LT_v(v.remoteWho) + ' নিম্নোক্ত জুম আইডি ও পাসওয়ার্ড ব্যবহার করে যথাসময়ে সভায় ভার্চুয়ালি অংশগ্রহণের জন্য অনুরোধ করা হলো।';
+    else p2 = wi === 2 ? 'উক্ত সভায় ' + LT_v(v.who) + ' সদয় উপস্থিত থাকার জন্য অনুরোধ করা হলো।' : 'উক্ত সভায় ' + LT_v(v.who) + ' যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।';
+    var b = [{ t: 'para', text: p1 }, { t: 'para', text: p2 }];
     if (zoom) b.push({ t: 'kv', colon: true, kb: false, grid: [2600, 7323], items: [['Zoom Meeting ID', LT_v(v.zoomId)], ['Zoom Password', LT_v(v.zoomPass)]] });
     return { title: '“অফিস আদেশ”', blocks: b };
   },
