@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.2.8 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.3.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.২.৮</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৩.০</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -872,7 +872,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.২.৮ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৩.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1092,6 +1092,7 @@ function TO_lines(arr, o) {
 /* ১.১.২: খসড়া কপির ওপরে মোটা "খসড়া" */
 function TO_draftMark(alone) { return TO_p('খসড়া', { jc: 'right', b: true, after: alone ? 60 : 0 }); }   /* ১.১.৩: স্লোগানের সমান মাপ, বোল্ড */
 /* ১.১.২: চার রকম কপি: mul = মূল পত্র (স্বাঃ নেই, হাতে সইয়ের ফাঁকা, পক্ষে-সই নেই), draft = খসড়া (ওপরে "খসড়া", বাকি মূলের মতো), jio = জিও (স্বাঃ/- ও পক্ষে-সই আগের মতো) */
+var TO_COPY_SIGNER_DEF = '(' + (typeof TO_DDA_NAME !== 'undefined' ? TO_DDA_NAME : 'ডাঃ মোঃ তারেক হোসেন') + ')\nউপপরিচালক, প্রশাসন\nপক্ষে-মহাপরিচালক\nপ্রাণিসম্পদ অধিদপ্তর, বাংলাদেশ, ঢাকা।';
 function TO_variantSig(o) { return o.variant === 'mul' || o.variant === 'draft' ? 'blank' : o.variant === 'jio' ? 'signed' : ''; }
 function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
   // গ্রিড: সারি ১ = শ্লোগান | শিরোনাম | ছবি ; সারি ২-৩ = স্মারক | তারিখঃ | তারিখ
@@ -1143,24 +1144,36 @@ function TO_letterhead(order, S, hasImage, pageBreak, headOnly) {
   return top + TO_tbl(grid, rows, { ind: -115 });
 }
 
+/* ১.২.৯: গ্রেডেশন/ব্যাচ কলাম */
+function TO_isBatchG(g) { return /ব্যাচ/.test(String(g || '')); }
+function TO_gradHdr(offs) {
+  var nb = 0; offs.forEach(function (o) { if (TO_isBatchG(gradationText(o.gradation))) nb++; });
+  return !offs.length || nb === 0 ? 'গ্রেডেশন নম্বর' : nb === offs.length ? 'বিসিএস ব্যাচ নং' : 'গ্রেডেশন/ব্যাচ নং';
+}
+function TO_gradCell(o, hdr) {
+  var t = gradationText(o.gradation || '');
+  if (hdr === 'বিসিএস ব্যাচ নং') { var mm = String(t).match(/[০-৯0-9]+/); return mm ? mm[0] : t; }
+  return t;
+}
 function TO_officerTable(order) {
-  var grid = [520, 900, 4330, 4173]; // মোট 9923, নমুনার মতো
+  var grid = [760, 990, 3860, 3380]; // মোট ৮৯৯০: পাতার লেখার প্রস্থের (৯০২৯) ভেতরে, চারদিকে মার্জিন ঠিক
+  var gh = TO_gradHdr(order.officers || []);
   var hdr = TO_tr([
-    TO_tc(TO_p('ক্র', { jc: 'center' }), { w: grid[0], vAlign: 'center' }),
-    TO_tc(TO_p('গ্রেডেশন নম্বর', { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
+    TO_tc(TO_p('ক্রমিক নং', { jc: 'center' }), { w: grid[0], vAlign: 'center' }),
+    TO_tc(TO_p(gh, { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
     TO_tc(TO_p('কর্মকর্তার নাম, পদবি ও বর্তমান কর্মস্থল', { jc: 'center' }), { w: grid[2], vAlign: 'center' }),
-    TO_tc(TO_p(order.cancel ? 'যে পদ ও দপ্তরে বদলি করা হয়েছিল (বাতিলকৃত)' : 'বদলি/সংযুক্তি পদ ও দপ্তর', { jc: 'center' }), { w: grid[3], vAlign: 'center' })
+    TO_tc(TO_p(order.cancel ? 'যে পদ ও দপ্তরে বদলি করা হয়েছিল (বাতিলকৃত)' : 'বদলি/পদায়নকৃত পদ ও দপ্তর', { jc: 'center' }), { w: grid[3], vAlign: 'center' })
   ], { h: 567, header: true });
   var rows = [hdr];
   order.officers.forEach(function (of, i) {
     rows.push(TO_tr([
       TO_tc(TO_p(TO_bnDigits(i + 1) + '.', { jc: 'center' }), { w: grid[0], vAlign: 'center' }),
-      TO_tc(TO_lines([TO_bnDigits(of.gradation || '')], { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
-      TO_tc(TO_lines([of.name, of.desig, of.office], {}), { w: grid[2], vAlign: 'center' }),
+      TO_tc(TO_lines([TO_bnDigits(gh === 'গ্রেডেশন নম্বর' ? (of.gradation || '') : TO_gradCell(of, gh))], { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
+      TO_tc(TO_lines([of.name, of.desig, of.extraTop, of.office, of.extraBottom], {}), { w: grid[2], vAlign: 'center' }),
       TO_tc(TO_lines([of.newDesig, of.newOffice], { jc: 'center' }), { w: grid[3], vAlign: 'center' })
     ], { h: 219 }));
   });
-  return TO_tbl(grid, rows, { ind: -210, borders: true });
+  return TO_tbl(grid, rows, { ind: 20, borders: true });
 }
 
 function TO_memoFooter(order) {
@@ -1211,7 +1224,15 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
     intro = cpre + 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের ' + order.grade + ' গ্রেডের নিম্নবর্ণিত ' + (one ? 'কর্মকর্তাকে তাঁর নামের পার্শ্বে' : 'কর্মকর্তাগণকে তাঁদের নামের পার্শ্বে') + ' উল্লিখিত পদে ও দপ্তরে বদলি/পদায়ন করা হয়েছিল। ' + ccl;
     para2 = cx.keep ? (one ? '২। বদলির আদেশ বাতিল হওয়ায় উল্লিখিত কর্মকর্তা পূর্ববর্তী পদ ও কর্মস্থলেই বহাল থাকবেন।' : '২। বদলির আদেশ বাতিল হওয়ায় উল্লিখিত কর্মকর্তাগণ পূর্ববর্তী পদ ও কর্মস্থলেই বহাল থাকবেন।') : '';
   }
-  if (!para2 && para3) para3 = para3.replace(/^\s*৩।/, '২।');
+  var cxPara = '';
+  if (!order.cancel && order.cxList && order.cxList.length) {   /* ১.২.৯: বদলির আদেশের ভেতরে আগের বদলি বাতিল */
+    cxPara = '২। ' + order.cxList.map(function (e) {
+      var w = e.who || '............'; if (!/(-|\s)?এর$/.test(w)) w += ' এর';
+      return 'প্রাণিসম্পদ অধিদপ্তরের ' + (e.date || '........') + ' তারিখের নং- ' + (e.memo || '..............................') + ' সংখ্যক স্মারকে ' + w + ' পূর্বের বদলির আদেশটি এতদ্বারা বাতিল করা হলো।';
+    }).join(' ');
+    if (para2) para2 = para2.replace(/^\s*২।/, '৩।');
+    if (para3) para3 = para3.replace(/^\s*[২৩]।/, para2 ? '৪।' : '৩।');
+  } else if (!para2 && para3) para3 = para3.replace(/^\s*৩।/, '২।');
 
   var x = '';
   x += TO_letterhead(order, S, hasImage, pageBreak);
@@ -1220,6 +1241,7 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
   x += TO_p(intro, { jc: 'both', ind: { firstLine: 720 }, after: 120 });
   x += TO_officerTable(order);
   x += TO_p('');
+  if (cxPara) x += TO_p(cxPara, { jc: 'both', ind: { firstLine: 720, right: -349 }, after: 60 });
   if (para2) x += TO_p(para2, { jc: 'both', ind: { firstLine: 720, right: -349 }, after: 60 });
   if (para3) x += TO_p(para3, { jc: 'both', ind: { firstLine: 720 }, after: 160 });
   x += TO_p('', {});
@@ -1239,9 +1261,10 @@ function TO_orderXml(order, S, hasImage, pageBreak) {
     x += TO_p(TO_bnDigits(i + 1) + '। ' + TO_brk(c), { jc: 'both', ind: { left: 340, hanging: 340 }, sz: TO_COPY_SIZE });
   });
   // অনুলিপির স্বাক্ষরকারী (যেমন উপপরিচালক, প্রশাসন — পক্ষে-মহাপরিচালক)
-  if (ovs !== 'blank' && order.copySigner && String(order.copySigner).trim()) {
-    x += TO_p(''); x += TO_p('');
-    x += TO_lines([order.copySigner], { jc: 'center', ind: { left: 5040 }, keepNext: true });
+  var csg = String(order.copySigner || '').trim() || TO_COPY_SIGNER_DEF;
+  if (csg && csg !== '-') {   /* ১.৩.০: জিও-সহ সব রূপে উপপরিচালক (প্রশাসন)-এর স্বাক্ষরের জায়গা */
+    x += TO_p(''); if (ovs === 'blank') x += TO_p('');
+    x += TO_lines((ovs === 'signed' ? ['স্বাঃ/-'] : []).concat([csg]), { jc: 'center', ind: { left: 5040 }, keepNext: true });
   }
   // সদয় অবগতির জন্য
   var info = order.infoCopies || [];
@@ -1319,6 +1342,7 @@ function TO_letterBody(L) {
       x += TO_tbl(kg, krows, { ind: 0 }) + TO_p('');
       return;
     }
+    if (b.t === 'otable') { x += TO_officerTable(b.order) + TO_p(''); return; }
     if (b.t === 'table') {
       var total = 9029 - (b.ind || 0), cols = b.cols, sumw = cols.reduce(function (a, c) { return a + (c.w || 1); }, 0);
       var grid = cols.map(function (c) { return Math.round((c.w || 1) * total / sumw); });
@@ -1593,8 +1617,8 @@ var TO_DEFAULTS = {
   slogan: '“আমিষেই শক্তি, আমিষেই মুক্তি”',
   headerLines: ['গণপ্রজাতন্ত্রী বাংলাদেশ সরকার', 'প্রাণিসম্পদ অধিদপ্তর', 'কৃষি খামার সড়ক, ফার্মগেট, ঢাকা-১২১৫।'],
   title: '“অফিস আদেশ”',
-  introPlural: 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাগণকে তাঁদের নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে পদায়ন/সংযুক্তি প্রদান করা হলো।',
-  introSingular: 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাকে তাঁর নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে পদায়ন/সংযুক্তি প্রদান করা হলো।',
+  introPlural: 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাগণকে তাঁদের নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে বদলি/পদায়ন করা হলো।',
+  introSingular: 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাকে তাঁর নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে বদলি/পদায়ন করা হলো।',
   para2Plural: '২। উল্লিখিত কর্মকর্তাগণ আগামী {যোগদানের তারিখ} তারিখের মধ্যে দায়িত্ব হস্তান্তর করে বদলিকৃত কর্মস্থলে যোগদান করবেন। অন্যথায় {অবমুক্তির তারিখ} তারিখ অপরাহ্ন হতে তাৎক্ষণিকভাবে অবমুক্ত (Stand Released) বলে গণ্য হবেন।',
   para2Singular: '২। উল্লিখিত কর্মকর্তা আগামী {যোগদানের তারিখ} তারিখের মধ্যে দায়িত্ব হস্তান্তর করে বদলিকৃত কর্মস্থলে যোগদান করবেন। অন্যথায় {অবমুক্তির তারিখ} তারিখ অপরাহ্ন হতে তাৎক্ষণিকভাবে অবমুক্ত (Stand Released) বলে গণ্য হবেন।',
   para3: '৩। জনস্বার্থে জারিকৃত এ আদেশ অবিলম্বে কার্যকর হবে।',
@@ -2066,7 +2090,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.2.8';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.3.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2135,6 +2159,9 @@ function loadDB() {
   if (!DB || !DB.posts) DB = freshDB();
   DB.pool = DB.pool || []; DB.history = DB.history || []; DB.draft = DB.draft || { meta: {}, rows: [] };
   DB.settings = Object.assign(clone(TO_DEFAULTS), DB.settings || {});
+  (DB.pool || []).forEach(function (o) { if (o && o.office) o.office = ''; });   /* ১.৩.০: অফিসারের বর্তমান কর্মস্থল মোছা */
+  if (DB.settings.introPlural === 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাগণকে তাঁদের নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে পদায়ন/সংযুক্তি প্রদান করা হলো।') DB.settings.introPlural = 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাগণকে তাঁদের নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে বদলি/পদায়ন করা হলো।';
+  if (DB.settings.introSingular === 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাকে তাঁর নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে পদায়ন/সংযুক্তি প্রদান করা হলো।') DB.settings.introSingular = 'প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের {গ্রেড} গ্রেডের নিম্নবর্ণিত কর্মকর্তাকে তাঁর নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে বদলি/পদায়ন করা হলো।';
   DB.copies = DB.copies || clone(TO_DEFAULT_COPIES);
   if (DB.settings.copyListMax == null) DB.settings.copyListMax = '3';
   migrateCopies();
@@ -2602,13 +2629,14 @@ function buildOrdersFromDraft(rows) {
       joinBy: TO_dmy(isoToDate(m.joinBy)), releaseFrom: TO_dmy(isoToDate(m.releaseFrom)),
       signName: m.signName || '', signDesig: m.signDesig || '', signExtra: m.signExtra || '',
       officers: groups[g].map(function (r) {
-        return { gradation: gradationText(r.gradation), name: r.name, desig: r.desig, office: r.office, newDesig: r.newDesig, newOffice: r.newOffice };
+        return { gradation: gradationText(r.gradation), name: (r.pfx ? String(r.pfx).trim() + ' ' : '') + r.name, desig: r.desig, office: r.office, newDesig: r.newDesig, newOffice: r.newOffice, extraTop: r.extraTop || '', extraBottom: r.extraBottom || '' };
       }),
       copies: gradeCopies(g, groups[g]),
       infoCopies: gradeInfo(g, groups[g]),
       copySigner: m.copySigner != null && m.copySigner !== '' ? m.copySigner : (DB.settings.copySigner || ''),
       noSlogan: !!m.noSlogan, noLogo: !!m.noLogo, replaced: m.replaced ? (String(m.replacedText || '').trim() || TO_REPL_DEF) : '', replacedBold: !m.replNoBold,
       hideJoin: !!m.hideJoin, hideRelease: !!m.hideRelease, hidePara2: !!m.hidePara2,
+      cxList: (!m.cxOn && m.cxIn) ? (m.cxList || []).filter(function (e) { return e && (String(e.memo || '').trim() || String(e.who || '').trim() || e.date); }).map(function (e) { return { date: TO_dmy(isoToDate(e.date)), memo: TO_bnDigits(String(e.memo || '').trim()), who: String(e.who || '').trim().replace(/[।.]\s*$/, '') }; }) : [],
       cancel: m.cxOn ? { memo: TO_bnDigits(String(m.cxMemo || '').trim()), date: TO_dmy(isoToDate(m.cxDate)), reason: String(m.cxReason || '').trim().replace(/[।.]\s*$/, ''), keep: m.cxKeep !== false } : null
     };
   });
@@ -2825,6 +2853,9 @@ function renderRows() {
         fromHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.fromPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>') +
       '<label>বর্তমান কর্মস্থল<textarea data-f="office" rows="2">' + esc(r.office) + '</textarea></label>' +
       '<label>বর্তমান পদবি<input data-f="desig" list="desigList" value="' + esc(r.desig) + '"></label>' +
+      '<label>নামের আগে (জনাব/ডাঃ ইত্যাদি; ঐচ্ছিক)<input data-f="pfx" list="x129pfx" value="' + esc(r.pfx || '') + '"></label>' +
+      '<label>পদবির নিচে অতিরিক্ত লাইন (ঐচ্ছিক; যেমন: লিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ)<textarea data-f="extraTop" rows="1">' + esc(r.extraTop || '') + '</textarea></label>' +
+      '<label>কর্মস্থলের নিচে অতিরিক্ত লাইন (ঐচ্ছিক; যেমন: বন্ধনীতে ... হিসেবে বদলির আদেশ প্রাপ্ত)<textarea data-f="extraBottom" rows="2">' + esc(r.extraBottom || '') + '</textarea></label>' +
       '</fieldset><fieldset><legend>বদলি/সংযুক্তি</legend>' +
       '<div class="cascade"><label>বিভাগ<select data-f="div">' + optionList(divs, r.div, '— সব —') + '</select></label>' +
       '<label>জেলা<select data-f="dist">' + optionList(dists, r.dist, '— জেলা —') + '</select></label></div>' +
@@ -2867,7 +2898,7 @@ function showSuggestions(box, hits, kind) {
   box.innerHTML = hits.map(function (h, i) {
     if (kind === 'officer') {
       return '<div class="sg' + (i === 0 ? ' first' : '') + '" data-type="' + h.type + '" data-id="' + h.id + '"><b>' + esc(gradationText(h.occ.gradation)) + '</b> ' + esc(h.occ.name) +
-        ' <span class="muted">— ' + esc(h.desig) + ', ' + esc(oneLine(h.office)) + (h.type === 'pool' ? ' (পদায়নের অপেক্ষায়)' : '') + '</span></div>';
+        ' <span class="muted">— ' + esc(h.desig) + (h.type === 'pool' ? ' (পদায়নের অপেক্ষায়)' : '') + '</span></div>';
     }
     return '<div class="sg' + (i === 0 ? ' first' : '') + '" data-id="' + h.id + '">' + esc(h.grade) + ' | ' + esc(postLabel(h)) + ' <span class="muted">— ' + esc(oneLine(h.office)) + '</span></div>';
   }).join('');
@@ -7088,12 +7119,11 @@ function X114_trNote(orders) {
   var cxo = os.length && os[0].cancel ? os[0].cancel : null;
   var subj = String(m.noteSubject || '').trim() || ('বিসিএস (পশুসম্পদ) ক্যাডারের ' + gtxt + ' ' + LT_pl(n, 'কর্মকর্তার', 'কর্মকর্তাগণের') + (cxo ? ' বদলির আদেশ বাতিল প্রসঙ্গে।' : ' বদলি/পদায়ন প্রসঙ্গে।'));
   var intro = String(m.noteIntro || '').trim() || ('প্রাণিসম্পদ অধিদপ্তরাধীন বিসিএস (পশুসম্পদ) ক্যাডারের ' + gtxt + ' ' + LT_pl(n, 'নিম্নবর্ণিত কর্মকর্তাকে তাঁর', 'নিম্নবর্ণিত কর্মকর্তাগণকে তাঁদের') +
-    ' নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে ' + (cxo ? 'প্রাণিসম্পদ অধিদপ্তরের ' + (cxo.date || '........') + ' তারিখের ' + (cxo.memo || '..............................') + ' সংখ্যক স্মারকমূলে বদলি/পদায়ন করা হয়েছিল। ' + (cxo.reason ? cxo.reason + ' ' : '') + 'উক্ত বদলির আদেশ বাতিল করা যেতে পারে।' : 'বদলি/পদায়ন করা যেতে পারে।'));
+    ' নামের পার্শ্বে উল্লিখিত পদে ও দপ্তরে ' + (cxo ? 'প্রাণিসম্পদ অধিদপ্তরের ' + (cxo.date || '........') + ' তারিখের ' + (cxo.memo || '..............................') + ' সংখ্যক স্মারকমূলে বদলি/পদায়ন করা হয়েছিল। ' + (cxo.reason ? cxo.reason + ' ' : '') + 'উক্ত বদলির আদেশ বাতিল করা যেতে পারে।' : 'বদলি/পদায়ন করা যেতে পারে।') + ((os[0] && os[0].cxList || []).length ? ' ' + os[0].cxList.map(function (e) { var w = e.who || '............'; if (!/(-|\s)?এর$/.test(w)) w += ' এর'; return 'এছাড়া প্রাণিসম্পদ অধিদপ্তরের ' + (e.date || '........') + ' তারিখের নং- ' + (e.memo || '..............................') + ' সংখ্যক স্মারকে ' + w + ' পূর্বের বদলির আদেশটি বাতিল করা যেতে পারে।'; }).join(' ') : ''));
   var lines = intro.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).concat([LT_NOTE_TABLE]);
   var one = function (a) { return a.map(function (s) { return oneLine(String(s || '')).replace(/[।.]\s*$/, ''); }).filter(Boolean).join(', '); };
-  var rows = offs.map(function (x) { return ['', TO_bnDigits(gradationText(x.gradation) || ''), one([x.name, x.desig, x.office]), one([x.newDesig, x.newOffice])]; });
-  var table = { t: 'table', cols: [{ h: 'ক্রম', serial: true, w: 0.6, c: true }, { h: 'গ্রেডেশন নম্বর', w: 1.1, c: true }, { h: 'নাম, পদবি ও বর্তমান কর্মস্থল', w: 3.6 }, { h: cxo ? 'যে পদ ও দপ্তরে বদলি করা হয়েছিল (বাতিলকৃত)' : 'বদলি/পদায়নকৃত পদ ও দপ্তর', w: 3.2, c: true }], rows: rows, sz: 21 };
-  return LT_noteFinish(lines, X114_trSigners(), subj, function (ls) {
+  var table = { t: 'otable', order: { officers: offs, cancel: cxo, variant: 'mul' } };
+  return LT_noteFinish(lines, X114_trSigners(), '', function (ls) {
     var ti = ls.indexOf(LT_NOTE_TABLE);
     return [{ t: 'para', text: ls.slice(0, ti).map(TO_bnDigits).join('\n') }, table, { t: 'para', text: ls.slice(ti + 1).map(TO_bnDigits).join('\n'), after: 160 }];
   });
@@ -7144,6 +7174,16 @@ function X114_yn(k, label, hideKey) {
   return '<div class="x114-yn"><span>' + label + '</span><span class="x114-ynb"><button type="button" class="choice small' + (hid ? '' : ' on') + '" data-x114yn="' + hideKey + '" data-v="0">হ্যাঁ</button>' +
     '<button type="button" class="choice small' + (hid ? ' on' : '') + '" data-x114yn="' + hideKey + '" data-v="1">না</button></span></div>';
 }
+function X129_cxList(m) {
+  var L = m.cxList = (m.cxList && m.cxList.length) ? m.cxList : [{ date: '', memo: '', who: '' }];
+  return '<div class="meta" style="margin-top:8px"><b class="wide">বাতিল হওয়া আগের বদলির আদেশ (একাধিক স্মারক ও একাধিক ব্যক্তি চলবে; প্রতিটি স্মারক আলাদা সারিতে)</b></div>' + L.map(function (e, i) {
+    return '<div class="card" style="margin:6px 0"><div class="meta"><label><span>আগের আদেশের স্মারক নং</span><input data-x129c="' + i + '.memo" value="' + esc(e.memo || '') + '" placeholder="ফাঁকা রাখলে ডট বসবে"></label>' +
+      '<label><span>সেই আদেশের তারিখ</span><input type="date" data-x129c="' + i + '.date" value="' + esc(e.date || '') + '"></label>' +
+      '<label class="wide"><span>যাঁদের বদলি বাতিল (নাম, গ্রেডেশন বন্ধনীতে, পদ ও কর্মস্থল; যেমন: ডাঃ ক (২১৫২) এবং ডাঃ খ (২১৪৭); "এর" নিজে বসবে)</span><textarea rows="2" data-x129c="' + i + '.who">' + esc(e.who || '') + '</textarea></label></div>' +
+      (L.length > 1 ? '<button type="button" class="small danger" data-x129del="' + i + '">✕ এই স্মারক বাদ দিন</button>' : '') + '</div>';
+  }).join('') + '<button type="button" class="small" data-x129add="1">+ আরেকটি স্মারক যোগ করুন</button>' +
+    '';
+}
 function X114_renderTr() {
   var box = $('#x114Tr');
   if (!box) {
@@ -7153,19 +7193,19 @@ function X114_renderTr() {
   var m = DB.draft.meta, noteOn = m.noteOn !== false, S = noteOn ? X114_trSigners() : [];
   var p2 = !m.hidePara2, cxOn = !!m.cxOn;
   var cxCard = '<div class="card"><h2>আদেশের ধরন</h2><div class="x114-yn"><span>এই আদেশ কী?</span><span class="x114-ynb"><button type="button" class="choice small' + (cxOn ? '' : ' on') + '" data-x114cx="0">বদলি</button>' +
-    '<button type="button" class="choice small' + (cxOn ? ' on' : '') + '" data-x114cx="1">বদলি বাতিল</button></span></div>' +
+    '<button type="button" class="choice small' + (cxOn ? ' on' : '') + '" data-x114cx="1">শুধু বদলি বাতিলের আদেশ</button></span></div>' +
+    (cxOn ? '' : '<div class="x114-yn"><span><b>এই বদলির আদেশেই আগের বদলি বাতিলও থাকবে?</b> (২ নম্বর অনুচ্ছেদে বসবে)</span><span class="x114-ynb"><button type="button" class="choice small' + (m.cxIn ? '' : ' on') + '" data-x114cx="i0">না</button><button type="button" class="choice small' + (m.cxIn ? ' on' : '') + '" data-x114cx="i1">হ্যাঁ</button></span></div>' + (m.cxIn ? X129_cxList(m) : '')) +
     (cxOn ? '<div class="meta" style="margin-top:8px"><label><span>যে আদেশ বাতিল হচ্ছে: স্মারক নং</span><input data-x114m="cxMemo" value="' + esc(m.cxMemo || '') + '" placeholder="ফাঁকা রাখলে ডট বসবে"></label>' +
       '<label><span>সেই আদেশের তারিখ</span><input type="date" data-x114m="cxDate" value="' + esc(m.cxDate || '') + '"></label>' +
       '<label class="wide"><span>বাতিলের কারণ (ঐচ্ছিক; তালিকা থেকে বাছুন বা লিখুন; ফাঁকা রাখলে কারণ ছাড়াই বসবে)</span><input data-x114m="cxReason" list="x128cxr" value="' + esc(m.cxReason || '') + '"><datalist id="x128cxr"><option value="প্রশাসনিক কারণে"><option value="জনস্বার্থে"><option value="সংশ্লিষ্ট কর্মকর্তার আবেদনের প্রেক্ষিতে"><option value="সংশ্লিষ্ট কর্মকর্তাগণের আবেদনের প্রেক্ষিতে"></datalist></label></div>' +
       '<div class="x114-yn"><span>"পূর্ববর্তী পদ ও কর্মস্থলেই বহাল থাকবেন" অনুচ্ছেদ রাখবেন?</span><span class="x114-ynb"><button type="button" class="choice small' + (m.cxKeep === false ? '' : ' on') + '" data-x114cx="k1">হ্যাঁ</button><button type="button" class="choice small' + (m.cxKeep === false ? ' on' : '') + '" data-x114cx="k0">না</button></span></div>' +
-      '<p class="muted" style="margin:6px 0 0">নিচের ছকে কর্মকর্তার নাম, বর্তমান পদ-কর্মস্থল ও <b>যে পদ-কর্মস্থলে বদলি হয়েছিল</b> সেটি বসান (বদলির মতোই)। একই আদেশ নয় এমন বদলি আলাদা আলাদা বাতিল-আদেশে করুন।</p>' : '') + '</div>';
+      '<p class="muted" style="margin:6px 0 0">নিচের ছকে কর্মকর্তার নাম, বর্তমান পদ-কর্মস্থল ও <b>যে পদ-কর্মস্থলে বদলি হয়েছিল</b> সেটি বসান (বদলির মতোই)। একই আদেশ নয় এমন বদলি আলাদা আলাদা বাতিল-আদেশে করুন।</p>' : '') + '<datalist id="x129pfx"><option value="জনাব"><option value="জনাবা"><option value="ডাঃ"><option value="ডাঃ মোঃ"><option value="জনাব মোঃ"></datalist></div>';
   box.innerHTML = cxCard + (cxOn ? '' : '<div class="card"><h2>২ নম্বর অনুচ্ছেদ (যোগদান ও অবমুক্তি)</h2>' +
     X114_yn('p2', '২ নম্বর অনুচ্ছেদ রাখবেন?', 'hidePara2') +
     (p2 ? X114_yn('j', '"যোগদানের শেষ তারিখ"-এর বাক্য রাখবেন?', 'hideJoin') + X114_yn('r', '"স্ট্যান্ড রিলিজ" (অবমুক্তি)-এর বাক্য রাখবেন?', 'hideRelease') : '') +
     '<p class="muted" style="margin:6px 0 0">"না" দিলে সেই বাক্য Word ও নমুনা থেকে বাদ যায়; ২ নম্বর পুরো বাদ দিলে পরের অনুচ্ছেদের নম্বর ২ হয়।</p></div>') +
     '<div class="card"><h2>নোট (নোটাংশ)</h2><label class="inline"><input type="checkbox" data-x114note="1"' + (noteOn ? ' checked' : '') + '> খসড়া/জিও-র পরে নতুন পাতায় নোট রাখুন</label>' +
-    (noteOn ? '<div class="meta" style="margin-top:8px"><label class="wide"><span>নোটের বিষয় (ফাঁকা রাখলে নিজে থেকে বসবে)</span><input data-x114m="noteSubject" value="' + esc(m.noteSubject || '') + '"></label>' +
-      '<label class="wide"><span>নোটের প্রথম অনুচ্ছেদ (ফাঁকা রাখলে নিজে থেকে বসবে; এর পরে কর্মকর্তার ছক ও শেষ লাইন)</span><textarea data-x114m="noteIntro" rows="2">' + esc(m.noteIntro || '') + '</textarea></label></div>' +
+    (noteOn ? '<div class="meta" style="margin-top:8px"><label class="wide"><span>নোটের প্রথম অনুচ্ছেদ (ফাঁকা রাখলে নিজে থেকে বসবে; এর পরে কর্মকর্তার ছক ও শেষ লাইন)</span><textarea data-x114m="noteIntro" rows="2">' + esc(m.noteIntro || '') + '</textarea></label></div>' +
       '<div class="ns-list"><b>নোটে যাঁদের স্বাক্ষর (টিক দেওয়া জন; শেষজনের পদ অনুমোদনের লাইনে বসে)</b>' + S.map(function (p, i) {
         return '<div class="ns-row"><input type="checkbox" data-x114ns="' + i + '.on"' + (p.on ? ' checked' : '') + ' title="নোটে রাখুন">' +
           '<input data-x114ns="' + i + '.name" value="' + esc(p.name || '') + '" placeholder="নাম"><input data-x114ns="' + i + '.desig" value="' + esc(p.desig || '') + '" placeholder="পদবি">' +
@@ -7177,7 +7217,13 @@ document.addEventListener('click', function (e) {
   var cb = e.target.closest && e.target.closest('[data-x114cx]');
   if (cb && cb.closest('#x114Tr')) {
     var cv = cb.getAttribute('data-x114cx'), mm = DB.draft.meta;
-    if (cv === '0') mm.cxOn = false; else if (cv === '1') mm.cxOn = true; else if (cv === 'k1') mm.cxKeep = true; else if (cv === 'k0') mm.cxKeep = false;
+    if (cv === '0') mm.cxOn = false; else if (cv === 'i0') mm.cxIn = false; else if (cv === 'i1') { mm.cxIn = true; mm.cxOn = false; } else if (cv === '1') { mm.cxOn = true; mm.cxIn = false; } else if (cv === 'k1') mm.cxKeep = true; else if (cv === 'k0') mm.cxKeep = false;
+    saveSoon(); X114_renderTr(); LT_liveSoon(0); return;
+  }
+  var xb = e.target.closest && e.target.closest('[data-x129add],[data-x129del]');
+  if (xb && xb.closest('#x114Tr')) {
+    var mx = DB.draft.meta; mx.cxList = mx.cxList || [];
+    if (xb.hasAttribute('data-x129add')) mx.cxList.push({ date: '', memo: '', who: '' }); else mx.cxList.splice(+xb.getAttribute('data-x129del'), 1);
     saveSoon(); X114_renderTr(); LT_liveSoon(0); return;
   }
   var b = e.target.closest && e.target.closest('[data-x114yn],[data-x114nsdel],[data-x114nsadd]'); if (!b || !b.closest('#x114Tr')) return;
@@ -7190,6 +7236,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('input', function (e) {
   var t = e.target; if (!t || !t.closest || !t.closest('#x114Tr')) return;
   var m = DB.draft.meta, k;
+  if ((k = t.getAttribute('data-x129c'))) { var a9 = k.split('.'); if (m.cxList && m.cxList[+a9[0]]) { m.cxList[+a9[0]][a9[1]] = t.value; saveSoon(); LT_liveSoon(); } return; }
   if ((k = t.getAttribute('data-x114m'))) { m[k] = t.value; saveSoon(); LT_liveSoon(); return; }
   if ((k = t.getAttribute('data-x114ns')) && t.type !== 'checkbox') { var a = k.split('.'); X114_trSigners()[+a[0]][a[1]] = t.value; saveSoon(); LT_liveSoon(); }
 });
@@ -8005,7 +8052,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { windo
 </style>
 <script>
 /* ===== ১.১.১০: বদলিতে ছকে হাতে লিখে কর্মকর্তা যোগ (গ্রেডেশন ছাড়াই) — সারিগুলো আসল তালিকারই সারি, তাই Word ও কার্ডের সাথে মিলে চলে ===== */
-var RT_COLS = [['name', 'নাম', 'i'], ['desig', 'বর্তমান পদবি', 'i'], ['office', 'বর্তমান কর্মস্থল', 't'], ['newOffice', 'নতুন কর্মস্থল', 't'], ['newDesig', 'নতুন পদবি', 'i']];
+var RT_COLS = [['pfx', 'নামের আগে', 'i'], ['name', 'নাম', 'i'], ['desig', 'বর্তমান পদবি', 'i'], ['extraTop', 'পদবির নিচে লাইন', 't'], ['office', 'বর্তমান কর্মস্থল', 't'], ['extraBottom', 'কর্মস্থলের নিচে লাইন', 't'], ['newOffice', 'নতুন কর্মস্থল', 't'], ['newDesig', 'নতুন পদবি', 'i']];
 function renderRowTable() {
   var box = document.getElementById('rowTable'); if (!box || !DB || !DB.draft) return;
   var rows = DB.draft.rows || [];
