@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.3.8 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.3.9 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৩.৮</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৩.৯</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৩.৮ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৩.৯ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2091,7 +2091,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.3.8';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.3.9';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -4246,11 +4246,11 @@ function LT_store() {
   return DB.letters;
 }
 function LT_draft(sub) {
-  var st = LT_store(), d = st.drafts[sub.id];
+  var st = LT_store(), dk = sub.draftKey || sub.id, d = st.drafts[dk];
   if (!d) {
     d = {};
     sub.fields.forEach(function (f) { d[f.k] = f.t === 'rows' || f.t === 'places' ? clone(f.def || []) : f.t === 'officer' ? { name: '', desig: '', office: '' } : (f.def == null ? '' : (typeof f.def === 'object' ? clone(f.def) : f.def)); });
-    st.drafts[sub.id] = d;
+    st.drafts[dk] = d;
   }
   if (sub.migrate) sub.migrate(d);
   sub.fields.forEach(function (f) {
@@ -4411,7 +4411,8 @@ var LT_WORK_DEF = ['transfer:0', 'transfer:1', 'oo-staff', 'oo-attach', 'oo-atta
 function LT_work() {
   var w = DB.settings.working;
   if (!w || typeof w !== 'object') { w = DB.settings.working = {}; LT_WORK_DEF.forEach(function (k) { w[k] = true; }); saveSoon(); }
-  if (!DB.settings.x136) { DB.settings.x136 = 1; w['mt-viva'] = true; saveSoon(); }   /* ১.৩.৬: নতুন পত্র শুরুতে টিক */
+  if (!DB.settings.x136) { DB.settings.x136 = 1; w['mt-viva'] = true; saveSoon(); }
+  if (!DB.settings.x139) { DB.settings.x139 = 1; w['mt-viva'] = true; w['mt-viva-form'] = true; saveSoon(); }   /* ১.৩.৬: নতুন পত্র শুরুতে টিক */
   return w;
 }
 function LT_subDesc(it) {
@@ -4835,7 +4836,7 @@ function LT_buildLetter(subId) {
   var copies = LT_fillPlaces(LT_expand(LT_lines(m.copies), tok), places).map(TO_bnDigits);
   if (sub.copiesFix && !m.copiesCustom) copies = sub.copiesFix(bv, copies, tok).map(TO_bnDigits);
   if (m.copiesCustom) copies = LT_lines(m.copiesCustom).map(TO_bnDigits);
-  else if (sub.id === 'mt-monthly' || sub.id === 'mt-notice' || sub.id === 'mt-viva') copies = X126_ap(copies, bv);
+  else if (sub.id === 'mt-monthly' || sub.id === 'mt-notice' || sub.id === 'mt-viva' || sub.id === 'mt-viva-form') copies = X126_ap(copies, bv);
   var info = LT_expand(LT_lines(m.info), tok).map(TO_bnDigits);
   var memo = TO_bnDigits(String(m.memo || '').trim());
   var sec2 = sub.secretary && !String(m.sign2Name || '').trim() && !LT_lines(m.sign2).length ? sub.secretary.call(sub, bv) : null;
@@ -5473,7 +5474,7 @@ function LT_init() {
     if (el.id === 'ltResetCopies') { delete LT_store().copies[sub.id]; delete m.copiesCustom; m.copies = (sub.copies || []).join('\n'); saveDB(); LT_renderLetter(); return; }
     if (el.id === 'ltClear') {
       if (!confirm('এই পত্রের লেখা মুছে শুরুর অবস্থায় ফিরবে। স্মারক ও অনুলিপির রাখা তালিকা থাকবে। মুছবেন?')) return;
-      delete LT_store().drafts[sub.id]; var keepCopies = LT_store().copies[sub.id];
+      delete LT_store().drafts[sub.draftKey || sub.id]; var keepCopies = LT_store().copies[sub.id];
       delete LT_store().meta[sub.id]; if (keepCopies) LT_store().copies[sub.id] = keepCopies;
       saveDB(); LT_renderLetter(); return;
     }
@@ -7673,104 +7674,104 @@ var X136_CMCOLS = [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'ন�
   };
 })();
 
-/* মৌখিক পরীক্ষার (ভাইভা) বোর্ড ও কার্যসূচি */
-function X136_vivaBoards(v) {
-  var rows = (v.boards || []).filter(function (r) { return r && (String(r[0] || '').trim() || String(r[1] || '').trim()); });
-  var order = [], map = {}, last = '';
-  function get(k) { if (!map[k]) { map[k] = { no: +k, mem: [], from: 0, to: 0, room: '' }; order.push(k); } return map[k]; }
-  rows.forEach(function (r) {
-    var k = toAsciiDigits(String(r[0] || '')).replace(/\D/g, ''); if (!k) k = last; if (!k) k = '1'; last = k;
-    get(k).mem.push({ person: String(r[1] || '').replace(/[।.]\s*$/, '').trim(), role: String(r[2] || '').trim() });
-  });
-  (v.bsched || []).forEach(function (r) {
-    var k = toAsciiDigits(String((r || [])[0] || '')).replace(/\D/g, ''); if (!k) return;
-    var f = parseInt(toAsciiDigits(String(r[1] || '')), 10) || 0, l = parseInt(toAsciiDigits(String(r[2] || '')), 10) || 0, room = String(r[3] || '').trim();
-    if (!f && !l && !room && !map[k]) return;
-    var o = get(k); o.from = f; o.to = l; o.room = room; o.date = String(r[4] || '').trim(); o.timeTxt = String(r[5] || '').trim();
-  });
-  return order.sort(function (a, b) { return a - b; }).map(function (k) { return map[k]; });
-}
+/* মৌখিক পরীক্ষার (ভাইভা): ১. পরীক্ষার্থীদের পত্র ও শিট (mt-viva); ২. বোর্ড গঠনের আদেশ (mt-viva-form); দুটির তথ্য একই খসড়ায় */
+var X136_MAXB = 15;
 function X136_slot(start, i, mins) {
   var s = toAsciiDigits(String(start || '')), m = s.match(/(\d{1,2})\s*[.:]\s*(\d{1,2})/), h, mi;
   if (m) { h = +m[1]; mi = +m[2]; } else { var m2 = s.match(/(\d{1,2})/); if (!m2) return '............'; h = +m2[1]; mi = 0; }
   function f(t) { var hh = h + Math.floor((mi + t) / 60), mm = (mi + t) % 60; hh = hh % 12 || 12; return TO_bnDigits(TO_pad2(hh) + '.' + TO_pad2(mm)); }
   return f(i * mins) + ' – ' + f((i + 1) * mins);
 }
-var X136_VIVA = {
-  id: 'mt-viva', name: 'মৌখিক পরীক্ষার বোর্ড ও কার্যসূচি (ভাইভা)', sample: true, isNew: true, swa: true, copySuf: 'n',
-  signDesig: 'পরিচালক, সম্প্রসারণ', signExtra: '', signer136: true,
-  copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি প্রেরণ করা হলো (জ্যেষ্ঠতার ক্রমানুসারে নয়):-', copyHeadingBold: true, infoHeading: 'সদয় অবগতির জন্য অনুলিপি:', info: [],
-  fields: [
-    { k: 'title', label: 'শিরোনাম', t: 'select', opts: ['মৌখিক পরীক্ষার বোর্ড ও কার্যসূচি', '“অফিস আদেশ”', '(শিরোনাম নেই)'], def: 'মৌখিক পরীক্ষার বোর্ড ও কার্যসূচি' },
+function X136_nB(v) { var n = parseInt(toAsciiDigits(String(v.nB || '')), 10) || 1; return Math.max(1, Math.min(X136_MAXB, n)); }
+function X136_vivaBoards(v) {
+  var out = [], n = X136_nB(v);
+  for (var i = 1; i <= n; i++) {
+    var mem = (v['b' + i + 'm'] || []).filter(function (r) { return r && (String(r[1] || '').trim() || String(r[2] || '').trim()); }).map(function (r) { return { person: String(r[1] || '').replace(/[।.]\s*$/, '').trim(), role: String(r[2] || '').trim() }; });
+    var x = ((v['b' + i + 'x'] || [])[0]) || [];
+    out.push({ no: i, mem: mem, from: parseInt(toAsciiDigits(String(x[0] || '')), 10) || 0, to: parseInt(toAsciiDigits(String(x[1] || '')), 10) || 0, room: String(x[2] || '').trim(), date: String(x[3] || '').trim(), timeTxt: String(x[4] || '').trim() });
+  }
+  return out;
+}
+function X136_prep(v) {
+  var B = X136_vivaBoards(v), mins = parseInt(toAsciiDigits(v.perMin), 10) || 0, tm = String(v.time || '').trim(), total = 0, any = false;
+  B.forEach(function (bd) {
+    var f = bd.from, l = bd.to; bd.cnt = (f && l && l >= f) ? l - f + 1 : 0; total += bd.cnt; if (bd.cnt) any = true;
+    bd.iso = bd.date || v.date || ''; bd.dTxt = bd.iso ? LT_d(bd.iso) : '............';
+    var base = bd.timeTxt || tm; bd.pre = (base.match(/(সকাল|দুপুর|বিকাল|সন্ধ্যা|রাত)/) || [''])[0]; bd.start = base;
+    bd.tTxt = bd.timeTxt ? bd.timeTxt : (mins && bd.cnt ? (bd.pre ? bd.pre + ' ' : '') + X136_slot(tm, 0, mins * bd.cnt) + ' ঘটিকা' : (tm ? tm + ' ঘটিকা থেকে' : '............'));
+  });
+  return { B: B, mins: mins, tm: tm, total: total, any: any };
+}
+function X136_isA() { return LT_cur === 'mt-viva'; }
+function X136_isB() { return LT_cur === 'mt-viva-form'; }
+function X136_fields() {
+  var roles = ['সভাপতি', 'সদস্য', 'সদস্য সচিব'];
+  var f = [
+    { k: 'title', label: 'শিরোনাম', t: 'select', opts: ['(শিরোনাম নেই)', '“অফিস আদেশ”', 'নোটিশ'], def: '(শিরোনাম নেই)' },
     { k: 'committee', label: 'কোন কমিটির অধীনে (ঐচ্ছিক; তালিকা থেকে বাছুন বা লিখুন)', t: 'text', list: 'committees', def: '' },
-    { k: 'post', label: 'কিসের মৌখিক পরীক্ষা (যেমন: আউটসোর্সিং এর শূন্য পদে জনবল নিয়োগ সংক্রান্ত; "মৌখিক পরীক্ষা" শব্দ নিজে বসবে)', t: 'text', def: '' },
-    { k: 'date', label: 'পরীক্ষার তারিখ (বার নিজে বসবে)', t: 'date' },
-    { k: 'time', label: 'শুরুর সময় (প্রতি বোর্ডে একই সময়ে শুরু)', t: 'text', list: ['সকাল ০৯.০০', 'সকাল ১০.০০', 'সকাল ১০.৩০', 'দুপুর ১২.০০', 'বিকাল ০২.০০'], def: 'সকাল ১০.০০' },
-    { k: 'perMin', label: 'প্রতি পরীক্ষার্থীর জন্য কত মিনিট', t: 'text', list: ['১০', '১৫', '২০', '২৫', '৩০'], def: '১৫' },
-    { k: 'place', label: 'স্থান', t: 'text', list: ['প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে', 'পরিচালক (সম্প্রসারণ) মহোদয়ের অফিস কক্ষে'], def: 'প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে' },
-    { k: 'bsched', label: 'প্রতি বোর্ডের পরীক্ষার্থী ও কক্ষ (বোর্ড নং, প্রথম ক্রমিক, শেষ ক্রমিক ও কক্ষ/স্থান লিখুন; মাঝের ক্রমিক ও মোট সংখ্যা নিজে বসবে। নতুন বোর্ড চাইলে সারি যোগ করুন)', t: 'rows',
-      cols: [{ h: 'বোর্ড নং', w: 1, c: true }, { h: 'প্রথম ক্রমিক', w: 1.3, c: true }, { h: 'শেষ ক্রমিক', w: 1.3, c: true }, { h: 'কক্ষ নম্বর / কার কক্ষ / স্থান (ঐচ্ছিক)', w: 4 }, { h: 'তারিখ (ঐচ্ছিক; ফাঁকা হলে ওপরের তারিখ)', inp: 'date', w: 2 }, { h: 'সময় (ঐচ্ছিক; ফাঁকা হলে শুরুর সময় ও মিনিট থেকে হিসাব)', w: 3 }],
-      def: [1, 2, 3, 4, 5].map(function (b) { return [TO_bnDigits(String(b)), '', '', '', '', '']; }) },
-    { k: 'show', label: 'পত্রে কী কী থাকবে (টিক দিলে তবেই আসবে)', t: 'ticks', opts: [{ k: 'com', label: 'কমিটির নাম (পত্রের শুরুর বাক্যে)' }, { k: 'mem', label: 'বোর্ডের সদস্যদের তালিকা (বোর্ডভিত্তিক ছক)' }, { k: 'sched', label: 'সময়সূচির ছক (প্রতি পরীক্ষার্থীর সময়; অনেক পরীক্ষার্থী হলে লম্বা হবে)' }, { k: 'att', label: 'পত্রের পরে: প্রার্থীদের হাজিরা শিট (প্রতি বোর্ডের আলাদা পাতা; ক্রমিক, নাম, সময়, বোর্ড, স্বাক্ষর)' }, { k: 'attm', label: 'পত্রের পরে: বোর্ড সদস্যদের উপস্থিতি শিট (প্রতি বোর্ডের পাতার ওপরে)' }], def: ['com', 'mem', 'att', 'attm'] },
-    { k: 'layout', label: 'সদস্য তালিকার বিন্যাস', t: 'select', opts: ['বোর্ডভিত্তিক আলাদা আলাদা ছক', 'একটি ছকে (তারিখ, বোর্ড নম্বর, সদস্য, সময় — নমুনা ফরম্যাট)'], def: 'বোর্ডভিত্তিক আলাদা আলাদা ছক' },
-    { k: 'boards', label: 'বোর্ডের সদস্য (প্রতি সারিতে একজন; প্রথম ঘরে বোর্ড নম্বর, ফাঁকা রাখলে ওপরের সারির বোর্ডই ধরা হবে। নতুন বোর্ড চাইলে নতুন নম্বর দিয়ে সারি যোগ করুন; খুঁজে নাম-পদবি-কর্মস্থল বসান)', t: 'rows',
-      cols: [{ h: 'বোর্ড নং', w: 1, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', k: 'person', w: 6 }, { h: 'বোর্ডে পদ', k: 'role', keep: true, w: 2, c: true, opts: ['সভাপতি', 'সদস্য', 'সদস্য সচিব'] }],
-      def: [1, 2, 3, 4, 5].reduce(function (a, b) { var n = TO_bnDigits(String(b)); return a.concat([[n, '', 'সভাপতি'], [n, '', 'সদস্য'], [n, '', 'সদস্য'], [n, '', 'সদস্য']]); }, []) },
-    { k: 'cand', label: 'পরীক্ষার্থীর নাম/রোল (ঐচ্ছিক; প্রতিটি আলাদা ঘরে, ক্রম অনুযায়ী ১ম বোর্ডে প্রথম ঘরগুলো। না দিলে শুধু ক্রমিক নং আসবে। বোর্ড × প্রতি বোর্ডের সংখ্যার বেশি নাম আসবে না)', t: 'cards', def: [''] },
-    { k: 'notes', label: 'অতিরিক্ত নির্দেশনা (ঐচ্ছিক; প্রতিটি আলাদা ঘরে)', t: 'cards', def: [''] },
+    { k: 'post', label: 'কিসের মৌখিক পরীক্ষা (যেমন: ১৬ গ্রেডভুক্ত অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের; "মৌখিক পরীক্ষা" শব্দ নিজে বসবে)', t: 'text', def: '' },
+    { k: 'date', label: 'পরীক্ষার তারিখ (বোর্ডে আলাদা তারিখ না দিলে এটাই বসবে; বার নিজে বসবে)', t: 'date' },
+    { k: 'time', label: 'শুরুর সময় (বোর্ডে আলাদা সময় না দিলে এটা থেকে হিসাব)', t: 'text', list: ['সকাল ০৯.০০', 'সকাল ১০.০০', 'সকাল ১০.৩০', 'দুপুর ১২.০০', 'দুপুর ০২.০০'], def: 'সকাল ১০.০০' },
+    { k: 'perMin', label: 'প্রতি পরীক্ষার্থীর জন্য কত মিনিট (ফাঁকা রাখলে সময় হিসাব হবে না)', t: 'text', list: ['১০', '১৫', '২০', '২৫', '৩০'], def: '১৫' },
+    { k: 'place', label: 'সাধারণ স্থান (বোর্ডে আলাদা কক্ষ দিলে সেটাও ছকে আসবে)', t: 'text', list: ['প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে', 'পরিচালক (সম্প্রসারণ) মহোদয়ের অফিস কক্ষে'], def: 'প্রাণিসম্পদ অধিদপ্তরের সম্মেলন কক্ষে' },
+    { k: 'nB', label: 'বোর্ডের সংখ্যা (যত লিখবেন তত বোর্ডের ঘর নিচে আসবে; সর্বোচ্চ ' + TO_bnDigits(String(X136_MAXB)) + 'টি)', t: 'text', def: '৫' }];
+  for (var i = 1; i <= X136_MAXB; i++) (function (i) {
+    var sh = function (v) { return X136_nB(v) >= i; }, bn1 = TO_bnDigits(String(i));
+    f.push({ k: 'b' + i + 'm', label: 'বোর্ড-' + bn1 + ': সদস্য (খুঁজে নাম-পদবি-কর্মস্থল বসান; "সারি যোগ" দিয়ে সদস্য বাড়ান, ✕ দিয়ে কমান)', t: 'rows', showIf: sh,
+      cols: [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', k: 'person', w: 6.3 }, { h: 'বোর্ডে পদ', k: 'role', keep: true, w: 2, c: true, opts: roles }],
+      def: [['', '', 'সভাপতি'], ['', '', 'সদস্য'], ['', '', 'সদস্য'], ['', '', 'সদস্য']] });
+    f.push({ k: 'b' + i + 'x', label: 'বোর্ড-' + bn1 + ': পরীক্ষার্থী ও কক্ষ (প্রথম ও শেষ ক্রমিক দিন, মাঝেরগুলো ও সংখ্যা নিজে বসবে; তারিখ ও সময় ঐচ্ছিক)', t: 'rows', showIf: sh,
+      cols: [{ h: 'প্রথম ক্রমিক', w: 1.2, c: true }, { h: 'শেষ ক্রমিক', w: 1.2, c: true }, { h: 'কক্ষ নম্বর / কার কক্ষ / স্থান', w: 4 }, { h: 'তারিখ (ঐচ্ছিক)', inp: 'date', w: 2 }, { h: 'সময় (ঐচ্ছিক; ফাঁকা হলে হিসাব)', w: 3 }],
+      def: [['', '', '', '', '']] });
+  })(i);
+  f.push(
+    { k: 'show', label: 'পত্রে কী কী থাকবে (টিক দিলে তবেই আসবে)', t: 'ticks', showIf: X136_isA, opts: [{ k: 'com', label: 'কমিটির নাম (পত্রের শুরুর বাক্যে)' }, { k: 'sched', label: 'প্রতি পরীক্ষার্থীর সময়সূচির ছক (অনেক পরীক্ষার্থী হলে লম্বা হবে)' }, { k: 'att', label: 'পত্রের পরে: প্রতি বোর্ডের পরীক্ষার্থীদের হাজিরা খাতা' }, { k: 'attm', label: 'পত্রের পরে: প্রতি বোর্ডের সদস্যদের উপস্থিতি শিট' }], def: ['att', 'attm'] },
+    { k: 'layout', label: 'সদস্য তালিকার বিন্যাস', t: 'select', showIf: X136_isB, opts: ['একটি ছকে (তারিখ, বোর্ড নম্বর, সদস্য, সময় — নমুনা ফরম্যাট)', 'বোর্ডভিত্তিক আলাদা আলাদা ছক'], def: 'একটি ছকে (তারিখ, বোর্ড নম্বর, সদস্য, সময় — নমুনা ফরম্যাট)' },
+    { k: 'cand', label: 'পরীক্ষার্থীর নাম (ঐচ্ছিক; প্রতিটি আলাদা ঘরে, ক্রমিক ১, ২, ৩… অনুযায়ী। না দিলে হাজিরা খাতায় নামের ঘর ফাঁকা থাকবে)', t: 'cards', showIf: X136_isA, def: [''] },
+    { k: 'notes', label: 'অতিরিক্ত নির্দেশনা (ঐচ্ছিক; প্রতিটি আলাদা ঘরে)', t: 'cards', showIf: X136_isA, def: [''] },
     { k: 'apOn', label: 'আপ্যায়ন', t: 'ticks', opts: [{ k: 'on', label: 'হিসাব, বাজেট ও নিরীক্ষা শাখার অনুলিপিতে আপ্যায়নের অনুরোধ যোগ করুন' }], def: [] },
     { k: 'apCount', label: 'কতজনের আপ্যায়ন (ফাঁকা রাখলে ডট বসবে)', t: 'text', def: '' },
-    { k: 'signer', label: 'পত্রে স্বাক্ষর করবেন (বাছলে নিচের স্বাক্ষরের ঘরে নিজে বসবে; নাম নিজে লিখুন)', t: 'select', opts: X136_signOpts(['ext', 'dir', 'dd', 'hand']), def: X136_SIGN[2].label }
-  ],
-  copies: ['{বোর্ড সদস্যগণ}', 'পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', LT_C.staffInfo, 'অফিস কপি।'],
-  onField: X136_onField,
-  tokens: function (v) {
-    var seen = {}, out = [];
-    X136_vivaBoards(v).forEach(function (b) {
-      b.mem.forEach(function (m) {
-        if (!m.person) return;
-        var lab = 'বোর্ড-' + TO_bnDigits(String(b.no)) + ' এর ' + (m.role || 'সদস্য'), e = seen[m.person];
-        if (e) e.l.push(lab); else { e = { p: m.person, l: [lab] }; seen[m.person] = e; out.push(e); }
-      });
-    });
-    return { 'বোর্ড সদস্যগণ': out.map(function (e) { return e.p + ' – ' + e.l.join(', ') + '।'; }) };
-  },
-  build: function (v) {
-    var B = X136_vivaBoards(v), mins = parseInt(toAsciiDigits(v.perMin), 10) || 0, sh = v.show || [], on = function (k) { return sh.indexOf(k) >= 0; };
-    var names = LT_lines(v.cand), post = String(v.post || '').trim().replace(/\s*(সংক্রান্ত)?\s*(মৌখিক পরীক্ষা)?\s*$/, ''), com = on('com') ? String(v.committee || '').trim() : '';
-    var bnn = function (n) { return TO_bnDigits(String(n)); }, tm = String(v.time || '').trim();
-    if (!B.length) B = [{ no: 1, mem: [{ person: '', role: 'সভাপতি' }, { person: '', role: 'সদস্য' }, { person: '', role: 'সদস্য' }] }];
-    var total = 0, any = false;
-    B.forEach(function (bd) {
-      var f = bd.from, l = bd.to; bd.cnt = (f && l && l >= f) ? l - f + 1 : 0; total += bd.cnt; if (bd.cnt) any = true;
-      bd.iso = bd.date || v.date || ''; bd.dTxt = bd.iso ? LT_d(bd.iso) : '............';
-      var base = bd.timeTxt || tm; bd.pre = (base.match(/(সকাল|দুপুর|বিকাল|সন্ধ্যা|রাত)/) || [''])[0]; bd.start = base;
-      bd.tTxt = bd.timeTxt ? bd.timeTxt : (mins && bd.cnt ? (bd.pre ? bd.pre + ' ' : '') + X136_slot(tm, 0, mins * bd.cnt) + ' ঘটিকা' : (tm ? tm + ' ঘটিকা থেকে' : '............'));
-    });
-    var b = [];
-    b.push({ t: 'para', text: (com ? LT_gen(com) + ' ' : '') + (post ? post + ' সংক্রান্ত ' : '') + 'মৌখিক পরীক্ষা (ভাইভা) আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + (tm || '............') + ' ঘটিকা থেকে ' + LT_v(v.place) + ' অনুষ্ঠিত হবে। উক্ত মৌখিক পরীক্ষা গ্রহণের জন্য নিম্নরূপ ' + bnn(B.length) + 'টি বোর্ড গঠন করা হলো' + (any ? ' এবং বোর্ডভিত্তিক পরীক্ষার্থী ও পরীক্ষার স্থান নির্ধারণ করা হলো' : '') + ':' });
-    b.push({ t: 'table', cols: [{ h: 'বোর্ড', w: 1.3, c: true }, { h: 'পরীক্ষার্থীর ক্রমিক নং', w: 2.6, c: true }, { h: 'সংখ্যা', w: 1.2, c: true }, { h: 'কক্ষ/স্থান', w: 3.9 }],
-      rows: B.map(function (bd) { return ['বোর্ড-' + bnn(bd.no), bd.cnt ? bnn(bd.from) + ' হতে ' + bnn(bd.to) : '............', bd.cnt ? bnn(bd.cnt) : '............', bd.room || '']; }).concat(any ? [['মোট', '', bnn(total), '']] : []) });
-    if (on('mem')) {
-      if (String(v.layout || '').indexOf('একটি ছকে') === 0) {
-        var anyRoom = B.some(function (bd) { return bd.room; }), pd = '', pt = '';
-        var rows = B.map(function (bd) {
-          var dd = bd.dTxt + ' খ্রি:', d2 = dd === pd ? '' : dd; pd = dd;
-          var tt = bd.tTxt, t2 = (tt === pt && d2 === '') ? '' : tt; pt = tt;
-          var mem = bd.mem.map(function (m, i) { return bnn(i + 1) + '. ' + (m.person || '............') + (m.role && !/^সদস্য$/.test(m.role) ? ' (' + m.role + ')' : ''); }).join('\n');
-          return [d2, bnn(bd.no), mem, t2].concat(anyRoom ? [bd.room || ''] : []);
+    { k: 'signer', label: 'পত্রে স্বাক্ষর করবেন (বাছলে নিচের স্বাক্ষরের ঘরে নিজে বসবে; নাম নিজে লিখুন)', t: 'select', opts: X136_signOpts(['ext', 'dir', 'dd', 'hand']), def: X136_SIGN[2].label });
+  return f;
+}
+var X136_VF = X136_fields();
+function X136_common(extra) {
+  return Object.assign({ sample: true, isNew: true, swa: true, copySuf: 'n', signDesig: 'পরিচালক, সম্প্রসারণ', signExtra: '', signer136: true, draftKey: 'mt-viva', fields: X136_VF, onField: X136_onField,
+    copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি প্রেরণ করা হলো (জ্যেষ্ঠতার ক্রমানুসারে নয়):-', copyHeadingBold: true, infoHeading: 'সদয় অবগতির জন্য অনুলিপি:', info: [],
+    tokens: function (v) {
+      var seen = {}, out = [];
+      X136_vivaBoards(v).forEach(function (b) {
+        b.mem.forEach(function (m) {
+          if (!m.person) return;
+          var lab = 'বোর্ড-' + TO_bnDigits(String(b.no)) + ' এর ' + (m.role || 'সদস্য'), e = seen[m.person];
+          if (e) e.l.push(lab); else { e = { p: m.person, l: [lab] }; seen[m.person] = e; out.push(e); }
         });
-        var cols2 = [{ h: 'তারিখ', w: 1.5, c: true, merge: true }, { h: 'বোর্ড নম্বর', w: 1.1, c: true }, { h: 'কর্মকর্তার নাম, পদবী ও কর্মস্থল', w: 6 }, { h: 'সময়', w: 1.8, c: true, merge: true }].concat(anyRoom ? [{ h: 'কক্ষ/স্থান', w: 1.8 }] : []);
-        b.push({ t: 'para', text: 'বোর্ডসমূহ নিম্নে প্রদত্ত হলো:', noIndent: true });
-        b.push({ t: 'table', cols: cols2, rows: rows, sz: 19 });
-      } else B.forEach(function (bd) {
-        b.push({ t: 'heading', text: 'বোর্ড-' + bnn(bd.no) + ' এর সদস্যগণ:' });
-        b.push({ t: 'table', noHeader: true, cols: [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', w: 6.3 }, { h: 'বোর্ডে পদ', w: 2, c: true }],
-          rows: bd.mem.map(function (m) { return ['', m.person || '............', m.role || 'সদস্য']; }) });
       });
-    }
-    if (any && mins) b.push({ t: 'para', text: 'প্রত্যেক পরীক্ষার্থীর জন্য ' + bnn(mins) + ' মিনিট সময় নির্ধারিত থাকবে এবং সকল বোর্ডে একই সময়ে পরীক্ষা শুরু হবে।' });
-    if (on('sched') && any) {
+      return { 'বোর্ড সদস্যগণ': out.map(function (e) { return e.p + ' – ' + e.l.join(', ') + '।'; }) };
+    } }, extra);
+}
+function X136_lead(v, P, forForm) {
+  var post = String(v.post || '').trim().replace(/\s*(সংক্রান্ত)?\s*(মৌখিক পরীক্ষা)?\s*$/, ''), com = String(v.committee || '').trim();
+  return (com ? LT_gen(com) + ' ' : '') + (post ? post + ' সংক্রান্ত ' : '');
+}
+/* ১. পরীক্ষার্থীদের পত্র: বোর্ডে কে কে আছেন তা থাকে না */
+var X136_VIVA = X136_common({
+  id: 'mt-viva', name: 'মৌখিক পরীক্ষার বোর্ড ও কার্যসূচি (পরীক্ষার্থী, কক্ষ, সময় ও হাজিরা শিট)',
+  copies: ['পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', LT_C.staffInfo, 'অফিস কপি।'],
+  build: function (v) {
+    var P = X136_prep(v), B = P.B, mins = P.mins, tm = P.tm, sh = v.show || [], on = function (k) { return sh.indexOf(k) >= 0; };
+    var names = LT_lines(v.cand), bnn = function (n) { return TO_bnDigits(String(n)); };
+    var com = on('com') ? String(v.committee || '').trim() : '', post = String(v.post || '').trim().replace(/\s*(সংক্রান্ত)?\s*(মৌখিক পরীক্ষা)?\s*$/, '');
+    var b = [];
+    b.push({ t: 'para', text: (com ? LT_gen(com) + ' ' : '') + (post ? post + ' সংক্রান্ত ' : '') + 'মৌখিক পরীক্ষা (ভাইভা) আগামী ' + LT_d(v.date) + ' তারিখ ' + LT_wd(v.date) + ' ' + (tm || '............') + ' ঘটিকা থেকে ' + LT_v(v.place) + ' অনুষ্ঠিত হবে। উক্ত পরীক্ষায় ' + (P.any ? 'মোট ' + bnn(P.total) + ' জন পরীক্ষার্থী ' : 'পরীক্ষার্থীগণ ') + bnn(B.length) + 'টি বোর্ডে নিম্নরূপে অংশগ্রহণ করবেন:' });
+    var pd = '', pt = '', rows = B.map(function (bd) {
+      var dd = bd.dTxt + ' খ্রি:', d2 = dd === pd ? '' : dd; pd = dd;
+      var tt = bd.tTxt, t2 = (tt === pt && d2 === '') ? '' : tt; pt = tt;
+      return [d2, bnn(bd.no), bd.cnt ? bnn(bd.from) + ' হতে ' + bnn(bd.to) : '............', bd.cnt ? bnn(bd.cnt) : '............', bd.room || '', t2];
+    });
+    b.push({ t: 'table', cols: [{ h: 'তারিখ', w: 2, c: true, merge: true }, { h: 'বোর্ড নম্বর', w: 1.1, c: true }, { h: 'পরীক্ষার্থীর ক্রমিক নং', w: 2.2, c: true }, { h: 'সংখ্যা', w: 1, c: true }, { h: 'কক্ষ/স্থান', w: 3, c: true }, { h: 'সময়', w: 2, c: true, merge: true }], rows: rows, sz: 19 });
+    if (P.any && mins) b.push({ t: 'para', text: 'প্রত্যেক পরীক্ষার্থীর জন্য ' + bnn(mins) + ' মিনিট সময় নির্ধারিত থাকবে।' });
+    if (on('sched') && P.any) {
       var mx = Math.max.apply(null, B.map(function (bd) { return bd.cnt; }));
       var cols = [{ h: 'সময়', w: 1.8, c: true }].concat(B.map(function (bd) { return { h: 'বোর্ড-' + bnn(bd.no), w: 1.7, c: true }; })), rows3 = [];
       for (var j = 0; j < mx; j++) rows3.push([mins ? X136_slot(tm, j, mins) : bnn(j + 1) + 'ম'].concat(B.map(function (bd) {
@@ -7780,34 +7781,55 @@ var X136_VIVA = {
       b.push({ t: 'table', cols: cols, rows: rows3, sz: B.length > 4 ? 18 : undefined });
     }
     var nt = LT_lines(v.notes); if (nt.length) b.push({ t: 'list', heading: 'নির্দেশনা:', items: nt });
-    b.push({ t: 'para', text: 'বোর্ডের সদস্যগণকে নির্ধারিত তারিখে যথাসময়ে উপস্থিত থেকে মৌখিক পরীক্ষা গ্রহণের জন্য অনুরোধ করা হলো।' });
-    /* পত্রের পরের পাতা: প্রতি বোর্ডের আলাদা উপস্থিতি/হাজিরা শিট */
+    b.push({ t: 'para', text: 'পরীক্ষার্থীগণকে নির্ধারিত তারিখে যথাসময়ে নির্ধারিত বোর্ডের কক্ষে উপস্থিত থাকার জন্য অনুরোধ করা হলো।' });
     var tail = [];
-    if (on('att') || on('attm')) B.forEach(function (bd) {
-      var pg = [], info = 'বোর্ড-' + bnn(bd.no) + '   |   তারিখ: ' + bd.dTxt + '   |   সময়: ' + bd.tTxt + (bd.room ? '   |   কক্ষ/স্থান: ' + bd.room : '');
-      if (on('attm')) {
-        pg.push({ t: 'heading', text: 'বোর্ড সদস্যদের উপস্থিতি শিট', jc: 'center', u: true });
-        pg.push({ t: 'para', text: (post ? post + ' সংক্রান্ত ' : '') + 'মৌখিক পরীক্ষা', noIndent: true, jc: 'center', b: true });
-        pg.push({ t: 'para', text: info, noIndent: true, jc: 'center' });
-        pg.push({ t: 'table', cols: [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', w: 5 }, { h: 'বোর্ডে পদ', w: 1.6, c: true }, { h: 'স্বাক্ষর', w: 2.4 }],
-          rows: bd.mem.map(function (m) { return ['', m.person || '............', m.role || 'সদস্য', '']; }) });
-      }
+    B.forEach(function (bd) {
+      if (on('attm')) tail.push([
+        { t: 'heading', text: 'বোর্ড সদস্যদের উপস্থিতি, বোর্ড নং ' + bnn(bd.no), jc: 'center', u: true },
+        { t: 'para', text: 'তারিখ: ............................', noIndent: true, jc: 'left' },
+        { t: 'table', cols: [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', w: 5 }, { h: 'বোর্ডে পদ', w: 1.6, c: true }, { h: 'স্বাক্ষর', w: 2.4 }], rows: bd.mem.map(function (m) { return ['', m.person || '', m.role || 'সদস্য', '']; }) }]);
       if (on('att') && bd.cnt) {
-        pg.push({ t: 'heading', text: 'পরীক্ষার্থীদের হাজিরা শিট', jc: 'center', u: true });
-        if (!on('attm')) { pg.push({ t: 'para', text: (post ? post + ' সংক্রান্ত ' : '') + 'মৌখিক পরীক্ষা', noIndent: true, jc: 'center', b: true }); pg.push({ t: 'para', text: info, noIndent: true, jc: 'center' }); }
         var ar = [];
-        for (var j = 0; j < bd.cnt; j++) { var sn = bd.from + j; ar.push([bnn(sn), names[sn - 1] || '', (bd.pre ? bd.pre + ' ' : '') + (mins ? X136_slot(bd.start, j, mins) : ''), 'বোর্ড-' + bnn(bd.no), '', '']); }
-        pg.push({ t: 'table', cols: [{ h: 'ক্রমিক নং', w: 1.2, c: true }, { h: 'পরীক্ষার্থীর নাম', w: 3.2 }, { h: 'পরীক্ষার সময়', w: 2.2, c: true }, { h: 'বোর্ড', w: 1.2, c: true }, { h: 'স্বাক্ষর', w: 2.2 }, { h: 'মন্তব্য', w: 1.4 }], rows: ar, sz: 20 });
+        for (var j = 0; j < bd.cnt; j++) { var sn = bd.from + j; ar.push([bnn(sn), names[sn - 1] || '', (bd.pre ? bd.pre + ' ' : '') + (mins ? X136_slot(bd.start, j, mins) : ''), '', '']); }
+        tail.push([
+          { t: 'heading', text: 'পরীক্ষার্থীদের হাজিরা খাতা, বোর্ড নং ' + bnn(bd.no), jc: 'center', u: true },
+          { t: 'para', text: 'তারিখ: ' + bd.dTxt + (bd.room ? '        কক্ষ/স্থান: ' + bd.room : ''), noIndent: true, jc: 'left' },
+          { t: 'table', cols: [{ h: 'ক্রমিক নং', w: 1.2, c: true }, { h: 'পরীক্ষার্থীর নাম', w: 2.8 }, { h: 'পরীক্ষার সময়', w: 3, c: true }, { h: 'স্বাক্ষর', w: 2.4 }, { h: 'মন্তব্য', w: 1.4 }], rows: ar, sz: 20 }]);
       }
-      if (pg.length) tail.push(pg);
     });
     return { title: v.title === '(শিরোনাম নেই)' ? '' : v.title, blocks: b, tail: tail };
   }
-};
+});
+/* ২. বোর্ড গঠনের আদেশ: সদস্যসহ */
+var X136_VFORM = X136_common({
+  id: 'mt-viva-form', name: 'মৌখিক পরীক্ষার বোর্ড গঠন (সদস্যসহ আদেশ)',
+  copies: ['{বোর্ড সদস্যগণ}', 'পরিচালক, হিসাব, বাজেট ও নিরীক্ষা শাখা, প্রাণিসম্পদ অধিদপ্তর, ঢাকা।', LT_C.staffInfo, 'অফিস কপি।'],
+  build: function (v) {
+    var P = X136_prep(v), B = P.B, bnn = function (n) { return TO_bnDigits(String(n)); };
+    var b = [{ t: 'para', text: X136_lead(v) + 'মৌখিক পরীক্ষা গ্রহণের নিমিত্ত ' + bnn(B.length) + 'টি বোর্ড নিম্নরূপে গঠন করা হলো:' }];
+    var anyRoom = B.some(function (bd) { return bd.room; });
+    if (String(v.layout || '').indexOf('একটি ছকে') === 0) {
+      var pd = '', pt = '', rows = B.map(function (bd) {
+        var dd = bd.dTxt + ' খ্রি:', d2 = dd === pd ? '' : dd; pd = dd;
+        var tt = bd.tTxt, t2 = (tt === pt && d2 === '') ? '' : tt; pt = tt;
+        var mem = bd.mem.map(function (m, i) { return bnn(i + 1) + '. ' + (m.person || '............') + (m.role && !/^সদস্য$/.test(m.role) ? ' (' + m.role + ')' : ''); }).join('\n');
+        return [d2, bnn(bd.no), mem, t2].concat(anyRoom ? [bd.room || ''] : []);
+      });
+      b.push({ t: 'table', cols: [{ h: 'তারিখ', w: 2, c: true, merge: true }, { h: 'বোর্ড নম্বর', w: 1.1, c: true }, { h: 'কর্মকর্তার নাম, পদবী ও কর্মস্থল', w: 6 }, { h: 'সময়', w: 1.8, c: true, merge: true }].concat(anyRoom ? [{ h: 'কক্ষ/স্থান', w: 1.8 }] : []), rows: rows, sz: 19 });
+    } else B.forEach(function (bd) {
+      b.push({ t: 'heading', text: 'বোর্ড-' + bnn(bd.no) + ' (তারিখ: ' + bd.dTxt + ', সময়: ' + bd.tTxt + (bd.room ? ', কক্ষ/স্থান: ' + bd.room : '') + ')' });
+      b.push({ t: 'table', noHeader: true, cols: [{ h: 'ক্র', serial: true, w: 0.7, c: true }, { h: 'নাম, পদবি ও কর্মস্থল', w: 6.3 }, { h: 'বোর্ডে পদ', w: 2, c: true }], rows: bd.mem.map(function (m) { return ['', m.person || '............', m.role || 'সদস্য']; }) });
+    });
+    b.push({ t: 'para', text: 'বোর্ডের সদস্যগণকে নির্ধারিত তারিখে যথাসময়ে উপস্থিত থেকে মৌখিক পরীক্ষা গ্রহণের জন্য অনুরোধ করা হলো।' });
+    return { title: v.title === '(শিরোনাম নেই)' ? '' : v.title, blocks: b };
+  }
+});
 (function () {
-  var mt = X114_type('meeting');
-  if (mt && !X114_sub('mt-viva')) { var i = mt.subs.findIndex(function (s) { return s.id === 'mt-notice'; }); mt.subs.splice(i >= 0 ? i + 1 : mt.subs.length, 0, X136_VIVA); }
-  if (typeof LT_SAMPLE_MEMO !== 'undefined') LT_SAMPLE_MEMO['mt-viva'] = LT_SAMPLE_MEMO['mt-notice'];
+  var mt = X114_type('meeting'); if (!mt) return;
+  var old = mt.subs.findIndex(function (s) { return s.id === 'mt-viva'; }); if (old >= 0) mt.subs.splice(old, 1);
+  var i = mt.subs.findIndex(function (s) { return s.id === 'mt-notice'; });
+  mt.subs.splice(i >= 0 ? i + 1 : mt.subs.length, 0, X136_VFORM, X136_VIVA);
+  if (typeof LT_SAMPLE_MEMO !== 'undefined') { LT_SAMPLE_MEMO['mt-viva'] = LT_SAMPLE_MEMO['mt-notice']; LT_SAMPLE_MEMO['mt-viva-form'] = LT_SAMPLE_MEMO['mt-notice']; }
 })();
 
 /* ---------- নিজস্ব Word ফাইল (ছক; পাতা খাড়া বা আড়াআড়ি) ---------- */
