@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.4.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.4.2 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -663,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.১</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.২</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
       <div class="sugg" id="officerSugg"></div>
     </div>
     <p class="muted" id="trModeNote" style="margin:6px 0 0"></p>
-    <p class="muted" style="margin:6px 0 0">গ্রেড অনুযায়ী (৯ম, ৬ষ্ঠ…) আলাদা আদেশ নিজে থেকেই তৈরি হবে।</p><button id="addBlank" class="small" style="display:none">+ যোগ করুন</button>
+<button id="addBlank" class="small" style="display:none">+ যোগ করুন</button>
     <div id="rowTableBox" class="rt-box"><div id="rowTable"></div></div>
     <div id="rows"></div>
   </div>
@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.২ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2098,7 +2098,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.4.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.4.2';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -2414,14 +2414,11 @@ function postsIn(div, dist, grade, all) {
   if (!dist) return [];
   var a = DB.posts.filter(function (p) { return p.district === dist && (!div || p.division === div) && (all || !grade || p.grade === TO_normGrade(grade)); });
   a.sort(function (x, y) { return (x.desig + x.upazila).localeCompare(y.desig + y.upazila, 'bn'); });
-  if (trManual()) { var seen = {}; a = a.filter(function (p) { var k = p.desig + '|' + oneLine(p.office); if (seen[k]) return false; seen[k] = 1; return true; }); }
+  { var seen = {}; a = a.filter(function (p) { var k = p.desig + '|' + oneLine(p.office); if (seen[k]) return false; seen[k] = 1; return true; }); }
   return a;
 }
 function postLabel(p) {
-  if (trManual()) return p.desig + ' — ' + postPlace(p);
-  var o = p.occupant;
-  var place = p.upazila ? p.upazila : oneLine(p.office);
-  return p.desig + ' — ' + place + (o ? '  [আছেন: ' + o.name + ']' : '  [খালি]');
+  return p.desig + ' — ' + postPlace(p);
 }
 
 /* ---------------- কর্মকর্তা খোঁজা ---------------- */
@@ -2553,8 +2550,6 @@ function addRowFrom(hit) {
     row.fromType = hit.type; row.fromId = hit.id;
     row.gradation = hit.occ.gradation || ''; row.name = hit.occ.name || '';
     row.desig = hit.desig || ''; row.office = ''; row.grade = hit.grade || gradeFromDesig(hit.desig) || sg0 || '৯ম';
-    var fp = hit.type === 'post' ? postById(hit.id) : null;
-    if (fp) { row.fromDist = fp.district; row.fromDiv = fp.division; row.fromUz = fp.upazila; }
     var already = DB.draft.rows.some(function (r) { return r.fromId === hit.id; });
     if (already) { toast('এই কর্মকর্তা আগেই তালিকায় আছেন', true); return; }
   }
@@ -2563,6 +2558,12 @@ function addRowFrom(hit) {
   var last = $$('.row-card').pop(); if (last) last.scrollIntoView({ block: 'nearest' });
 }
 
+function X142_addOne() {
+  var lr = DB.draft.rows[DB.draft.rows.length - 1];
+  if (lr && !String(lr.name || '').trim() && !String(lr.desig || '').trim() && !String(lr.newDesig || '').trim() && !String(lr.newOffice || '').trim()) { lr.cardOpen = true; lr.collapsed = false; saveSoon(); renderRows(); var c0 = $$('.row-card').pop(); if (c0) { var i0 = c0.querySelector('[data-f="gradation"]'); if (i0) i0.focus(); } return; }
+  addRowFrom(null); var r = DB.draft.rows[DB.draft.rows.length - 1]; if (r) { r.cardOpen = true; r.collapsed = false; saveSoon(); renderRows(); var c = $$('.row-card').pop(); if (c) { var inp = c.querySelector('[data-f="gradation"]'); if (inp) inp.focus(); } }
+}
+document.addEventListener('click', function (e) { if (e.target && e.target.matches && e.target.matches('[data-addmore]')) X142_addOne(); });
 function setRowPost(row, p) {
   row.toPostId = p ? p.id : null;
   if (p) {
@@ -2834,7 +2835,7 @@ function renderRows() {
   var manual = trManual();
   var divs = divisionsList();
   box.innerHTML = rows.map(function (r, i) {
-    if (!r.fromType && !r.fromId && !r.cardOpen) return '';   /* ১.৩.১: হাতে-লেখা সারি শুধু ছকে; কার্ড খুলতে চাইলে ছকের "⋯" */
+    if (false) return '';   /* ১.৩.১: হাতে-লেখা সারি শুধু ছকে; কার্ড খুলতে চাইলে ছকের "⋯" */
     var dists = districtsOf(r.div);
     var postsHere = postsIn(r.div, r.dist, r.grade, r.allGrades);
     var fromHere = postsIn(r.fromDiv, r.fromDist, r.grade, r.allGrades);
@@ -2852,34 +2853,45 @@ function renderRows() {
     return '<div class="row-card" data-row="' + r.id + '">' +
       '<div class="row-head"><b>' + bn(i + 1) + '.</b> <span class="badge">' + esc(TO_normGrade(r.grade) || '?') + ' গ্রেড</span> <span class="rn">' + esc(r.name || '(নাম দিন)') + '</span>' +
       '<span class="row-tools"><button data-act="collapse" title="গুটিয়ে রাখুন">✓ গুটিয়ে রাখুন</button><button data-act="up" title="উপরে">▲</button><button data-act="down" title="নিচে">▼</button><button data-act="del" class="danger" title="বাদ দিন">✕</button></span></div>' +
-      (X121_infoFor(r) ? '<div class="muted" style="margin:2px 0 6px">' + esc(X121_infoFor(r)) + '</div>' : '') + '<div class="grid2"><fieldset><legend>বর্তমান</legend>' +
-      '<label>গ্রেডেশন নম্বর/ব্যাচ<input data-f="gradation" value="' + esc(r.gradation) + '"></label>' +
-      '<label>গ্রেড<input data-f="grade" list="gradeList" value="' + esc(r.grade) + '"></label>' +
-      '<label>নাম<input data-f="name" value="' + esc(r.name) + '"></label>' +
+      (X121_infoFor(r) ? '<div class="muted" style="margin:2px 0 6px">' + esc(X121_infoFor(r)) + '</div>' : '') + '<div class="grid2"><fieldset><legend>কর্মকর্তা ও আগের কর্মস্থল</legend>' +
+      '<label>গ্রেডেশন নম্বর/ব্যাচ<input data-f="gradation" value="' + esc(r.gradation) + '" autocomplete="off"></label>' +
+      '<label>নাম<input data-f="name" value="' + esc(r.name) + '" autocomplete="off"></label><div class="sugg" data-sugg="off"></div>' +
+      '<label>পদবি<input data-f="desig" list="desigList" value="' + esc(r.desig) + '"></label>' +
+      '<label>আগের কর্মস্থল (জেলা/উপজেলা লিখে খুঁজুন)<input data-f="fromSearch" placeholder="যেমন: শ্রীমঙ্গল" autocomplete="off"></label><div class="sugg" data-sugg="fpost"></div>' +
       ('<div class="cascade"><label>বিভাগ<select data-f="fdiv">' + optionList(divs, r.fromDiv || '', '— সব —') + '</select></label>' +
         '<label>জেলা<select data-f="fdist">' + optionList(districtsOf(r.fromDiv), r.fromDist || '', '— জেলা —') + '</select></label></div>' +
-        '<label>বর্তমান পদ (জেলার তালিকা)<select data-f="fromPostId"><option value="">' + (r.fromDist ? '— পদ বাছাই —' : '— আগে জেলা বাছাই —') + '</option>' +
+        '<label>পদ<select data-f="fromPostId"><option value="">' + (r.fromDist ? '— পদ বাছাই —' : '— আগে জেলা বাছাই —') + '</option>' +
         fromHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.fromPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>') +
-      '<label>বর্তমান কর্মস্থল<textarea data-f="office" rows="2">' + esc(r.office) + '</textarea></label>' +
-      '<label>বর্তমান পদবি<input data-f="desig" list="desigList" value="' + esc(r.desig) + '"></label>' +
-      '<label>নামের আগে (জনাব/ডাঃ ইত্যাদি; ঐচ্ছিক)<input data-f="pfx" list="x129pfx" value="' + esc(r.pfx || '') + '"></label>' +
-      '<label>পদবির নিচে অতিরিক্ত লাইন (ঐচ্ছিক; যেমন: লিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ)<textarea data-f="extraTop" rows="1">' + esc(r.extraTop || '') + '</textarea></label>' +
-      '<label>কর্মস্থলের নিচে অতিরিক্ত লাইন (ঐচ্ছিক; যেমন: বন্ধনীতে ... হিসেবে বদলির আদেশ প্রাপ্ত)<textarea data-f="extraBottom" rows="2">' + esc(r.extraBottom || '') + '</textarea></label>' +
-      '</fieldset><fieldset><legend>বদলি/সংযুক্তি</legend>' +
+      '<label>আগের কর্মস্থল (যেভাবে ছাপা হবে)<textarea data-f="office" rows="2">' + esc(r.office) + '</textarea></label>' +
+      '</fieldset><fieldset><legend>নতুন কর্মস্থল ও পদ</legend>' +
+      '<label>নতুন কর্মস্থল (জেলা/উপজেলা লিখে খুঁজুন)<input data-f="postSearch" placeholder="যেমন: শ্রীমঙ্গল" autocomplete="off"></label><div class="sugg" data-sugg="post"></div>' +
       '<div class="cascade"><label>বিভাগ<select data-f="div">' + optionList(divs, r.div, '— সব —') + '</select></label>' +
       '<label>জেলা<select data-f="dist">' + optionList(dists, r.dist, '— জেলা —') + '</select></label></div>' +
-      '<label>পদ (জেলার তালিকা)<select data-f="toPostId"><option value="">' + (r.dist ? '— পদ বাছাই —' : '— আগে জেলা বাছাই —') + '</option>' +
+      '<label>পদ<select data-f="toPostId"><option value="">' + (r.dist ? '— পদ বাছাই —' : '— আগে জেলা বাছাই —') + '</option>' +
       postsHere.map(function (p) { return '<option value="' + p.id + '"' + (p.id === r.toPostId ? ' selected' : '') + '>' + esc(postLabel(p)) + '</option>'; }).join('') + '</select></label>' +
-      '<label class="inline"><input type="checkbox" data-f="allGrades"' + (r.allGrades ? ' checked' : '') + '> অন্য গ্রেডের পদও দেখান</label>' +
-      '<label>অথবা উপজেলা/দপ্তরের নাম লিখে খুঁজুন<input data-f="postSearch" placeholder="যেমন: শ্রীমঙ্গল" autocomplete="off"></label><div class="sugg" data-sugg="post"></div>' +
-      '<label>নতুন দপ্তর (Word-এ যেভাবে যাবে)<textarea data-f="newOffice" rows="2">' + esc(r.newOffice) + '</textarea></label>' +
+      '<label>নতুন কর্মস্থল (যেভাবে ছাপা হবে)<textarea data-f="newOffice" rows="2">' + esc(r.newOffice) + '</textarea></label>' +
       '<label>নতুন পদবি<input data-f="newDesig" list="desigList" value="' + esc(r.newDesig) + '"></label>' +
       '</fieldset></div>' +
+      '<details class="x142-more"><summary>আরও (ঐচ্ছিক)</summary><div class="grid2"><div>' +
+      '<label>গ্রেড<input data-f="grade" list="gradeList" value="' + esc(r.grade) + '"></label>' +
+      '<label>নামের আগে (জনাব/ডাঃ)<input data-f="pfx" list="x129pfx" value="' + esc(r.pfx || '') + '"></label>' +
+      '<label class="inline"><input type="checkbox" data-f="allGrades"' + (r.allGrades ? ' checked' : '') + '> অন্য গ্রেডের পদও দেখান</label></div><div>' +
+      '<label>পদবির নিচে অতিরিক্ত লাইন<textarea data-f="extraTop" rows="1">' + esc(r.extraTop || '') + '</textarea></label>' +
+      '<label>কর্মস্থলের নিচে অতিরিক্ত লাইন<textarea data-f="extraBottom" rows="2">' + esc(r.extraBottom || '') + '</textarea></label></div></div></details>' +
+      
       (warns.length ? '<div class="warn">' + warns.map(esc).join('<br>') + (clashOpen ? '<div style="margin-top:6px"><button data-act="clashok" class="small">তবুও রাখুন</button></div>' : '') + '</div>' : '') +
       '</div>';
   }).join('');
 }
 
+(function () {
+  var _rr = renderRows;
+  renderRows = function () {
+    _rr();
+    var box = document.getElementById('rows');
+    if (box && DB.draft.rows.length && box.querySelector('.row-card')) box.insertAdjacentHTML('beforeend', '<div style="margin:8px 0"><button class="small primary" data-addmore>+ আরেকজন</button></div>');
+  };
+})();
 function renderTrMode() {
   var m = trManual(), sw = $('.search-wrap'), ab = $('#addBlank'), fb = $('#btnFinal'), note = $('#trModeNote');
   if (sw) sw.style.display = m ? 'none' : '';
@@ -2893,7 +2905,7 @@ function renderTrModeCard() {
   c.innerHTML = '<h2>বদলি আদেশে কর্মকর্তা যোগের পদ্ধতি</h2>' +
     '<div class="lt-opts"><label class="inline"><input type="radio" name="trmode" value="list"' + (m ? '' : ' checked') + '> (ক) অ্যাপের কর্মকর্তার তালিকা থেকে খুঁজে (গ্রেডেশন নম্বর লিখলে নাম, পদবি, কর্মস্থল নিজে আসে; আদেশ চূড়ান্ত করলে তালিকায় নতুন কর্মস্থল বসে)</label></div>' +
     '<div class="lt-opts"><label class="inline"><input type="radio" name="trmode" value="manual"' + (m ? ' checked' : '') + '> (খ) হাতে লেখা (গ্রেডেশন নম্বর ও নাম নিজে লিখবেন; বর্তমান ও নতুন কর্মস্থল বিভাগ → জেলা → পদ তালিকা থেকে বাছবেন; অ্যাপ কারও কর্মস্থল বদলায় না)</label></div>' +
-    '<p class="muted" data-tidy="1">কর্মকর্তার তালিকা মোছা হয় না, যেকোনো সময় আবার (ক)-তে ফেরা যায়।</p>';
+    '';
 }
 
 function renderDesigList() {
@@ -3150,7 +3162,7 @@ function bindEvents() {
     var hit = searchOfficers(q.value, 50).filter(function (h) { return h.id === d.getAttribute('data-id'); })[0];
     if (hit) { addRowFrom(hit); q.value = ''; showSuggestions(sg, [], 'officer'); q.focus(); }
   });
-  $('#addBlank').addEventListener('click', function () { addRowFrom(null); });
+  $('#addBlank').addEventListener('click', function () { X142_addOne(); });
   document.addEventListener('change', function (e) {
     if (e.target && e.target.name === 'trmode') { DB.settings.trMode = e.target.value === 'manual' ? 'manual' : 'list'; saveDB(); renderTrModeCard(); renderRows(); toast(trManual() ? 'বদলি: হাতে লেখা পদ্ধতি' : 'বদলি: কর্মকর্তার তালিকা পদ্ধতি'); }
   });
@@ -3171,6 +3183,10 @@ function bindEvents() {
     var card = e.target.closest('.row-card'); if (!card) return;
     var r = DB.draft.rows.filter(function (x) { return x.id === card.getAttribute('data-row'); })[0];
     var f = e.target.getAttribute('data-f'); if (!r || !f) return;
+    if (f === 'fromSearch') { showSuggestions(card.querySelector('[data-sugg="fpost"]'), searchPosts(e.target.value, r.allGrades ? '' : TO_normGrade(r.grade)), 'post'); return; }
+    if ((f === 'name' || f === 'gradation') && String(e.target.value || '').trim().length > 0) {
+      var ob = card.querySelector('[data-sugg="off"]'); if (ob) showSuggestions(ob, searchOfficers(e.target.value, 8), 'officer');
+    }
     if (f === 'postSearch') {
       var box = card.querySelector('[data-sugg="post"]');
       showSuggestions(box, searchPosts(e.target.value, r.allGrades ? '' : TO_normGrade(r.grade)), 'post'); return;
@@ -3201,6 +3217,17 @@ function bindEvents() {
     var card = e.target.closest('.row-card'); if (!card) return;
     var id = card.getAttribute('data-row'), rows = DB.draft.rows, i = rows.findIndex(function (x) { return x.id === id; });
     var sgd = e.target.closest('.sg');
+    if (sgd && sgd.parentNode.getAttribute('data-sugg') === 'off') {
+      var hq = card.querySelector('[data-f="name"]').value, hq2 = card.querySelector('[data-f="gradation"]').value, hh = null;
+      [hq, hq2].forEach(function (qq) { if (!hh) hh = searchOfficers(qq, 50).filter(function (h) { return String(h.id) === sgd.getAttribute('data-id'); })[0]; });
+      if (hh) { var rr = rows[i]; rr.gradation = hh.occ.gradation || ''; rr.name = hh.occ.name || ''; if (hh.desig) rr.desig = hh.desig; rr.fromType = hh.type; rr.fromId = hh.id; if (hh.grade && !rr.gradeManual) rr.grade = TO_normGrade(hh.grade) || rr.grade; saveSoon(); renderRows(); }
+      return;
+    }
+    if (sgd && sgd.parentNode.getAttribute('data-sugg') === 'fpost') {
+      var fp2 = postById(sgd.getAttribute('data-id')), r2 = rows[i];
+      if (fp2) { r2.desig = fp2.desig; r2.office = officeTextFor(fp2); r2.fromDist = fp2.district; r2.fromDiv = fp2.division; r2.fromUz = fp2.upazila || ''; r2.fromPostId = fp2.id; if (fp2.grade && !r2.allGrades) r2.grade = fp2.grade; saveSoon(); renderRows(); }
+      return;
+    }
     if (sgd) { setRowPost(rows[i], postById(sgd.getAttribute('data-id'))); if (rowComplete(rows[i])) rows[i].collapsed = true; saveSoon(); renderRows(); return; }
     var actEl = e.target.closest('[data-act]'); if (!actEl) return;
     var act = actEl.getAttribute('data-act');
@@ -4713,7 +4740,7 @@ function LT_renderLetter() {
     (sub.noSign && !(sub.copies || []).length ? '' :
     '<div class="card"><h2>অনুলিপি</h2><div class="meta"><label>শিরোনাম<input data-lm="copyHeading" value="' + esc(m.copyHeading) + '"></label>' +
     '<label>অনুলিপির স্মারকের শেষে<select data-lm="copySuf">' + [['d', '/১ (সংখ্যা), ডি-নথির মতো: .৪৫৬/১ (৭)'], ['n1', '(সংখ্যা)/১, যেমন -২৬৭২(১২)/১'], ['n', '(সংখ্যা), যেমন -২৬৭২(১২)'], ['none', 'কিছু না']].map(function (o) { return '<option value="' + o[0] + '"' + (m.copySuf === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
-    '<p class="muted" style="margin:4px 0">প্রতি লাইনে একটি; নম্বর অ্যাপ নিজে দেবে। কর্মকর্তা, সদস্য, জেলা-উপজেলার নাম পত্রের ঘর থেকে নিজে বসে; নিজে বদলালে আর নিজে বদলাবে না ("শুরুর তালিকায় ফেরান" চাপলে আবার নিজে বসবে)।</p>' +
+    '' +
     '<textarea data-lm="copies" id="ltCopies" rows="8">' + esc(LT_copiesShown(sub)) + '</textarea>' +
     '<div class="btns"><button class="small primary" id="ltPickCopies">+ তালিকা থেকে যুক্ত করুন</button><button class="small" id="ltSaveCopies">এই তালিকা এই ধরনের জন্য রাখুন (পরের বারও আসবে)</button><button class="small" id="ltResetCopies">শুরুর তালিকায় ফেরান</button></div>' +
     '<div class="meta" style="margin-top:8px"><label>"সদয় অবগতির জন্য" অংশের শিরোনাম<input data-lm="infoHeading" value="' + esc(m.infoHeading) + '"></label></div>' +
@@ -4722,7 +4749,7 @@ function LT_renderLetter() {
     '<label class="wide"><span>অনুলিপির নিচের স্বাক্ষর (প্রতি লাইনে একটি; ফাঁকা রাখলে বসবে না)</span><textarea data-lm="sign2" rows="3">' + esc(m.sign2) + '</textarea></label></div></div>') +
     '<div class="card"><h2>নথির নোট</h2><div class="lt-opts"><b>নোটাংশ তৈরি হবে?</b> <label class="inline"><input type="radio" name="lnote" data-lnote="1"' + (m.noteMode !== 'none' ? ' checked' : '') + '> হ্যাঁ</label><label class="inline"><input type="radio" name="lnote" data-lnote="0"' + (m.noteMode === 'none' ? ' checked' : '') + '> না (শুধু পত্র)</label></div>' +
     (m.noteMode === 'none' ? '' : '<div class="meta"><label>নোট কোথায়<select data-lm="noteMode">' + [['same', 'একই Word ফাইলে, পত্রের পরের পাতায়'], ['sep', 'আলাদা Word ফাইলে']].map(function (o) { return '<option value="' + o[0] + '"' + (m.noteMode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>') +
-    (m.noteMode === 'none' ? '' : '<p class="muted" style="margin:4px 0">পত্রের ঘরগুলো পূরণ করে "নোটের খসড়া লিখে দিন" চাপুন; তারপর দরকারমতো বদলান। প্রথম লাইন "বিষয়ঃ" দিয়ে শুরু হলে বিষয় হিসেবে বসবে।</p>' +
+    (m.noteMode === 'none' ? '' : '' +
       '<div class="meta"><label>নোটের শেষ বাক্য<select data-lm="noteEnd">' + [['draft', 'সদয় বিবেচনা ও অনুমোদনের জন্য নথিতে পেশ'], ['dg', 'মহাপরিচালক মহোদয়ের সদয় অনুমোদনের জন্য নথিতে পেশ'], ['print', 'মুদ্রিত পত্র মহাপরিচালক মহোদয়ের সদয় স্বাক্ষরের জন্য নথি পেশ (ডি-নথি)'], ['dgappr', 'মহাপরিচালক মহোদয়ের সদয় অনুমোদনের জন্য নথি পেশ (ডি-নথি)'], ['dgdraft', 'মহাপরিচালক মহোদয়ের সদয় স্বাক্ষরের জন্য খসড়া পেশ'], ['sign', 'মুদ্রিত পত্র স্বাক্ষরের জন্য পেশ']].map(function (o) { return '<option value="' + o[0] + '"' + (m.noteEnd === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><label class="inline"><input type="checkbox" data-lmcb="noteNum"' + (m.noteNum ? ' checked' : '') + '> অনুচ্ছেদে ১।, ২। নম্বর দিন</label></div>' +
       '<div class="meta"><label>বিবেচ্য পত্রের নম্বর (ঐচ্ছিক; নোট শুরু হবে "বিবেচ্য পত্র: … সদয় দ্রষ্টব্য।" দিয়ে)<input data-lm="noteRef" value="' + esc(m.noteRef || '') + '" placeholder="যেমন: ডাক নম্বর বা পত্রের স্মারক"></label></div>' +
       '<button class="small" id="ltNoteMake">নোটের খসড়া লিখে দিন</button>' +
@@ -7213,12 +7240,12 @@ function X114_renderTr() {
       '<label><span>সেই আদেশের তারিখ</span><input type="date" data-x114m="cxDate" value="' + esc(m.cxDate || '') + '"></label>' +
       '<label class="wide"><span>বাতিলের কারণ (ঐচ্ছিক; তালিকা থেকে বাছুন বা লিখুন; ফাঁকা রাখলে কারণ ছাড়াই বসবে)</span><input data-x114m="cxReason" list="x128cxr" value="' + esc(m.cxReason || '') + '"><datalist id="x128cxr"><option value="প্রশাসনিক কারণে"><option value="জনস্বার্থে"><option value="সংশ্লিষ্ট কর্মকর্তার আবেদনের প্রেক্ষিতে"><option value="সংশ্লিষ্ট কর্মকর্তাগণের আবেদনের প্রেক্ষিতে"></datalist></label></div>' +
       '<div class="x114-yn"><span>"পূর্ববর্তী পদ ও কর্মস্থলেই বহাল থাকবেন" অনুচ্ছেদ রাখবেন?</span><span class="x114-ynb"><button type="button" class="choice small' + (m.cxKeep === false ? '' : ' on') + '" data-x114cx="k1">হ্যাঁ</button><button type="button" class="choice small' + (m.cxKeep === false ? ' on' : '') + '" data-x114cx="k0">না</button></span></div>' +
-      '<p class="muted" style="margin:6px 0 0">নিচের ছকে কর্মকর্তার নাম, বর্তমান পদ-কর্মস্থল ও <b>যে পদ-কর্মস্থলে বদলি হয়েছিল</b> সেটি বসান (বদলির মতোই)। একই আদেশ নয় এমন বদলি আলাদা আলাদা বাতিল-আদেশে করুন।</p>' : '') + '<datalist id="x129pfx"><option value="জনাব"><option value="জনাবা"><option value="ডাঃ"><option value="ডাঃ মোঃ"><option value="জনাব মোঃ"></datalist></div>';
+      '' : '') + '<datalist id="x129pfx"><option value="জনাব"><option value="জনাবা"><option value="ডাঃ"><option value="ডাঃ মোঃ"><option value="জনাব মোঃ"></datalist></div>';
   box.innerHTML = cxCard + (cxOn ? '' : '<div class="card"><h2>২ নম্বর অনুচ্ছেদ (যোগদান ও অবমুক্তি: বাক্য ও তারিখ)</h2>' +
     X114_yn('p2', '২ নম্বর অনুচ্ছেদ রাখবেন?', 'hidePara2') +
     (p2 ? X114_yn('j', '"যোগদানের শেষ তারিখ"-এর বাক্য রাখবেন?', 'hideJoin') + (m.hideJoin ? '' : '<div class="meta" style="margin:0 0 6px"><label><span>যোগদানের শেষ তারিখ</span><input type="date" data-x114m="joinBy" value="' + esc(m.joinBy || '') + '"></label></div>') +
       X114_yn('r', '"স্ট্যান্ড রিলিজ" (অবমুক্তি)-এর বাক্য রাখবেন?', 'hideRelease') + (m.hideRelease ? '' : '<div class="meta" style="margin:0 0 6px"><label><span>অবমুক্তির তারিখ (Stand Released)</span><input type="date" data-x114m="releaseFrom" value="' + esc(m.releaseFrom || '') + '"></label></div>') : '') +
-    '<p class="muted" style="margin:6px 0 0">"না" দিলে সেই বাক্য Word ও নমুনা থেকে বাদ যায়; ২ নম্বর পুরো বাদ দিলে পরের অনুচ্ছেদের নম্বর ২ হয়।</p></div>') +
+    '</div>') +
     '<div class="card"><h2>নোট (নোটাংশ)</h2><label class="inline"><input type="checkbox" data-x114note="1"' + (noteOn ? ' checked' : '') + '> খসড়া/জিও-র পরে নতুন পাতায় নোট রাখুন</label>' +
     (noteOn ? '<div class="meta" style="margin-top:8px"><label class="wide"><span>নোটের প্রথম অনুচ্ছেদ (ফাঁকা রাখলে নিজে থেকে বসবে; এর পরে কর্মকর্তার ছক ও শেষ লাইন)</span><textarea data-x114m="noteIntro" rows="2">' + esc(m.noteIntro || '') + '</textarea></label></div>' +
       '<div class="ns-list"><b>নোটে যাঁদের স্বাক্ষর (টিক দেওয়া জন; শেষজনের পদ অনুমোদনের লাইনে বসে)</b>' + S.map(function (p, i) {
@@ -7309,7 +7336,7 @@ document.addEventListener('change', function (e) {
     var sw = $('.search-wrap'), ab = $('#addBlank'), q = $('#officerSearch');
     if (sw) sw.style.display = '';
     if (q) q.placeholder = 'গ্রেডেশন নম্বর (যেমন ১৯২২) বা নাম লিখুন — মিললে Enter বা তালিকায় চাপলেই যোগ হবে; তালিকায় না থাকলে নাম লিখে Enter দিলে হাতে লেখা সারি হবে';
-    if (ab) { ab.style.display = 'none'; }
+    if (ab) { ab.style.display = ''; ab.textContent = '+ কর্মকর্তা যোগ করুন'; ab.classList.add('primary'); }
   };
 })();
 document.addEventListener('keydown', function (e) {
@@ -7329,7 +7356,6 @@ document.addEventListener('change', function (e) {
   var o = X114_offs().filter(function (x) { return gradKey(x.grad) === g; })[0]; if (!o) return;
   if (!String(r.name || '').trim()) r.name = o.name;
   if (!String(r.desig || '').trim()) r.desig = o.desig;
-  if (!String(r.office || '').trim()) r.office = o.office;
   if (!r.gradeManual) r.grade = TO_normGrade(o.grade) || r.grade;
   saveSoon(); renderRows(); toast('তালিকা থেকে বসল: ' + o.name);
 });
@@ -7983,7 +8009,7 @@ function X114_offHtml() {
   var head = '<div class="card"><div class="x114-row"><input data-x114oq="1" placeholder="দপ্তরের নাম, উপজেলা বা জেলা লিখে খুঁজুন" value="' + esc(S.oq || '') + '" autocomplete="off">' +
     '<select data-x114f="div">' + optionList(D.org.reduce(function (a, o) { if (o[2] && a.indexOf(o[2]) < 0) a.push(o[2]); return a; }, []).sort(function (a, b) { return a.localeCompare(b, 'bn'); }), S.div, '— সব বিভাগ —') + '</select>' +
     '<select data-x114f="dist">' + optionList(D.org.reduce(function (a, o) { if (o[3] && (!S.div || o[2] === S.div) && a.indexOf(o[3]) < 0) a.push(o[3]); return a; }, []).sort(function (a, b) { return a.localeCompare(b, 'bn'); }), S.dist, '— সব জেলা —') + '</select></div>' +
-    '<p class="muted" style="margin:6px 0 0">উৎস: অধিদপ্তরের জাতীয় ডেটাসেটের অর্গানোগ্রাম (মোট দপ্তর ' + bn(org.length) + ', অনুমোদিত পদ ' + bn(org.reduce(function (a, o) { return a + X114_postSum(o); }, 0)) + ')। সংখ্যা মানে অনুমোদিত পদ; কর্মরত/শূন্য এখানে নেই।</p></div>';
+    '</div>';
   var flt = function (o) { return (!S.div || o[2] === S.div) && (!S.dist || o[3] === S.dist) && (!qk || bnKey(o[0] + ' ' + o[3] + ' ' + o[4]).indexOf(qk) >= 0 || X133_orgHit(o, S.oq)); };
   if (S.oi >= 0 && org[S.oi]) return head + X114_officeHtml(S.oi);
   if (S.gen < 0 && !qk) {
@@ -8023,7 +8049,7 @@ function X114_officeHtml(i) {
     X133_officeBlock(o) + '<h3>দপ্তরের মোবাইল নম্বর</h3><div class="x114-row">' + [0, 1].map(function (k) {
       var v = (X121P.officeMob[o[0]] || [])[k] || '';
       return '<label class="inline">মোবাইল ' + bn(k + 1) + ' <input data-x121om="' + i + '.' + k + '" value="' + esc(v) + '" placeholder="এখনো দেওয়া হয়নি" autocomplete="off" style="min-width:190px"></label>' + (v ? ' <span class="muted">' + esc(X121_mob(v)) + '</span>' : ''); }).join('') + '</div>' +
-    '<p class="muted" style="margin:6px 0 0">নম্বর এই ব্রাউজারে সংরক্ষিত থাকবে।</p>' + '</div>';
+    '' + '</div>';
 }
 
 /* কর্মকর্তা খুঁজুন: গ্রেডওয়ারি তালিকা, কলাম বাছাই, পুরো ছক বা বাছা কলাম নামানো */
@@ -8059,7 +8085,7 @@ function X114_findHtml() {
       return '<label class="inline"><input type="checkbox" data-x114c="' + c[0] + '"' + (C.indexOf(c[0]) >= 0 ? ' checked' : '') + '> ' + c[1] + '</label>'; }).join('') + '</div>' +
     '<div class="x114-row" style="margin-top:8px"><b>' + esc(X114_findTitle()) + ': ' + bn(rows.length) + ' জন</b><span style="flex:1"></span>' +
     '<button type="button" class="primary small" data-x114dl="findw">Word-এ নামান</button><button type="button" class="small" data-x114dl="findc">Excel (CSV)</button></div>' +
-    '<p class="muted" style="margin:6px 0 0">পর্দায় তারিখ পূর্ণ রূপে, নামানো ফাইলে সংক্ষেপে (দিন/মাস/বছর)। ব্যাচ গ্রেডেশনের পরিসর থেকে বসেছে। নামানো ফাইলে এখনকার খোঁজ ও বাছা কলামগুলোই থাকবে। ৯ম গ্রেডে যাঁদের গ্রেডেশন নম্বর নেই, তাঁদের ব্যাচ দেখানো হয়েছে।</p></div>' +
+    '</div>' +
     '<div class="card x114-tbl"><table class="list"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
     rows.slice(0, S.limit).map(function (o) { return '<tr>' + cols.map(function (c) { return '<td>' + (c[0] === 'mob' ? X133_personal(o.mob) : c[0] === 'email' ? X133_emails(o.email) : esc(X114_val(o, c[0]))) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
     (rows.length > S.limit ? '<button type="button" class="small" data-x114more="1" style="margin-top:8px">আরও দেখান (' + bn(rows.length - S.limit) + ' জন বাকি)</button>' : '') + '</div>';
@@ -8160,9 +8186,9 @@ function X132_html() {
     '<div class="x114-row" style="margin-top:8px">' +
     (S.mode === 'area' && !S.dist ? '<b>ভাগ করুন:</b><button type="button" class="choice small' + (S.lvl === 'div' ? ' on' : '') + '" data-x132l="div">বিভাগ ধরে</button><button type="button" class="choice small' + (S.lvl === 'dist' ? ' on' : '') + '" data-x132l="dist">জেলা ধরে</button>' : '') +
     '<label class="inline"><input type="checkbox" data-x132c="field"' + (S.field ? ' checked' : '') + '> শুধু মাঠ পর্যায়ের দপ্তর (বিভাগ, জেলা, উপজেলা, মেট্রো, কৃত্রিম প্রজনন, ভেটেরিনারি হাসপাতাল)</label></div>' +
-    '<p class="muted" style="margin:6px 0 0">' + esc(X132_scopeText()) + ' — মোট ' + bn(R.tot) + 'টি পদ, ' + bn(R.kinds) + ' সারি। কর্মরত/শূন্য দেখানো হয়নি, শুধু অনুমোদিত পদ। সদর দপ্তর ও কেন্দ্রীয় প্রতিষ্ঠানের পদ ঢাকায় (বা নিজ অবস্থানের জেলায়) ধরা হয়েছে।</p>' +
+    '<p class="muted" style="margin:6px 0 0">' + esc(X132_scopeText()) + ' — মোট ' + bn(R.tot) + 'টি পদ, ' + bn(R.kinds) + ' সারি।</p>' +
     '<div class="x114-row" style="margin-top:8px"><button type="button" class="primary small" data-x132dl="w">Word-এ নামান</button><button type="button" class="small" data-x132dl="x">Excel (.xlsx)</button><button type="button" class="small" data-x132dl="c">CSV</button>' +
-    '<span class="muted">উৎস: অধিদপ্তরের জনবল-ডেটাসেট, সংস্করণ ' + bn(X132_D.v) + '; বাতিল দপ্তর বাদ।</span></div></div>';
+    '</div></div>';
   if (!R.groups.length) return h + '<div class="card"><p class="muted">এই বাছাইয়ে কোনো পদ নেই।</p></div>';
   return h + R.groups.map(function (g) {
     var gm = S.mode === 'grade';
@@ -8317,7 +8343,7 @@ function X133_html() {
   var h = '<div class="card"><div class="x114-row"><input data-x133q="1" placeholder="মোবাইল নম্বর, ইমেইল, পদ বা দপ্তরের নাম লিখে খুঁজুন" value="' + esc(S.q) + '" autocomplete="off" style="min-width:300px;flex:1">' +
     '<select data-x133f="div">' + optionList(divs, S.div, '— সব বিভাগ —') + '</select><select data-x133f="dist">' + optionList(dists, S.dist, '— সব জেলা —') + '</select></div>' +
     '<div class="x114-row" style="margin-top:8px"><b>' + bn(G.length) + 'টি দপ্তর, ' + bn(rows.length) + 'টি নম্বর/ইমেইল-সারি</b><span style="flex:1"></span><button type="button" class="primary small" data-x133dl="w">Word-এ নামান</button><button type="button" class="small" data-x133dl="c">Excel (CSV)</button></div>' +
-    '<p class="muted" style="margin:6px 0 0">শুধু দপ্তরের দাপ্তরিক (পদভিত্তিক) নম্বর ও ইমেইল; ব্যক্তিগত নম্বর এখানে নেই। নম্বর ০১৩… বা ১৩… যেভাবে ইচ্ছা, বাংলা বা ইংরেজি অঙ্কে, হাইফেন সহ বা ছাড়া লিখে খুঁজুন। "কল" ও "মেইল" ফোন/কম্পিউটারের নিজস্ব অ্যাপ খোলে; না খুললে পাশে লেখা নম্বর/ইমেইল কপি করুন। উৎস: জনবল-ডেটাসেটের ContactsData।</p></div>';
+    '</div>';
   if (!rows.length) return h + '<div class="card"><p class="muted">কিছু পাওয়া যায়নি।</p></div>';
   return h + '<div class="card x114-tbl"><table class="list"><thead><tr><th>ক্রম</th><th>পদ</th><th>মোবাইল</th><th>ইমেইল</th></tr></thead><tbody>' + G.slice(0, S.limit).map(function (g, k) {
     var c = g.c, nm = g.ap >= 0 ? '<button type="button" class="linkish" data-x133oi="' + g.ap + '">' + esc(c[0]) + '</button>' : esc(c[0]);
@@ -8480,7 +8506,7 @@ function X114_repHtml(part) {
     '<label><span>স্বাক্ষরকারীর নাম</span>' + X114_inp('q.signName', Q.signName) + '</label><label><span>পদবি</span>' + X114_inp('q.signDesig', Q.signDesig) + '</label></div>' +
     '<h3>রাজস্ব খাত: নিয়োগকৃত জনবল (৩)</h3><div class="x114-k2">' + ['৯ম ও তদুর্ধ্ব গ্রেড', '১০ম গ্রেড', '১১তম-১৬তম গ্রেড', '১৭-২০তম গ্রেড'].map(function (h, i) { return '<label><span>' + h + '</span>' + X114_inp('q.appt.' + i, Q.appt[i], '-') + '</label>'; }).join('') +
     '<label><span>মোট</span>' + X114_inp('q.apptTot', Q.apptTot, '-') + '</label><label class="wide"><span>শূন্য পদ, ৯ম ও তদুর্ধ্ব (লিখলে সংখ্যার বদলে এটি বসবে; যেমন: ক্যাডার ৪৮৮ নন-ক্যাডার-১২৯)</span>' + X114_inp('q.vac9', Q.vac9) + '</label></div>' +
-    '<p class="muted">অনুমোদিত, কর্মরত ও শূন্য পদের সংখ্যা ওপরের মাসিক ছক থেকে নিজে বসে (৯ম ও তদুর্ধ্ব = ক্যাডার + ১ম শ্রেণি নন-ক্যাডার)।</p>' +
+    '' +
     '<h3>আউটসোর্সিং ও কনসালটেন্ট খাত</h3><div class="x114-k2">' + ['অনুমোদিত পদ', 'মোট কর্মরত', 'নিয়োগকৃত', 'শূন্য পদ'].map(function (h, i) { return '<label><span>' + h + '</span>' + X114_inp('q.outs.' + i, Q.outs[i]) + '</label>'; }).join('') + '</div>' +
     '<div class="btns" style="margin-top:10px"><button type="button" class="primary" data-x114rep="q">ত্রৈমাসিক প্রতিবেদন Word-এ নামান</button></div></div>';
   return part === 'q' ? _qtr : _mon;
@@ -8643,7 +8669,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { windo
 </script>
 
 <style>
-.rt-box{margin:8px 0;border:1px solid #c9d6ea;border-radius:10px;padding:6px 10px;background:#f7faff}
+.rt-box{display:none !important;margin:8px 0;border:1px solid #c9d6ea;border-radius:10px;padding:6px 10px;background:#f7faff}
 .rt-box summary{cursor:pointer;padding:4px 0}
 .rt-wrap{overflow-x:auto;margin-top:6px}
 .rt-tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
@@ -8661,7 +8687,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { windo
 var RT_COLS = [['pfx', 'নামের আগে', 'i'], ['name', 'নাম', 'i'], ['desig', 'বর্তমান পদবি', 'i'], ['extraTop', 'পদবির নিচে লাইন', 't'], ['office', 'বর্তমান কর্মস্থল', 't'], ['extraBottom', 'কর্মস্থলের নিচে লাইন', 't'], ['newOffice', 'নতুন কর্মস্থল', 't'], ['newDesig', 'নতুন পদবি', 'i']];
 function renderRowTable() {
   var box = document.getElementById('rowTable'); if (!box || !DB || !DB.draft) return;
-  if (!DB.draft.rows || !DB.draft.rows.length) { DB.draft.rows = []; addRowFrom(null); var br = DB.draft.rows[DB.draft.rows.length - 1]; if (br) br.collapsed = true; }   /* ১.৩.১: প্রথমে একটি ফাঁকা সারি */
+  if (!DB.draft.rows || !DB.draft.rows.length) { DB.draft.rows = []; addRowFrom(null); var br = DB.draft.rows[DB.draft.rows.length - 1]; if (br) br.collapsed = false; }   /* ১.৩.১: প্রথমে একটি ফাঁকা সারি */
   var rows = DB.draft.rows || [];
   box.innerHTML = '<div class="rt-wrap"><table class="rt-tbl"><thead><tr><th class="rt-sl">ক্রম</th><th class="rt-gr">গ্রেড</th>' +
     RT_COLS.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<th class="rt-x"></th></tr></thead><tbody>' +
