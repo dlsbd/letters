@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.4.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.4.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -663,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.০</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.১</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.০ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.১ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2098,7 +2098,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.4.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.4.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -4737,7 +4737,7 @@ function LT_renderLetter() {
       m.noteSigners.map(function (p, i) { return String(p.name || '').trim() ? '<label class="inline"><input type="checkbox" data-nsafter="' + i + '"' + (LT_nsAfter(p) ? ' checked' : '') + '> ' + esc(LT_nsShort(p.name)) + '</label>' : ''; }).join('') + '</div></div></div>' +
       '<button class="small" id="ltNoteSignSave">এই স্বাক্ষরের তালিকা সব নোটে রাখুন</button>') + '</div>' +
     '<div class="actions"><button id="ltPreview">চিঠিটা দেখুন</button><button class="primary" id="ltWord">ওয়ার্ড ফাইল ডাউনলোড করুন</button><button class="danger" id="ltClear">এই পত্রের লেখা মুছে নতুন করে শুরু</button></div>' +
-    (sub.docs ? X136_docsBar() : LT_partsBar(m.noteMode !== 'none')) +
+    (sub.docs ? X136_docsBar(sub) : LT_partsBar(m.noteMode !== 'none')) +
     '</div><div class="lt-gutter" title="টেনে ফরম ও নমুনার মাপ বদলান"></div><aside class="lt-live"><div class="lt-live-head"><b>সরাসরি দৃশ্য</b>' + '<span class="lv-zoom"><button type="button" data-live-zoom="-">−</button><span class="lv-zv"></span><button type="button" data-live-zoom="+">+</button><button type="button" data-live-zoom="fit" title="পাশের মাপে">মাপমতো</button></span>' +
     '<span class="lv-parts" id="ltLiveParts"></span><label class="inline"><input type="checkbox" id="ltLiveOn"' + (DB.settings.livePreview === false ? '' : ' checked') + '> চালু</label></div><div class="lt-live-body" id="ltLive"></div></aside></div>';
   Array.prototype.forEach.call(pane.querySelectorAll('textarea.grow, .cards-ed textarea'), LT_grow);
@@ -5493,7 +5493,7 @@ function LT_init() {
       var od = isoToDate(m.date) || new Date(), now = new Date();
       var name = safeName(LT_fileKey(sub, LT_bv(v), L)) + '_' + bn(TO_pad2(od.getDate()) + '-' + TO_pad2(od.getMonth() + 1) + '-' + od.getFullYear()) + '_' + bn(TO_pad2(now.getHours()) + TO_pad2(now.getMinutes())) + '.docx';
       var orders = PO.orders, lets = PO.letters;
-      var files = sub.docs ? X136_files(PO, name) : !N ? [{ orders: lets, name: name }] : !lets.length ? [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }] : m.noteMode === 'same' ? [{ orders: orders, name: name.replace(/\.docx$/, '_নোটসহ.docx') }] :
+      var files = sub.docs ? X136_files(sub, PO, name) : !N ? [{ orders: lets, name: name }] : !lets.length ? [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }] : m.noteMode === 'same' ? [{ orders: orders, name: name.replace(/\.docx$/, '_নোটসহ.docx') }] :
         [{ orders: [N], name: name.replace(/\.docx$/, '_নোট.docx') }, { orders: lets, name: name }];
       var dmsg = 'Word ফাইল তৈরি হয়েছে: ' + sub.name + ' (' + PO.label + ')';
       if (el.id === 'ltPreview') LT_previewThenDownload(orders, files, dmsg);
@@ -7798,35 +7798,37 @@ function X136_buildSheets(v, kind) {
   return { title: '', noHead: true, noSign: true, blocks: b };
 }
 var X136_DOCS = [{ k: 'form', name: 'বোর্ড গঠন (সদস্যসহ আদেশ)' }, { k: 'sched', name: 'পরীক্ষার্থীদের কার্যসূচি (পত্র)' }, { k: 'attm', name: 'বোর্ড সদস্যদের উপস্থিতি শিট' }, { k: 'attc', name: 'পরীক্ষার্থীদের হাজিরা খাতা' }];
-function X136_sel() { var o = DB.settings.vizSel; if (!o || typeof o !== 'object') o = DB.settings.vizSel = { form: true, sched: true, attm: true, attc: true }; return o; }
-function X136_docsBar() {
-  var sel = X136_sel();
-  return '<div class="parts-bar"><b>যা দেখাবে ও Word-এ নামবে:</b>' + X136_DOCS.map(function (d, i) {
+function X136_dsel(sub) { var o = DB.settings.docSel; if (!o || typeof o !== 'object') o = DB.settings.docSel = {}; if (!o[sub.id]) o[sub.id] = {}; return o[sub.id]; }
+function X136_sepOn(sub) { var o = DB.settings.docSep; return o && o[sub.id] != null ? !!o[sub.id] : sub.docSepDef !== false; }
+function X136_docsBar(sub) {
+  var sel = X136_dsel(sub);
+  return '<div class="parts-bar"><b>যা দেখাবে ও Word-এ নামবে:</b>' + sub.docs.map(function (d, i) {
     return '<label class="inline"><input type="checkbox" data-vdoc="' + d.k + '"' + (sel[d.k] !== false ? ' checked' : '') + '> ' + bn(i + 1) + '. ' + d.name + '</label>';
-  }).join('') + '<label class="inline"><input type="checkbox" data-vdoc="_sep"' + (DB.settings.vizSep !== false ? ' checked' : '') + '> প্রতিটি আলাদা ফাইলে নামবে</label></div>';
+  }).join('') + '<label class="inline"><input type="checkbox" data-vdoc="_sep"' + (X136_sepOn(sub) ? ' checked' : '') + '> প্রতিটি আলাদা ফাইলে নামবে</label></div>';
 }
-function X136_docLetter(k) {
-  X136_mode = k;
-  try { var L = LT_buildLetter('mt-viva'); } finally { X136_mode = 'form'; }
-  var d = X136_DOCS.filter(function (x) { return x.k === k; })[0]; L.docName = d.name; L.docKey = k; return L;
+function X136_docLetter(subId, k) {
+  var sub = LT_findSub(subId).sub; X136_mode = k;
+  try { var L = LT_buildLetter(subId); } finally { X136_mode = 'form'; }
+  var d = sub.docs.filter(function (x) { return x.k === k; })[0]; L.docName = d.name; L.docKey = k; return L;
 }
 function X136_partOrders(subId) {
-  var sel = X136_sel(), lets = [], names = [];
-  X136_DOCS.forEach(function (d, i) { if (sel[d.k] === false) return; var L = X136_docLetter(d.k); L.tagText = bn(i + 1) + '. ' + d.name; lets.push(L); names.push(d.name); });
+  var sub = LT_findSub(subId).sub, sel = X136_dsel(sub), lets = [], names = [];
+  sub.docs.forEach(function (d, i) { if (sel[d.k] === false) return; var L = X136_docLetter(subId, d.k); L.tagText = bn(i + 1) + '. ' + d.name; lets.push(L); names.push(d.name); });
   return { letters: lets, note: null, orders: lets, label: names.join(', ') };
 }
-function X136_files(PO, name) {
-  if (DB.settings.vizSep === false) return [{ orders: PO.letters, name: name }];
+function X136_files(sub, PO, name) {
+  if (!X136_sepOn(sub)) return [{ orders: PO.letters, name: name }];
   return PO.letters.map(function (L, i) { return { orders: [L], name: name.replace(/\.docx$/, '') + '_' + (i + 1) + '_' + safeName(L.docName) + '.docx' }; });
 }
 document.addEventListener('change', function (e) {
   var el = e.target, k = el && el.getAttribute && el.getAttribute('data-vdoc'); if (!k) return;
-  if (k === '_sep') DB.settings.vizSep = el.checked; else X136_sel()[k] = el.checked;
+  var f = LT_findSub(LT_cur); if (!f) return;
+  if (k === '_sep') { var o = DB.settings.docSep; if (!o || typeof o !== 'object') o = DB.settings.docSep = {}; o[f.sub.id] = el.checked; } else X136_dsel(f.sub)[k] = el.checked;
   saveSoon(); LT_liveSoon(0);
 });
 var X136_VIVA = {
   id: 'mt-viva', name: 'মৌখিক পরীক্ষার বোর্ড (গঠন, কার্যসূচি, উপস্থিতি ও হাজিরা শিট)', sample: true, isNew: true, swa: true, copySuf: 'n',
-  signDesig: 'পরিচালক, সম্প্রসারণ', signExtra: '', signer136: true, docs: X136_DOCS,
+  signDesig: 'পরিচালক, সম্প্রসারণ', signExtra: '', signer136: true, docs: X136_DOCS, docSepDef: true,
   copyHeading: 'জ্ঞাতার্থে ও কার্যার্থে অনুলিপি প্রেরণ করা হলো (জ্যেষ্ঠতার ক্রমানুসারে নয়):-', copyHeadingBold: true, infoHeading: 'সদয় অবগতির জন্য অনুলিপি:', info: [],
   fields: X136_fields(), onField: X136_onField,
   copies: ['{বোর্ড সদস্যগণ}', X136_HISAB, LT_C.staffInfo, 'অফিস কপি।'],
@@ -7853,6 +7855,58 @@ var X136_VIVA = {
   if (!X114_type('viva')) LT_TYPES.push({ id: 'viva', name: 'মৌখিক পরীক্ষা (ভাইভা) বোর্ড', desc: 'বোর্ড একবার লিখলে গঠনের আদেশ, পরীক্ষার্থীদের কার্যসূচি, সদস্য উপস্থিতি ও হাজিরা খাতা', subs: [X136_VIVA] });
   if (typeof AU_LOOK !== 'undefined') AU_LOOK.viva = { i: '🎓', c: '#9333ea' };
   if (typeof LT_SAMPLE_MEMO !== 'undefined') LT_SAMPLE_MEMO['mt-viva'] = LT_SAMPLE_MEMO['mt-notice'];
+})();
+
+
+/* ১.৪.১: কার্যবিবরণী — পরিশিষ্ট ১ (উপস্থিতি) ও আলোচনা/সিদ্ধান্তের ছক */
+var X141_DOCS = [{ k: 'rec', name: 'কার্যবিবরণী' }, { k: 'att', name: 'পরিশিষ্ট ১: উপস্থিতি' }];
+function X141_tblField(k, ck, label, hdef) {
+  return [
+    { k: ck, label: label + ': ছকের কলামের শিরোনাম (কমা দিয়ে আলাদা, সর্বোচ্চ ৬টি; "ক্রমিক নং" নিজে বসবে)', t: 'text', def: hdef, showIf: function (v) { return (v.tbl || []).indexOf(k) >= 0; } },
+    { k: k === 'talk' ? 'trT' : 'trD', label: label + ': ছকের সারি (শিরোনামের সংখ্যা অনুযায়ী প্রথম ঘরগুলো কাজে লাগবে; "সারি যোগ" দিয়ে সারি বাড়ান)', t: 'rows', showIf: function (v) { return (v.tbl || []).indexOf(k) >= 0; },
+      cols: [1, 2, 3, 4, 5, 6].map(function (n) { return { h: 'ঘর ' + TO_bnDigits(String(n)) }; }), def: [['', '', '', '', '', ''], ['', '', '', '', '', '']] }];
+}
+function X141_tblBlock(v, k) {
+  if ((v.tbl || []).indexOf(k) < 0) return null;
+  var hs = String(v[k === 'talk' ? 'tcT' : 'tcD'] || '').split(/\s*[,،]\s*/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 6);
+  if (!hs.length) return null;
+  var rows = LT_rowsFilled(v[k === 'talk' ? 'trT' : 'trD']).map(function (r) { return [''].concat(hs.map(function (h, i) { return r[i] || ''; })); });
+  if (!rows.length) rows = [[''].concat(hs.map(function () { return ''; })), [''].concat(hs.map(function () { return ''; }))];
+  return { t: 'table', cols: [{ h: 'ক্রমিক নং', serial: true, w: 1, c: true }].concat(hs.map(function (h) { return { h: h, w: 3 }; })), rows: rows, ind: 540 };
+}
+function X141_isChair(r) { return /সভাপতি|আহ্বায়ক/.test(String(r[3] || '')); }
+function X141_buildAtt(v) {
+  var CWd = v.chairWord === 'আহ্বায়ক' ? 'আহ্বায়ক' : 'সভাপতি', bnn = function (n) { return TO_bnDigits(String(n)); };
+  var rows = LT_rowsFilled(v.people).filter(function (r) { return (String(r[0] || '').trim() || String(r[1] || '').trim()) && !X141_isChair(r); });
+  var tr = rows.map(function (r) { var id = [String(r[1] || '').trim(), String(r[2] || '').replace(/[।.]\s*$/, '').trim()].filter(Boolean).join(', '); var role = String(r[3] || '').trim(); return ['', String(r[0] || '').trim(), id + (role && !/^সদস্য$/.test(role) ? ' (' + role + ')' : ''), '', '', '']; });
+  var nb = parseInt(toAsciiDigits(String(v.attBlank || '')), 10); if (isNaN(nb)) nb = 5;
+  for (var i = 0; i < Math.min(30, nb); i++) tr.push(['', '', '', '', '', '']);
+  var dt = (v.date ? LT_d(v.date) + ' খ্রিস্টাব্দ, ' + LT_wd(v.date) : '............') + (String(v.time || '').trim() ? ' ' + v.time.trim().replace(/\s*ঘটিকা\s*$/, '') + ' ঘটিকা' : '');
+  var kv = [['কমিটি/সভা', String(v.committee || '').trim().replace(/[।.]\s*$/, '') || '............'], ['তারিখ ও সময়', dt], ['সভার স্থান', LT_v(v.place)]];
+  return { noHead: true, headLines: v.head !== 'কিছু নেই', title: 'পরিশিষ্ট ১: উপস্থিতি', noSign: true,
+    blocks: [{ t: 'kv', colon: true, kb: false, grid: [2600, 7323], items: kv },
+      { t: 'table', cols: [{ h: 'ক্রমিক নং', serial: true, w: 1, c: true }, { h: 'নাম', w: 3 }, { h: 'পদবি ও পরিচয়', w: 3.6 }, { h: 'মোবাইল নম্বর', w: 2.2, c: true }, { h: 'ইমেইল', w: 2.6 }, { h: 'স্বাক্ষর', w: 2.2 }], rows: tr, sz: 19 }] };
+}
+(function () {
+  var sub = X114_sub('mt-record'); if (!sub || sub._x141) return; sub._x141 = 1;
+  var ix = sub.fields.findIndex(function (f) { return f.k === 'people'; });
+  var add = [{ k: 'attBlank', label: 'পরিশিষ্ট ১ (উপস্থিতি): নিচে আরও কতটি ফাঁকা সারি (সভাপতি/আহ্বায়কের নাম এতে আসে না; বাকি সদস্যের নাম নিজে আসে)', t: 'text', def: '৫' },
+    { k: 'tbl', label: 'ছক (টিক দিলে সংশ্লিষ্ট অংশের নিচে ছক বসবে; ছকের ঘর নিচে আসবে)', t: 'ticks', opts: [{ k: 'talk', label: '৩.০ আলোচনায় ছক থাকবে' }, { k: 'decide', label: '৪.০ সিদ্ধান্তে ছক থাকবে' }], def: [] }]
+    .concat(X141_tblField('talk', 'tcT', '৩.০ আলোচনা', 'বিষয়, আলোচনার সারাংশ')).concat(X141_tblField('decide', 'tcD', '৪.০ সিদ্ধান্ত', 'সিদ্ধান্ত, দায়িত্বপ্রাপ্ত, সময়সীমা'));
+  Array.prototype.splice.apply(sub.fields, [ix, 0].concat(add));
+  sub.docs = X141_DOCS; sub.docSepDef = false;
+  var orig = sub.build;
+  sub.build = function (v) {
+    if (X136_mode === 'att') return X141_buildAtt(v);
+    var out = orig.call(this, v), bl = out.blocks, k, hit;
+    ['decide', 'talk'].forEach(function (kk) {
+      var tb = X141_tblBlock(v, kk); if (!tb) return;
+      var at = bl.findIndex(function (b) { return b.t === 'list' && String(b.heading || '').indexOf(kk === 'talk' ? '৩.০' : '৪.০') === 0; });
+      if (at >= 0) bl.splice(at + 1, 0, tb);
+    });
+    var kvb = bl[0]; if (kvb && kvb.items) kvb.items.forEach(function (it) { if (it[0] === 'উপস্থিতির তালিকা') it[1] = 'পরিশিষ্ট ১'; });
+    return out;
+  };
 })();
 
 /* ---------- নিজস্ব Word ফাইল (ছক; পাতা খাড়া বা আড়াআড়ি) ---------- */
