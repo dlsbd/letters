@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.4.7 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.4.8 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -629,9 +629,6 @@ input[type=date][readonly] { cursor:pointer; background:var(--inbg, #fff); }
 .x147-i { display:flex; gap:8px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--line, #d5dde5); padding:7px 0; }
 .x147-h + .x147-i { margin-top:8px; } .x147-t { flex:1; min-width:190px; overflow-wrap:anywhere; } .x147-t small { display:block; }
 .x147-i.on .x147-t b { color:var(--acc); }
-.x146-c { white-space:nowrap; } .x146-bad { color:#b45309; font-size:.85em; }
-.x146-ed { display:inline-flex; gap:4px; align-items:center; white-space:nowrap; } .x146-ed input { width:150px; }
-button.x146-e { padding:0 6px; min-height:0; line-height:1.5; }
 #x114Org table.list { width:100%; border-collapse:collapse; }
 #x114Org table.list th, #x114Org table.list td { border:1px solid rgba(100,116,139,.4); padding:5px 8px; text-align:left; vertical-align:top; }
 .x114-ul { columns:2; margin:6px 0; }
@@ -670,7 +667,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.৭</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৪.৮</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -884,7 +881,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.৭ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS · সংস্করণ ১.৪.৮ · নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2155,7 +2152,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.4.7';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.4.8';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -8300,10 +8297,9 @@ function X114_cols() {
 }
 /* ---------- ১.৪.৬: অবসর ও পিআরএল ----------
    সরকারি চাকরি আইন, ২০১৮, ধারা ৪৩(১)(ক): ৫৯ বছর পূর্ণ হলে অবসর। ৫৯তম জন্মদিনের আগের দিন ৫৯ পূর্ণ, জন্মদিন থেকে এক বছর পিআরএল।
-   জন্ম তারিখ না থাকলে বা সন্দেহজনক হলে তারিখ বসে না। হাতে দেওয়া পিআরএল শুরুর তারিখ DB.settings.prlFix-এ থাকে। */
-var X146_med = null, X146_ed = '';
+   জন্ম তারিখ না থাকলে বা সন্দেহজনক হলে তারিখ বসে না। ১.৪.৮: হাতে বদলানোর সুযোগ নেই; সঠিক জন্ম তারিখ বসালে তারিখ নিজে আসে। */
+var X146_med = null;
 function X146_iso(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10); }
-function X146_key(o) { return o.grad ? 'g' + gradKey(o.grad) : 'n' + [o.k, o.batch, o.serial].join('|'); }
 /** জন্ম তারিখ সন্দেহজনক কি না: যোগদানের সময় ১৮-র কম, বা ব্যাচের মাঝামাঝি জন্মসালের চেয়ে ১০ বছর বা বেশি পরে */
 function X146_bad(o) {
   var y = +o.dob.slice(0, 4), j = /^(\d{4})(-\d{2}-\d{2})$/.exec(o.join || '');
@@ -8315,43 +8311,15 @@ function X146_bad(o) {
   }
   return !!(o.batch && X146_med[o.batch] && y - X146_med[o.batch] >= 10);
 }
-/** { ret, prl, prle, fix, bad }; তারিখ না থাকলে ret/prl/prle ফাঁকা */
+/** { ret, prl, prle }; তারিখ না থাকলে ret/prl/prle ফাঁকা */
 function X146_calc(o) {
-  var r = { ret: '', prl: '', prle: '', fix: false, bad: false }, m, p = (DB.settings.prlFix || {})[X146_key(o)];
-  if (p) r.fix = true;
-  else if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(o.dob || ''))) {
-    if (X146_bad(o)) { r.bad = true; return r; }
-    p = X146_iso(+m[1] + 59, +m[2], +m[3]);
-  } else return r;
+  var r = { ret: '', prl: '', prle: '' }, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(o.dob || ''), p;
+  if (!m || X146_bad(o)) return r;
+  p = X146_iso(+m[1] + 59, +m[2], +m[3]);
   m = p.split('-').map(Number);
   r.prl = p; r.ret = X146_iso(m[0], m[1], m[2] - 1); r.prle = X146_iso(m[0] + 1, m[1], m[2] - 1);
   return r;
 }
-function X146_cell(o, k) {
-  var r = X146_calc(o), key = X146_key(o);
-  if (k !== 'prl') return esc(X121_date(r[k], true));
-  if (X146_ed === key) return '<span class="x146-ed"><input type="date" data-x146d="1" value="' + r.prl + '"><button type="button" class="primary small" data-x146s="1">ঠিক আছে</button>' +
-    (r.fix ? '<button type="button" class="small" data-x146r="1">নিজে হিসাব</button>' : '') + '<button type="button" class="small" data-x146x="1" title="বাতিল">✕</button></span>';
-  return '<span class="x146-c">' + esc(X121_date(r.prl, true)) + (r.fix ? ' <span class="muted">(হাতে)</span>' : r.bad ? '<span class="x146-bad">জন্ম তারিখ যাচাই করুন</span>' : '') +
-    ' <button type="button" class="small x146-e" data-x146e="' + esc(key) + '" title="পিআরএল শুরুর তারিখ বদলান" aria-label="পিআরএল শুরুর তারিখ বদলান">✎</button></span>';
-}
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('#x114Org [data-x146e],#x114Org [data-x146s],#x114Org [data-x146r],#x114Org [data-x146x]'); if (!b) return;
-  if (b.hasAttribute('data-x146e')) X146_ed = b.getAttribute('data-x146e');
-  else {
-    var F = DB.settings.prlFix || (DB.settings.prlFix = {});
-    if (b.hasAttribute('data-x146s')) {
-      var v = b.parentNode.querySelector('[data-x146d]').value;
-      if (!/^(19|20)\d{2}-\d{2}-\d{2}$/.test(v)) { toast('পিআরএল শুরুর তারিখ দিন', true); return; }
-      F[X146_ed] = v; saveSoon();
-    } else if (b.hasAttribute('data-x146r')) { delete F[X146_ed]; saveSoon(); }
-    X146_ed = '';
-  }
-  var w = document.querySelector('#x114Org .card.x114-tbl'), sx = w ? w.scrollLeft : 0, sy = window.scrollY;
-  X114_renderOrg();
-  w = document.querySelector('#x114Org .card.x114-tbl'); if (w) w.scrollLeft = sx; window.scrollTo(0, sy);
-  var d = document.querySelector('#x114Org [data-x146d]'); if (d) d.focus({ preventScroll: true });
-});
 function X114_val(o, k, short) { return k === 'ret' || k === 'prl' || k === 'prle' ? X121_date(X146_calc(o)[k], short) : k === 'join' || k === 'dob' ? X121_date(o[k], short) : k === 'mob' ? X121_mob(o.mob) : k === 'serial' ? o.serial : k === 'grade' ? o.grade + ' গ্রেড' : k === 'grad' ? o.grad : k === 'batch' ? (o.batch ? TO_bnDigits(o.batch) : '') : o[k] || ''; }
 function X114_findTitle() { var g = X114S.grade; if (X114S.batch) return TO_bnDigits(X114S.batch) + 'তম বিসিএস (পশুসম্পদ) ব্যাচের কর্মকর্তার তালিকা'; return (g ? g + ' গ্রেডের' : 'বিসিএস (পশুসম্পদ) ক্যাডারের সকল') + ' কর্মকর্তার তালিকা'; }
 function X114_findHtml() {
@@ -8367,7 +8335,7 @@ function X114_findHtml() {
     '<button type="button" class="primary small" data-x114dl="findw">Word-এ নামান</button><button type="button" class="small" data-x114dl="findc">Excel (CSV)</button></div>' +
     '</div>' +
     '<div class="card x114-tbl"><table class="list"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
-    rows.slice(0, S.limit).map(function (o) { return '<tr>' + cols.map(function (c) { return '<td>' + (c[0] === 'mob' ? X133_personal(o.mob) : c[0] === 'email' ? X133_emails(o.email) : /^(ret|prle?)$/.test(c[0]) ? X146_cell(o, c[0]) : esc(X114_val(o, c[0]))) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
+    rows.slice(0, S.limit).map(function (o) { return '<tr>' + cols.map(function (c) { return '<td>' + (c[0] === 'mob' ? X133_personal(o.mob) : c[0] === 'email' ? X133_emails(o.email) : /^(ret|prle?)$/.test(c[0]) ? esc(X114_val(o, c[0], true)) : esc(X114_val(o, c[0]))) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
     (rows.length > S.limit ? '<button type="button" class="small" data-x114more="1" style="margin-top:8px">আরও দেখান (' + bn(rows.length - S.limit) + ' জন বাকি)</button>' : '') + '</div>';
 }
 function X114_download(kind) {
