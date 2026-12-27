@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.6.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.6.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -2236,7 +2236,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.6.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.6.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -10187,10 +10187,20 @@ function X155_grpFields(P, label) {
   ];
 }
 var X155_SUB = {
-  id: 'bcs-extra', name: 'বিসিএস অতিরিক্ত পদ চাহিদা (ফরওয়ার্ডিং, যৌক্তিকতা ও ছক)', sample: 'mix', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, ঢাকা', isNew: true, copySuf: 'n1', docSepDef: false,
+  id: 'bcs-extra', name: 'বিসিএস অতিরিক্ত পদ চাহিদা (ফরওয়ার্ডিং, যৌক্তিকতা ও ছক)', sample: 'mix', noteEndDef: 'dgdraft', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, ঢাকা', isNew: true, copySuf: 'n1', docSepDef: false,
   desc: 'দুই ধরন: পদ বৃদ্ধির আবেদন বা নতুন চাহিদা। বিসিএসভিত্তিক সংখ্যা দিলে হিসাব নিজে হয়; ফরওয়ার্ডিং পত্র, যৌক্তিকতা এবং ক ও খ গ্রুপের দুটি ছক (আড়াআড়ি পাতায়) তৈরি হয়',
   docs: [{ k: 'fwd', name: 'ফরওয়ার্ডিং পত্র' }, { k: 'rat', name: 'যৌক্তিকতা' }, { k: 'tA', name: 'ক গ্রুপের ছক (আড়াআড়ি পাতা)' }, { k: 'tB', name: 'খ গ্রুপের ছক ও সর্বমোট (আড়াআড়ি পাতা)' }],
   onField: function (v, k) { return k === 'kind'; },
+  note: function (v, L, mm) {
+    var S = X155.mk(LT_draft(X155_SUB)), R = X155.all(S), T = X155.bn(S.target) + 'তম বিসিএস', paras = [];
+    if (!S.isNew) paras.push(T + ' (পশুসম্পদ) ক্যাডারে ইতোপূর্বে ক গ্রুপে ' + X155.tk(R.a.prop) + ' ও খ গ্রুপে ' + X155.tk(R.b.prop) + ' সহ মোট ' + X155.bn(R.a.prop + R.b.prop) + 'টি পদ ' + (S.adv ? 'বিজ্ঞাপিত' : 'প্রস্তাবিত') + ' হয়েছে।');
+    paras.push('বিভিন্ন বিসিএস এর নিয়োগ কার্যক্রমের হালনাগাদ তথ্য অনুযায়ী পদের অবস্থা নিম্নরূপ:');
+    paras.push(X155.groupPara(S, S.A, R.a, X155.NAME.A));
+    paras.push(X155.groupPara(S, S.B, R.b, X155.NAME.B));
+    paras.push(X155.sumPara(S, R));
+    paras.push('এ বিষয়ে মন্ত্রণালয়ে প্রেরণের জন্য খসড়া ফরওয়ার্ডিং পত্র, যৌক্তিকতা এবং ক ও খ গ্রুপের ছক (আলাদা আলাদা পাতায়) প্রস্তুত করা হয়েছে।');
+    return { subject: R.subject.replace(/\s*সংক্রান্ত।$/, '') + ' সংক্রান্ত।', paras: paras };
+  },
   migrate: function (d) {
     /* ১.৫.৫/১.৫.৬-এর পুরোনো ডিফল্ট পদতালিকা হুবহু থাকলে পূর্ণ তালিকায় বদলায়; নিজের হাতে বদলানো লেখা ছোঁয় না */
     [['postsA', X155_POSTS_A], ['postsB', X155_POSTS_B]].forEach(function (p) { if (typeof d[p[0]] === 'string' && X155_OLDPOSTS.indexOf(d[p[0]]) >= 0) d[p[0]] = p[1]; });
@@ -10236,6 +10246,18 @@ var X155_SUB = {
   /* ফর্মে নিজস্ব ঘর (সারসংক্ষেপ ইত্যাদি) */
   var _fh = LT_fieldHtml;
   LT_fieldHtml = function (f, v) { return f.t === 'x155' ? f.html(v) : _fh(f, v); };
+  var _po = X136_partOrders;
+  X136_partOrders = function (subId) {
+    var PO = _po(subId), sub = LT_findSub(subId).sub;
+    if (sub.id === 'bcs-extra') { var m = LT_common(sub); if (m.noteMode && m.noteMode !== 'none') { PO.note = LT_buildNote(subId); PO.orders = PO.letters.concat([PO.note]); PO.label += ', নোট'; } }
+    return PO;
+  };
+  var _xf = X136_files;
+  X136_files = function (sub, PO, name) {
+    var f = _xf(sub, PO, name);
+    if (sub.id === 'bcs-extra' && PO.note) { if (f.length === 1) f[0].orders = f[0].orders.concat([PO.note]); else f.push({ orders: [PO.note], name: name.replace(/\.docx$/, '') + '_নোট.docx' }); }
+    return f;
+  };
   var _mf = LT_memoFillAll;
   LT_memoFillAll = function () {
     var st = LT_store(), was = !st._memo12; _mf();
