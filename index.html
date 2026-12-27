@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.5.1 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.6.0 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -327,9 +327,16 @@ body.dragging { user-select:none; cursor:col-resize; }
 .lt-live-head { position:sticky; top:0; z-index:2; display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--hero); color:#fff; padding:8px 12px; border-radius:var(--r) var(--r) 0 0; }
 .lt-live-head .muted { color:#fff; opacity:.85; font-size:14px; }
 .lt-live-head label.inline { margin:0 0 0 auto; color:#fff; font-size:14px; background:transparent !important; border:0 !important; padding:0 !important; }
-.lt-live-body { padding:10px; zoom:var(--livezoom, .75); background:#d9dee5; }
+.lt-live-body { padding:10px; zoom:var(--livezoom, .75); --bw:calc(1.05px / var(--livezoom, .75)); background:#d9dee5; }
 .lt-live-body .pv-page { margin:0 auto 14px; }
 body.nolive .lt-split { grid-template-columns:1fr; }
+.pv-page.land { width:1123px; max-width:none; min-height:794px; padding:60px 72px; }
+.lt-live-body .pv-page.land { zoom:.8; }
+.pv-page.bord { position:relative; }
+.pv-page.bord::before { content:''; position:absolute; inset:32px; border:1.5px solid #000; pointer-events:none; }
+.x155box { grid-column:1/-1; background:#ecfdf5; border:1px solid #86efac; border-radius:10px; padding:8px 12px; line-height:1.6; margin:2px 0 8px; }
+.x155h { grid-column:1/-1; margin:14px 0 2px; padding:6px 12px; border-radius:10px; background:var(--hero,#0f766e); color:#fff; }
+
 body.nolive .lt-gutter { display:none; }
 body.nolive .lt-live-body { display:none; }
 body.nolive .lt-live { position:static; }
@@ -548,7 +555,7 @@ header .au-ver { margin-left:auto; order:99; }
 #x150Go { position:fixed; right:12px; bottom:84px; z-index:35; display:none; flex-direction:column; gap:8px; } #x150Go.on { display:flex; }
 #x150Go button { width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #1d4ed8; background:#2563eb; color:#fff; font-size:18px; line-height:1; box-shadow:0 4px 12px rgba(15,23,42,.3); cursor:pointer; } #x150Go button:disabled { opacity:.3; cursor:default; }
 #x114Org .card h2 .muted, .card fieldset legend .muted, .card fieldset legend small, .card fieldset legend .hint-s { color:#fff !important; opacity:.92; }
-@media print { #x150Go, #x150Bar { display:none !important; } }
+@media print { .pv-page, .lt-live-body, #pvBody { --bw:1px !important; } #x150Go, #x150Bar { display:none !important; } }
 .actions { position:sticky; bottom:12px; z-index:30; justify-content:center; align-items:center; gap:12px; margin:16px auto 6px; width:fit-content; max-width:100%;
   padding:10px 16px !important; border:1px solid rgba(255,255,255,.8) !important; border-radius:999px;
   background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(219,234,254,.82)) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -679,7 +686,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৫.১</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৫.৪</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -893,7 +900,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS | সংস্করণ ১.৫.১ | নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS | সংস্করণ ১.৫.৪ | নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -1141,7 +1148,7 @@ function TO_tbl(grid, rows, o) {
       return '<w:' + k + ' w:val="nil"/>';
     }).join('') + '</w:tblBorders>';
   return '<w:tbl><w:tblPr><w:tblW w:w="' + total + '" w:type="dxa"/><w:tblInd w:w="' + (o.ind || 0) + '" w:type="dxa"/>' + b +
-    '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar>' +
+    '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="' + (o.cm || 108) + '" w:type="dxa"/><w:right w:w="' + (o.cm || 108) + '" w:type="dxa"/></w:tblCellMar>' +
     '<w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>' +
     grid.map(function (g) { return '<w:gridCol w:w="' + g + '"/>'; }).join('') +
     '</w:tblGrid>' + rows.join('') + '</w:tbl>';
@@ -1247,25 +1254,57 @@ function X151_cell(o, k) {
   if (!d && !f) return [(k === 2 ? '' : 'সংযুক্তি: ') + a];
   return ['বদলি/পদায়ন: ' + (d || f), d ? f : '', 'সংযুক্তি: ' + a];
 }
+/* ১.৫.৪: দপ্তরের নাম যেন এক লাইনে থাকে। মোট ৮৯৯০: পাতার লেখার প্রস্থের (৯০২৯) ভেতরে।
+   দুই পাশের ঘর সমান; শুধু এক পাশে লম্বা নাম থাকলে অন্য পাশের খালি জায়গা থেকে চওড়া হয়। */
+var X154_cx = null, X154_PT = 11, X154_U = 'উপজেলা প্রাণিসম্পদ দপ্তর ও ভেটেরিনারি হাসপাতাল';
+function X154_w(t, hp) {   /* hp = অর্ধ-পয়েন্ট; ফল twip-এ */
+  try {
+    if (!X154_cx) X154_cx = document.createElement('canvas').getContext('2d');
+    X154_cx.font = "240px NikoshApp, Nikosh";
+    return X154_cx.measureText(t).width * hp / 24;
+  } catch (e) { return 0; }
+}
+function X154_fit(L, R, gh) {
+  var T = 8990, f = X154_PT / 11, U = X154_w(X154_U, 24) * 1.01, st = [[TO_SIZE, 108], [TO_SIZE, 60]], i, g;
+  for (i = TO_SIZE - 1; i >= 17; i--) st.push([i, 60]);
+  function lines(a) { var o = []; a.forEach(function (x) { String(x == null ? '' : x).split(/\n/).forEach(function (l) { l = l.trim(); if (l) o.push(l); }); }); return o; }
+  var A = lines(L), B = lines(R);
+  function need(a, hp, cm, all) {
+    var m = 0; a.forEach(function (l) { if (all || X154_w(l, 24) <= U) m = Math.max(m, X154_w(l, hp)); });
+    return Math.ceil(m * 1.012) + 2 * cm + 10;
+  }
+  function one(p, cm) {
+    var hp = Math.round(p * f), hd = 0;
+    gh.split(' ').forEach(function (w) { hd = Math.max(hd, X154_w(w, hp)); });
+    var c0 = Math.max(cm < 108 ? 0 : 700, Math.ceil(X154_w('ক্রমিক', hp)) + 2 * cm + 20), c1 = Math.max(cm < 108 ? 0 : 810, Math.ceil(hd) + 2 * cm + 20), W = T - c0 - c1, H = Math.floor(W / 2);
+    var l = need(A, hp, cm), r = need(B, hp, cm), la = need(A, hp, cm, true), ra = need(B, hp, cm, true), x = H;
+    if (la > H && ra < H) x = Math.min(la, W - Math.max(ra, 2900)); else if (ra > H && la < H) x = W - Math.min(ra, W - Math.max(la, 3000));
+    else if (l > H) x = l; else if (r > H) x = W - r;
+    return { grid: [c0, c1, x, W - x], sz: p, cm: cm, ok: l + r <= W && x >= l && W - x >= r };
+  }
+  for (i = 0; i < st.length; i++) { g = one(st[i][0], st[i][1]); if (g.ok) return g; }
+  return one(TO_SIZE, 108);
+}
 function TO_officerTable(order) {
-  var grid = [760, 990, 3860, 3380]; // মোট ৮৯৯০: পাতার লেখার প্রস্থের (৯০২৯) ভেতরে, চারদিকে মার্জিন ঠিক
-  var gh = TO_gradHdr(order.officers || []), ak = X151_kind(order.officers);
+  var gh = TO_gradHdr(order.officers || []), ak = X151_kind(order.officers), XL = [], XR = [];
+  order.officers.forEach(function (o) { XL.push(o.name, o.desig, o.extraTop, o.office, o.extraBottom); XR = XR.concat(X151_cell(o, ak)); });
+  var F4 = X154_fit(XL, XR, gh), grid = F4.grid, zs = F4.sz;
   var hdr = TO_tr([
-    TO_tc(TO_p('ক্রমিক নং', { jc: 'center' }), { w: grid[0], vAlign: 'center' }),
-    TO_tc(TO_p(gh, { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
-    TO_tc(TO_p('কর্মকর্তার নাম, পদবি ও বর্তমান কর্মস্থল', { jc: 'center' }), { w: grid[2], vAlign: 'center' }),
-    TO_tc(TO_p(order.cancel ? (ak === 2 ? 'যে দপ্তরে সংযুক্তি দেওয়া হয়েছিল (বাতিলকৃত)' : ak ? 'যে পদ ও দপ্তরে বদলি/সংযুক্তি করা হয়েছিল (বাতিলকৃত)' : 'যে পদ ও দপ্তরে বদলি করা হয়েছিল (বাতিলকৃত)') : ak === 2 ? 'সংযুক্তিকৃত দপ্তর' : ak ? 'বদলি/সংযুক্তিকৃত পদ ও দপ্তর' : 'বদলি/পদায়নকৃত পদ ও দপ্তর', { jc: 'center' }), { w: grid[3], vAlign: 'center' })
+    TO_tc(TO_p('ক্রমিক নং', { jc: 'center', sz: zs }), { w: grid[0], vAlign: 'center' }),
+    TO_tc(TO_p(gh, { jc: 'center', sz: zs }), { w: grid[1], vAlign: 'center' }),
+    TO_tc(TO_p('কর্মকর্তার নাম, পদবি ও বর্তমান কর্মস্থল', { jc: 'center', sz: zs }), { w: grid[2], vAlign: 'center' }),
+    TO_tc(TO_p(order.cancel ? (ak === 2 ? 'যে দপ্তরে সংযুক্তি দেওয়া হয়েছিল (বাতিলকৃত)' : ak ? 'যে পদ ও দপ্তরে বদলি/সংযুক্তি করা হয়েছিল (বাতিলকৃত)' : 'যে পদ ও দপ্তরে বদলি করা হয়েছিল (বাতিলকৃত)') : ak === 2 ? 'সংযুক্তিকৃত দপ্তর' : ak ? 'বদলি/সংযুক্তিকৃত পদ ও দপ্তর' : 'বদলি/পদায়নকৃত পদ ও দপ্তর', { jc: 'center', sz: zs }), { w: grid[3], vAlign: 'center' })
   ], { h: 567, header: true });
   var rows = [hdr];
   order.officers.forEach(function (of, i) {
     rows.push(TO_tr([
-      TO_tc(TO_p(TO_bnDigits(i + 1) + '.', { jc: 'center' }), { w: grid[0], vAlign: 'center' }),
-      TO_tc(TO_lines([TO_bnDigits(gh === 'গ্রেডেশন নম্বর' ? (of.gradation || '') : TO_gradCell(of, gh))], { jc: 'center' }), { w: grid[1], vAlign: 'center' }),
-      TO_tc(TO_lines([of.name, of.desig, of.extraTop, of.office, of.extraBottom], {}), { w: grid[2], vAlign: 'center' }),
-      TO_tc(TO_lines(X151_cell(of, ak), { jc: 'center' }), { w: grid[3], vAlign: 'center' })
+      TO_tc(TO_p(TO_bnDigits(i + 1) + '.', { jc: 'center', sz: zs }), { w: grid[0], vAlign: 'center' }),
+      TO_tc(TO_lines([TO_bnDigits(gh === 'গ্রেডেশন নম্বর' ? (of.gradation || '') : TO_gradCell(of, gh))], { jc: 'center', sz: zs }), { w: grid[1], vAlign: 'center' }),
+      TO_tc(TO_lines([of.name, of.desig, of.extraTop, of.office, of.extraBottom], { sz: zs }), { w: grid[2], vAlign: 'center' }),
+      TO_tc(TO_lines(X151_cell(of, ak), { jc: 'center', sz: zs }), { w: grid[3], vAlign: 'center' })
     ], { h: 219 }));
   });
-  return TO_tbl(grid, rows, { ind: 20, borders: true });
+  return TO_tbl(grid, rows, { ind: 20, borders: true, cm: F4.cm });
 }
 
 function TO_memoFooter(order) {
@@ -1410,6 +1449,7 @@ function TO_letterBody(L) {
   if (L.salutation) x += TO_p(L.salutation, { after: 60 });
   function renderBlocks(blocks) { blocks.forEach(function (b) {
     if (b.t === 'blank') { x += TO_p(''); return; }
+    if (b.t === 'xml') { x += b.xml; return; }   /* ১.৫.৫: তৈরি করা Word-XML (বিসিএস ছক) */
     if (b.t === 'pb') { x += TO_p('', { pageBreakBefore: true }); return; }   /* ১.৪.০: পাতা ভাঙা */
     if (b.t === 'para') {
       String(b.text || '').split(/\r?\n/).forEach(function (line) {
@@ -1574,16 +1614,25 @@ var TO_NS = 'xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordproces
   'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
 
 function TO_documentXml(orders, S, hasImage) {
-  var body = orders.map(function (o, i) { return o.kind === 'letter' ? TO_letterXml(o, S, hasImage, i > 0) : TO_orderXml(o, S, hasImage, i > 0); }).join('');
   // ৮.৬: সেটিংসের মার্জিন; বাম-ডান বদলালে ছকের প্রস্থও সেই অনুপাতে
   var M = (S && S.margins) || {}, mt = +M.top > 0 ? +M.top : 800, mb = +M.bottom > 0 ? +M.bottom : 700, ml = +M.left > 0 ? +M.left : 1440, mr = +M.right > 0 ? +M.right : 1440;
   var f = (11909 - ml - mr) / (11909 - 2880);
-  if (Math.abs(f - 1) > 0.002) body = body.replace(/(<w:(?:gridCol|tcW|tblW) w:w=")(\d+)/g, function (a, p, n) { return p + Math.round(n * f); });
+  function sc(x) { return Math.abs(f - 1) > 0.002 ? x.replace(/(<w:(?:gridCol|tcW|tblW) w:w=")(\d+)/g, function (a, p, n) { return p + Math.round(n * f); }) : x; }
+  /* ১.৫.৫: কোনো পাতা আড়াআড়ি বা বর্ডারওয়ালা হলে প্রতিটি আদেশ নিজের অংশে (section) যায় */
+  var multi = orders.some(function (o) { return o.land || o.border; });
+  function sect(o) {
+    if (o && o.land) return '<w:sectPr><w:pgSz w:w="16834" w:h="11909" w:orient="landscape"/><w:pgMar w:top="900" w:right="1080" w:bottom="900" w:left="1080" w:header="500" w:footer="500" w:gutter="0"/><w:cols w:space="720"/></w:sectPr>';
+    var bd = o && o.border ? '<w:pgBorders w:offsetFrom="page">' + ['top', 'left', 'bottom', 'right'].map(function (k) { return '<w:' + k + ' w:val="single" w:sz="8" w:space="24" w:color="000000"/>'; }).join('') + '</w:pgBorders>' : '';
+    return '<w:sectPr><w:pgSz w:w="11909" w:h="16834"/><w:pgMar w:top="' + mt + '" w:right="' + mr + '" w:bottom="' + mb + '" w:left="' + ml + '" w:header="720" w:footer="720" w:gutter="0"/>' + bd + '<w:cols w:space="720"/></w:sectPr>';
+  }
+  var body = orders.map(function (o, i) {
+    var x = o.kind === 'letter' ? TO_letterXml(o, S, hasImage, i > 0 && !multi) : TO_orderXml(o, S, hasImage, i > 0 && !multi);
+    if (!o.land) x = sc(x);
+    if (multi && i < orders.length - 1) x += '<w:p><w:pPr>' + sect(o) + '</w:pPr></w:p>';
+    return x;
+  }).join('');
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-    '<w:document ' + TO_NS + '><w:body>' + body +
-    '<w:sectPr><w:pgSz w:w="11909" w:h="16834"/>' +
-    '<w:pgMar w:top="' + mt + '" w:right="' + mr + '" w:bottom="' + mb + '" w:left="' + ml + '" w:header="720" w:footer="720" w:gutter="0"/>' +
-    '<w:cols w:space="720"/></w:sectPr></w:body></w:document>';
+    '<w:document ' + TO_NS + '><w:body>' + body + sect(orders[orders.length - 1]) + '</w:body></w:document>';
 }
 
 function TO_stylesXml() {
@@ -1648,6 +1697,7 @@ function TO_buildDocxParts(orders, S) {
     (hasImage ? '<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.' + ext + '"/>' : '') +
     '</Relationships>' });
   /* ১.১.৪: ফন্টের মাপ (১১/১২/১৩/১৪ পয়েন্ট); সব লেখা একই অনুপাতে বড়-ছোট */
+  X154_PT = +S.fontPt > 0 ? +S.fontPt : 11;
   var fsc = (+S.fontPt > 0 ? +S.fontPt : 11) / 11, scale = function (t) { return Math.abs(fsc - 1) < 0.01 ? t : t.replace(/(<w:sz(?:Cs)? w:val=")(\d+)/g, function (a, p, n) { return p + Math.round(n * fsc); }); };
   parts.push({ name: 'word/document.xml', text: scale(TO_documentXml(orders, S, hasImage)) });
   parts.push({ name: 'word/styles.xml', text: scale(TO_stylesXml()) });
@@ -2186,7 +2236,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.5.1';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.6.0';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -5003,7 +5053,7 @@ function LT_buildLetter(subId) {
     dateLines: TO_dateLines(isoToDate(m.date), new Date()),
     noSlogan: !m.slogan, noLogo: !m.logo, replaced: m.replaced ? (String(m.replacedText || '').trim() || TO_REPL_DEF) : '', replacedBold: !m.replNoBold,
     noHead: !!(out.noHead || sub.noHead), headLines: !!out.headLines, headCorner: !!sub.headCorner,
-    title: out.title || '', titleSz: out.titleSz, recipient: out.recipient || [], recipientAfter: !!(out.recipientAfter || sub.recipientAfter),
+    title: out.title || '', titleSz: out.titleSz, titleNoU: !!out.titleNoU, land: !!out.land, border: !!out.border, recipient: out.recipient || [], recipientAfter: !!(out.recipientAfter || sub.recipientAfter),
     recipientNoLabel: !!out.recipientNoLabel, recipientNumbered: !!out.recipientNumbered, attention: out.attention || '', salutation: out.salutation || '', closing: out.closing || '',
     subject: out.subject || '', subjectAllBold: !!out.subjectAllBold, subjectPlain: !!out.subjectPlain, colon: !!out.colon, ref: out.ref || '', dist: (out.dist || []).map(TO_bnDigits),
     blocks: out.blocks || [], tail: out.tail || [], signSpace: sub.signSpace || 0, swa: !!m.swa,
@@ -5158,6 +5208,8 @@ function LT_ordersHtml(orders) {
     var img = parts.filter(function (p) { return /^word\/media\//.test(p.name); })[0];
     var nump = parts.filter(function (p) { return p.name === 'word/numbering.xml'; })[0];
     var h = LT_docxToHtml(docXml, img ? ('data:image/' + (/png$/.test(img.name) ? 'png' : 'jpeg') + ';base64,' + img.b64) : '', nump ? nump.text : '');
+    if (o.land) h = h.replace(/<div class="pv-page">/g, '<div class="pv-page land">');
+    if (o.border) h = h.replace(/<div class="pv-page">/g, '<div class="pv-page bord">');
     var vlab = { mul: '১. মূল পত্র', draft: '২. খসড়া', jio: '৩. জিও' }[o.variant];
     var tag = o.tagText ? o.tagText : o.isNote ? '৪. নোট (নোটাংশ)' : vlab ? vlab + (o.kind !== 'letter' && o.grade ? ' | ' + o.grade + ' গ্রেড' : '') : (orders.length > 1 ? (i === 0 ? 'পত্র' : 'পরের আদেশ (নতুন পাতা)') : '');
     return (tag ? '<div class="pv-sep' + (o.isNote ? ' note' : '') + '">' + tag + '</div>' : '') + h;
@@ -5338,6 +5390,7 @@ function LT_docxToHtml(xml, imgSrc, numXml) {
       if (fl) st += 'text-indent:' + px(fl) + 'px;';
       if (hg) st += 'text-indent:-' + px(hg) + 'px;';
     }
+    var pbd = kid(pp, 'pBdr'); if (pbd && kid(pbd, 'bottom')) st += 'border-bottom:var(--bw,1px) solid #000;';
     var sp = kid(pp, 'spacing'); if (sp && att(sp, 'after')) st += 'margin-bottom:' + px(att(sp, 'after')) + 'px;';
     var psz = att(kid(kid(pp, 'rPr'), 'sz'), 'val') || defSz;
     st += 'font-size:' + (psz / 2 * 96 / 72).toFixed(1) + 'px;';
@@ -5350,12 +5403,12 @@ function LT_docxToHtml(xml, imgSrc, numXml) {
   }
   function bdr(spec, side) {
     var e = kid(spec, side); if (!e) return null;
-    var v = att(e, 'val'); return (v === 'nil' || v === 'none') ? 'none' : (v === 'dashed' ? '1px dashed #000' : '1px solid #000');
+    var v = att(e, 'val'); return (v === 'nil' || v === 'none') ? 'none' : (v === 'dashed' ? 'var(--bw,1px) dashed #000' : 'var(--bw,1px) solid #000');
   }
   function tblHtml(t) {
     var tp = kid(t, 'tblPr'), tb = kid(tp, 'tblBorders');
     var grid = kids(kid(t, 'tblGrid'), 'gridCol').map(function (g) { return px(att(g, 'w')); });
-    var ind = px(att(kid(tp, 'tblInd'), 'w'));
+    var ind = px(att(kid(tp, 'tblInd'), 'w')), cmv = +att(kid(kid(tp, 'tblCellMar'), 'left'), 'w'), cpad = cmv && cmv !== 108 ? 'padding-left:' + px(cmv) + 'px;padding-right:' + px(cmv) + 'px;' : '';
     var rows = kids(t, 'tr').map(function (tr) {
       var col = 0;
       return kids(tr, 'tc').map(function (tc) {
@@ -5364,6 +5417,11 @@ function LT_docxToHtml(xml, imgSrc, numXml) {
         col += span; return cell;
       });
     });
+    /* ১.৫.৪: Word-এ যে লেখা এক লাইনে আঁটে, ছোট পর্দাতেও তা যেন না ভাঙে */
+    function fits(p, tw) {
+      var r = kids(p, 'r'), t = r.map(function (x) { return x.textContent; }).join(''), rp = kid(r[0], 'rPr');
+      return !!(t && tw && rp && !kid(rp, 'b') && X154_w(t, +att(kid(rp, 'sz'), 'val') || defSz) <= tw - 2 * (cmv || 108));
+    }
     var html = '<table style="margin-left:' + ind + 'px;width:' + grid.reduce(function (a, b) { return a + b; }, 0) + 'px"><colgroup>' + grid.map(function (g) { return '<col style="width:' + g + 'px">'; }).join('') + '</colgroup>';
     rows.forEach(function (cells, ri) {
       html += '<tr>';
@@ -5376,7 +5434,7 @@ function LT_docxToHtml(xml, imgSrc, numXml) {
             if (m && m.vm === 'cont') rs++; else break;
           }
         }
-        var tcb = kid(c.pr, 'tcBorders'), st = '';
+        var tcb = kid(c.pr, 'tcBorders'), st = cpad;
         ['top', 'right', 'bottom', 'left'].forEach(function (s) {
           var v = (tcb && bdr(tcb, s)) || (tb && bdr(tb, s === 'top' || s === 'bottom' ? (s) : s)) || 'none';
           if (tb && !(tcb && kid(tcb, s))) {
@@ -5388,7 +5446,7 @@ function LT_docxToHtml(xml, imgSrc, numXml) {
         var va = att(kid(c.pr, 'vAlign'), 'val'); if (va) st += 'vertical-align:' + (va === 'center' ? 'middle' : va) + ';';
         var tw = att(kid(c.pr, 'tcW'), 'w'); if (tw) st += 'width:' + px(tw) + 'px;';
         html += '<td' + (c.span > 1 ? ' colspan="' + c.span + '"' : '') + (rs > 1 ? ' rowspan="' + rs + '"' : '') + ' style="' + st + '">' +
-          kids(c.el).map(function (x) { return x.localName === 'p' ? pHtml(x) : x.localName === 'tbl' ? tblHtml(x) : ''; }).join('') + '</td>';
+          kids(c.el).map(function (x) { return x.localName === 'p' ? (tb && fits(x, tw) ? pHtml(x).replace('<p style="', '<p style="white-space:nowrap;') : pHtml(x)) : x.localName === 'tbl' ? tblHtml(x) : ''; }).join('') + '</td>';
       });
       html += '</tr>';
     });
@@ -6898,7 +6956,7 @@ function X86_init() {
   LT_liveLayout = function () { _lay(); X86_fitLive(); };
   if (typeof AU_applyTabs === 'function') { var _at = AU_applyTabs; AU_applyTabs = function () { _at(); SET_renderHome(); if (SET_cur && SET_hidden()[SET_cur]) SET_home(); }; }
   var _pv = LT_previewThenDownload;
-  LT_previewThenDownload = function (a, b, c) { var r = _pv(a, b, c); var pb = $('#pvBody'); if (pb) pb.style.zoom = window.innerWidth < 840 ? Math.max(0.3, (window.innerWidth - 16) / 810).toFixed(3) : ''; return r; };
+  LT_previewThenDownload = function (a, b, c) { var r = _pv(a, b, c); var pb = $('#pvBody'); if (pb) { var pz = window.innerWidth < 840 ? Math.max(0.3, (window.innerWidth - 16) / 810).toFixed(3) : ''; pb.style.zoom = pz; if (pz) pb.style.setProperty('--bw', (1.05 / pz).toFixed(3) + 'px'); else pb.style.removeProperty('--bw'); } return r; };
 
   SET_home(); X86_renderAll(); X86_jumpState();
   var as = $('#allSearch'); if (as) as.addEventListener('input', X86_renderAll);
@@ -7827,14 +7885,21 @@ document.addEventListener('change', function (e) {
 
 
 /* ১.৪.৩: কর্মস্থলের লাইন ভাগ: দপ্তরের নাম এক লাইনে, স্থান (উপজেলা/জেলা) নিচের লাইনে */
-var X143_INST = /(খামার|কার্যালয়|দপ্তর|হাসপাতাল|ইনস্টিটিউট|কেন্দ্র|প্রতিষ্ঠান|সেন্টার|ল্যাব|পরিদর্শন|প্রকল্প|ডিপো|স্টেশন|শাখা|বিভাগ|বিদ্যালয়|ফার্ম|হ্যাচারী|হ্যাচারি)/;
+var X143_INST = /(খামার|কার্যালয়|দপ্তর|হাসপাতাল|ইনস্টিটিউট|কেন্দ্র|প্রতিষ্ঠান|সেন্টার|ল্যাব|পরিদর্শন|প্রকল্প|ডিপো|স্টেশন|শাখা|বিভাগ|বিদ্যালয়|ফার্ম|হ্যাচারী|হ্যাচারি|একাডেমি|চিড়িয়াখানা|ঔষধাগার|গবেষণাগার)/;
 function X143_officeLines(t) {
   t = String(t == null ? '' : t).replace(/[ \t]+$/g, '');
   if (!t || /\n/.test(t)) return t;
   var i = t.lastIndexOf(',');
   if (i < 0) return t;
-  var a = t.slice(0, i).trim(), b = t.slice(i + 1).trim();
-  return X143_INST.test(a) && b ? a + '\n' + b : t;
+  var a = t.slice(0, i).trim().replace(/,$/, ''), b = t.slice(i + 1).trim(), j, c;
+  if (!X143_INST.test(a) || !b) return t;
+  /* ১.৫.৪: উপজেলা (বা রাস্তা/এলাকা) জেলার সঙ্গে একই নিচের লাইনে */
+  while ((j = a.lastIndexOf(',')) > 0) {
+    c = a.slice(j + 1).trim();
+    if (X143_INST.test(c) || !X143_INST.test(a.slice(0, j))) break;
+    a = a.slice(0, j).trim(); b = c + ', ' + b;
+  }
+  return a + '\n' + b;
 }
 /* ১.৪.৩: খোঁজে পদের তালিকার "গ্রেডেশন" ঘরে আসলে ব্যাচ নম্বর থাকে; অ্যাপের কর্মকর্তা-তালিকা থেকে নাম+ব্যাচ মিলিয়ে আসল গ্রেডেশন বসানো */
 (function () {
@@ -8900,7 +8965,7 @@ function X114_download(kind) {
 /* ---------- ১.৩.২: পদভিত্তিক রিপোর্ট (গ্রেড অনুযায়ী ও বিভাগ/জেলা অনুযায়ী অনুমোদিত পদ) ---------- */
 /* উৎস: DLS Staff Directory-র অর্গানোগ্রাম-ডেটা (OrgData2026); বাতিল (deact) দপ্তর বাদ। O = [মাঠ-পর্যায়?, জেলার ক্রম, "পদক্রম:সংখ্যা,…", দপ্তরের ধরন, উপজেলা (শুধু উপজেলা দপ্তরে; ১.৫.০)] */
 var X132_D = {"v":"2026-11-15","dv":["খুলনা","চট্টগ্রাম","ঢাকা","বরিশাল","ময়মনসিংহ","রংপুর","রাজশাহী","সিলেট"],"D":[["কুষ্টিয়া",0],["খুলনা",0],["চুয়াডাঙ্গা",0],["ঝিনাইদহ",0],["নড়াইল",0],["বাগেরহাট",0],["মাগুরা",0],["মেহেরপুর",0],["যশোর",0],["সাতক্ষীরা",0],["কক্সবাজার",1],["কুমিল্লা",1],["খাগড়াছড়ি",1],["চট্টগ্রাম",1],["চাঁদপুর",1],["নোয়াখালী",1],["ফেনী",1],["বান্দরবান",1],["ব্রাহ্মণবাড়িয়া",1],["রাঙ্গামাটি",1],["লক্ষ্মীপুর",1],["কিশোরগঞ্জ",2],["গাজীপুর",2],["গোপালগঞ্জ",2],["টাঙ্গাইল",2],["ঢাকা",2],["নরসিংদী",2],["নারায়ণগঞ্জ",2],["ফরিদপুর",2],["মাদারীপুর",2],["মানিকগঞ্জ",2],["মুন্সীগঞ্জ",2],["রাজবাড়ী",2],["শরীয়তপুর",2],["ঝালকাঠি",3],["পটুয়াখালী",3],["পিরোজপুর",3],["বরগুনা",3],["বরিশাল",3],["ভোলা",3],["জামালপুর",4],["নেত্রকোণা",4],["ময়মনসিংহ",4],["শেরপুর",4],["কুড়িগ্রাম",5],["গাইবান্ধা",5],["ঠাকুরগাঁও",5],["দিনাজপুর",5],["নীলফামারী",5],["পঞ্চগড়",5],["রংপুর",5],["লালমনিরহাট",5],["চাঁপাইনবাবগঞ্জ",6],["জয়পুরহাট",6],["নওগাঁ",6],["নাটোর",6],["পাবনা",6],["বগুড়া",6],["রাজশাহী",6],["সিরাজগঞ্জ",6],["মৌলভীবাজার",7],["সিলেট",7],["সুনামগঞ্জ",7],["হবিগঞ্জ",7]],"G":[["মহাপরিচালক (ক্যাডার পদ)",1],["পরিচালক (ক্যাডার পদ)",3],["উপপরিচালক (প্রশাসন) (ক্যাডার পদ)",4],["উপপরিচালক (ক্যাডার পদ)",5],["প্রাণিসম্পদ পরিসংখ্যানবিদ (ক্যাডার পদ)",5],["প্রধান (নন ক্যাডার)",5],["প্রিন্সিপাল সায়েন্টিফিক অফিসার (লীভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ) (ক্যাডার পদ)",5],["জেলা প্রাণিসম্পদ কর্মকর্তা/ উপপরিচালক (লীভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ) (ক্যাডার পদ)",5],["উপজেলা প্রাণিসম্পদ কর্মকর্তা/ ম্যানেজার/ অতিরিক্ত জেলা প্রাণিসম্পদ কর্মকর্তা (লীভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ) (ক্যাডার পদ)",6],["সহকারী পরিচালক (নন ক্যাডার পদ)",6],["সহকারী পরিচালক (পশু সংগ নিরোধ) (ক্যাডার পদ)",5],["আইন কর্মকর্তা (নন ক্যাডার)",6],["নির্বাহী প্রকৌশলী (নন ক্যাডার)",6],["উপ বিভাগীয় প্রকৌশলী (নন ক্যাডার)",6],["সহকারী প্রধান (নন ক্যাডার)",6],["ভেটেরিনারি সার্জন/ বৈজ্ঞানিক কর্মকর্তা (লীভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদ) (ক্যাডার পদ)",9],["ভেটেরিনারি সার্জন (ক্যাডার পদ)",9],["সহকারী পরিচালক (ক্যাডার পদ)",9],["সায়েন্টিফিক অফিসার (ক্যাডার পদ)",9],["গবেষণা কর্মকর্তা (নন ক্যাডার)",9],["হিসাব রক্ষণ কর্মকর্তা (নন ক্যাডার)",9],["সহকারী প্রোগ্রামার (নন ক্যাডার)",9],["সহকারী মেইনটেনান্স ইঞ্জিনিয়ার (নন ক্যাডার)",9],["গ্রন্থাগারিক (নন ক্যাডার)",9],["সহকারী প্রকৌশলী (নন ক্যাডার)",9],["স্টোর অফিসার (নন ক্যাডার)",9],["প্রশাসনিক কর্মকর্তা",10],["সহকারী হিসাব রক্ষণ কর্মকর্তা",10],["সুপারিনটেনডেন্ট",10],["সহকারী ষ্টোর অফিসার",10],["উপসহকারী প্রকৌশলী",10],["ফোরম্যান (মেকানিক্যাল-১ /ইলেকট্রিক্যাল-৩)",10],["ড্রাফটসম্যান",11],["কম্পিউটার অপারেটর (উচ্চতর স্কেল)",11],["অফিস তত্বাবধায়ক",12],["সাঁটলিপিকার-কাম-কম্পিউটার অপারেটর",13],["সহকারী গ্রন্থাগারিক",13],["কম্পিউটার অপারেটর",13],["ব্যক্তিগত সহকারী",13],["হিসাবরক্ষক",13],["ডাটা এন্ট্রি অপারেটর",14],["সাঁটমুদ্রাক্ষরিক -কাম-কম্পিউটার অপারেটর",14],["উচ্চমান সহকারী",14],["উচ্চমান সহকারী কাম হিসাবরক্ষক",14],["হিসাবরক্ষক কাম ক্যাশিয়ার",14],["হেড এসিসটেন্ট-কাম-একাউন্ট্যান্ট",14],["ষ্টোর কিপার",14],["রেফ্রিজারেটর মেকানিক",14],["পরিসংখ্যান সহকারী",14],["কম্পিউটার",15],["ক্যাশিয়ার",16],["ডাটা এন্ট্রি অপারেটর",16],["ইলেকট্রিশিয়ান",16],["অফিস সহকারী-কাম-কম্পিউটার মুদ্রাক্ষরিক",16],["হিসাব করণিক",16],["ড্রাইভার",16],["কার্পেন্টার",17],["গ্যাস মিস্ত্রি",17],["ফটোকপি অপারেটর",18],["প্যাকার",19],["নিরাপত্তা প্রহরী",20],["অফিস সহায়ক",20],["পরিচ্ছন্নতা কর্মী",20],["কিউরেটর (ক্যাডার পদ)",5],["প্রিন্সিপাল সায়েন্টিফিক অফিসার (ক্যাডার পদ)",5],["সিনিয়র সায়েন্টিফিক অফিসার (ক্যাডার পদ)",6],["পাবলিসিটি অফিসার (ক্যাডার পদ)",9],["জু অফিসার (ক্যাডার পদ)",9],["ভেটেরিনারি ক্লিনিক্যাল প্যাথলজিষ্ট (ক্যাডার পদ)",9],["রেডিওলজিষ্ট (ক্যাডার পদ)",9],["এ্যানেসথেসিওলজিষ্ট (ক্যাডার পদ)",9],["এ্যানিমেল নিউট্রিশন অফিসার (ক্যাডার পদ)",9],["অফিসার ইনচার্জ (মিউজিয়াম) (ক্যাডার পদ)",9],["মেডিক্যাল অফিসার (নন ক্যাডার)",9],["নিরাপত্তা পরিদর্শক",10],["উপ সহকারী প্রকৌশলী (সিভিল/মেকানিক/ইলেকট্রিক)",10],["ট্যাক্সিডার্মিস্ট",10],["আরবরিকালচারিস্ট",11],["একাউন্টস অফিসার",11],["উপসহকারী প্রাণিসম্পদ কর্মকর্তা (প্রাণিস্বাস্থ্য)",11],["পেইন্টার কাম আটির্স্ট",11],["ট্যাক্সিডার্মিস্ট",11],["প্রধান সহকারী",13],["রিসার্চ এসিসট্যান্ট/ গবেষণা সহকারী",13],["গার্ডেন ওভারশিয়ার",14],["ফটোগ্রাফার",14],["কম্পাউন্ডার",14],["ফিসারিজ এসিসটেন্ট",14],["ষ্টোর সুপারিনটেনডেন্ট",14],["ফিল্ড এসিসটেন্ট",14],["ফার্মাসিস্ট",14],["উচ্চমান সহকারী",15],["হিসাব রক্ষক",15],["সার্ভেয়ার",15],["সুপারভাইজার ফর চিলড্রেন জু-লেডিজ গার্ডেন",16],["একাউন্ট এসিসটেন্ট",16],["রেকর্ড রক্ষক",16],["বিল সহকারী",16],["তথ্য সহকারী",16],["ষ্টোর কিপার",16],["ম্যাশন",16],["পাম্প ড্রাইভার",16],["ইলেকট্রিক মেকানিক",16],["ল্যাবরেটরী টেকনিশিয়ান",16],["ফেরিয়ার",17],["সহকারী ইলেকট্রিক মেকানিক",17],["বুকিং সহকারী",18],["ড্রেসার",18],["প্লাম্বার মিস্ত্রি",18],["এসিসটেন্ট ইলেকট্রিশিয়ান",18],["পাম্প চালক",18],["ব্লাকস্মিথ",18],["হেড সর্দার",19],["মাহুত",19],["স্নেক কেয়ারটেকার",19],["এ্যানিমেল কেয়ারটেকার (উচ্চতর স্কেল)",19],["এটেনডেন্ট",19],["স্কিনার",19],["নমুনা সংগ্রহকারী",19],["এ্যানিমেল কেয়ারটেকার",20],["মালী",20],["বাবুর্চি",20],["ল্যাবরেটরী এটেনডেন্ট",20],["স্টোর এটেনডেন্ট",20],["কার্টম্যান",20],["উচ্চমান সহকারী কাম হিসাব রক্ষক",14],["কার্পেন্টার",18],["এনিমেল কেয়ারটেকার",20],["ভেটেরিনারি প্যাথলজিষ্ট (নন ক্যাডার)",9],["সিনিয়র সায়েন্টিফিক অফিসার (ফিড কোয়ালিটি, এনিমেল প্রোডাক্ট এন্ড বাইপ্রোডাক্ট, ভেটেরিনারি বায়োলজিকস, ড্রাগ এন্ড রেসিডিউ) (ক্যাডার পদ)",6],["সায়েন্টিফিক অফিসার (ফিড কোয়ালিটি, এনিমেল প্রোডাক্ট এন্ড বাইপ্রোডাক্ট, ভেটেরিনারি বায়োলজিকস, ড্রাগ এন্ড রেসিডিউ) (ক্যাডার পদ)",9],["উপ-সহকারী প্রকৌশলী (বায়োমেডিক্যাল)",10],["উপপরিচালক (ভেটেরিনারি পাবলিক হেলথ্) (ক্যাডার পদ)",5],["ডেপুটি চীফ ইপিডেমিওলজিষ্ট (ক্যাডার পদ)",5],["হিসাব রক্ষক কাম ক্যাশিয়ার",14],["জেলা প্রাণিসম্পদ কর্মকর্তা (ক্যাডার পদ)",5],["জেলা ট্রেনিং অফিসার (ক্যাডার পদ)",5],["অতিরিক্ত জেলা প্রাণিসম্পদ কর্মকর্তা (ক্যাডার পদ)",6],["উপসহকারী প্রাণিসম্পদ কর্মকর্তা (কৃত্রিম প্রজনন)",11],["মাঠ সহকারী (ফডার)",14],["ল্যাবরেটরী এটেনডেন্ট",19],["ল্যাবরেটরি এটেনডেন্ট",20],["উপজেলা প্রাণিসম্পদ কর্মকর্তা (ক্যাডার পদ)",6],["উপজেলা লাইভস্টক এসিসটেন্ট (ইউএলএ)",14],["ভেটেরিনারি ফিল্ড এসিসটেন্ট (ভিএফএ)",14],["ফিল্ড এসিসটেন্ট (এ.আই)",14],["সহকারী পরিচালক (বিপনন) (ক্যাডার পদ)",9],["পরিসংখ্যান কর্মকর্তা (ক্যাডার পদ)",5],["এনিমেল ব্রিডার (ক্যাডার পদ)",6],["জনসংযোগ কর্মকর্তা",10],["ল্যাবরেটরী টেকনেশিয়ান",16],["ড্রাইভার (লিক্যুইড নাইট্রোজেন ভ্যান/ ক্যাটল ক্যারিয়ার)",16],["ফিল্ডম্যান",17],["ফিল্ডম্যান",18],["ক্যাশ সরকার",19],["সম্প্রসারণ কর্মকর্তা (নন ক্যাডার)",9],["সায়েন্টিফিক অফিসার ( নন ক্যাডার পদ)",9],["লিক্যুইড নাইট্রোজেন প্লান্ট ইঞ্জিনিয়ার (সাভার)",10],["উপ সহকারী প্রাণিসম্পদ কর্মকর্তা (কৃত্রিম প্রজনন)",11],["গবেষণা সহকারী",12],["লিক্যুইড নাইট্রোজেন প্লান্ট অপারেটর",14],["ল্যাবরেটরি টেকনিশিয়ান",16],["লিক্যুইড নাইট্রোজেন প্লান্ট অপারেটর",16],["লিক্যুইড নাইট্রোজেন প্লান্ট সহকারী",18],["সিমেন ক্যারিয়ার",19],["ষাড় রক্ষক",20],["থেরিওজেনোলজিষ্ট (ক্যাডার পদ)",6],["ডাট্রা এন্ট্রি অপারেটর",14],["উপ সহকারী প্রকৌশলী",10],["নিরাপত্তা প্রহরী কাম সুইপার",20],["থেরিওজেনোলজিস্ট",6],["ভেটেরিনারি অফিসার (ক্যাডার পদ)",5],["অতিরিক্ত ভেটেরিনারি অফিসার (নন ক্যাডার)",7],["ভেটেরিনারি সার্জন (নন ক্যাডার)",9],["ক্লিনিক্যাল প্যাথলজিস্ট (নন ক্যাডার)",9],["রেডিওলজিস্ট (নন ক্যাডার)",9],["এনেসথেসিওলজিস্ট (নন ক্যাডার)",9],["এক্সরে মেশিন অপারেটর",11],["আলট্রাসনোগ্রাম মেশিন অপারেটর",11],["ভেটেরিনারি টেকনোলজিষ্ট (সনোলজি)",11],["ভেটেরিনারি টেকনোলজিষ্ট (রেডিওগ্রাফি)",11],["ভেটেরিনারি টেকনোলজিষ্ট (প্যাথলজি)",11],["ভেটেরিনারি টেকনোলজিষ্ট (মাইক্রোবায়োলজি)",11],["ভেটেরিনারি টেকনোলজিষ্ট (বায়োকেমিষ্ট্রি)",11],["স্টোর কিপার",14],["ওয়ার্ড মাস্টার",16],["ড্রেসার",17],["এনিমেল এটেনডেন্ট",20],["ডোম",20],["ভেটেরিনারি সার্জন (নন-ক্যাডার)",9],["ভেটেরিনারি কম্পাউন্ডার",14],["সিনিয়র সহকারী পরিচালক(ঔষধ/ যন্ত্রপাতি) (ক্যাডার পদ)",6],["ষ্টোর অফিসার (ক্যাডার পদ)",9],["হিসার রক্ষক কাম ক্যাশিয়ার",14],["অফিস সহকারী-কাম- কম্পিউটার মুদ্রাক্ষরিক",16],["পরিচালক (গবেষণা, প্রশিক্ষণ ও মূল্যায়ন) (ক্যাডার পদ)",3],["চীফ সায়েন্টিফিক অফিসার (ক্যাডার পদ)",3],["প্রিন্সিপাল সায়েন্টিফিক অফিসার (নন ক্যাডার পদ)",5],["উপসহকারী প্রকৌশলী (মেকানিক্যাল/ইলেক্ট্রিকাল)",10],["সিনিয়র ল্যাবরেটরি টেকনিশিয়ান",11],["ল্যাবরেটরি টেকনিশিয়ান (উচ্চতর স্কেল)",14],["স্টোর কিপার",16],["মেকানিক",16],["গ্লাস টেকনিশিয়ান",18],["বয়লার এটেনডেন্ট",18],["ল্যাবরেটরি এটেনডেন্ট",19],["এ্যানিমেল এটেনডেন্ট",20],["বয়লার এটেনডেন্ট",20],["সিনিয়র সহকারী পরিচালক (ক্যাডার পদ)",6],["সিনিয়র সায়েন্টিফিক অফিসার (নন ক্যাডার পদ)",6],["সায়েন্টিফিক অফিসার (নন ক্যাডার পদ)",9],["উপ সহকারী প্রকৌশলী (ইলেকট্রিক্যাল/মেকানিক্যাল)",10],["ইলেকট্রিশিয়ান",17],["প্রিন্সিপ্যাল সায়েন্টিফিক অফিসার (ক্যাডার পদ)",5],["গবেষণা সহকারী",14],["প্রিন্সিপ্যাল সায়েন্টিফিক অফিসার",4],["সিনিয়র সায়েন্টিফিক অফিসার",6],["সায়েন্টিফিক অফিসার",9],["ভেটেরিনারি সার্জন",9],["একাউনটেন্ট কাম ক্যাশিয়ার",14],["প্লাম্বার",16],["পোল্ট্রি নিউট্রিশনিষ্ট (ক্যাডার পদ)",5],["পোল্ট্রি জেনেটিসিস্ট (ক্যাডার পদ)",5],["পোল্ট্রি এক্সটেনশন অফিসার (ক্যাডার পদ)",5],["এভিয়ান প্যাথলজিষ্ট (নন ক্যাডার পদ)",7],["এসিসটেন্ট পোল্ট্রি এক্সটেনশন অফিসার (ক্যাডার পদ)",9],["পোল্ট্রি টেকনিশিয়ান",14],["মেকানিক/ইলেকট্রিশিয়ান",16],["ফিডমিল এটেনডেন্ট",20],["পোল্ট্রি এটেনডেন্ট",20],["হ্যাচারী এটেনডেন্ট",20],["পোল্ট্রি নিউট্রিশিনস্ট (ক্যাডার পদ)",5],["পোল্ট্রি জেনিটিসিস্ট (ক্যাডার পদ)",5],["এভিয়ান প্যাথলজিস্ট (ক্যাডার পদ)",6],["পোল্ট্রি ডেভেলপমেন্ট অফিসার (নন ক্যাডার)",9],["উপ সহাকারী প্রকৌশলী (ইলেকট্রিকাল)",10],["ট্রাক ড্রাইভার",16],["পোল্ট্রি এটেনডেন্ট/ কিপার",19],["ট্রাক এসিসটেন্ট",20],["পোল্ট্রি ডেভেলপমেন্ট অফিসার (ক্যাডার পদ)",9],["ডাক এটেনডেন্ট",20],["ম্যানেজার (ক্যাডার পদ)",6],["পোল্ট্রি ডেভেলপমেন্ট অফিসার (নন ক্যাডার পদ)",9],["ম্যানেজার (নন ক্যাডার)",6],["সিনিয়র সহকারী পরিচালক (ক্যাডার পদ)",5],["বায়ার অফিসার (ক্যাডার পদ)",5],["ফার্ম সুপারিনটেনডেন্ট (ক্যাডার পদ)",5],["ডেইরী অর্থনীতিবিদ (ক্যাডার পদ)",5],["ডেইরী অফিসার (ক্যাডার পদ)",5],["ভেটেরানরি অফিসার (ক্যাডার পদ)",5],["থেরিওজেনোলজিস্ট (ক্যাডার পদ)",6],["এনিমেল প্রোডাকশন অফিসার (ক্যাডার পদ)",9],["ডেইরী প্রকৌশলী (নন ক্যাডার)",9],["মেডিকেল অফিসার (নন ক্যাডার)",9],["ডেইরী প্লান্ট অপারেটর",10],["ফোরম্যান",11],["ওভারশিয়ার (ডেইরী)",11],["ওভারশিয়ার (বায়ার)",11],["ওভারশিয়ার (কৃষি)",11],["অফিস সুপারিনটেনডেন্ট",12],["ওয়ার্কসপ এসিটেন্ট",14],["সুপারভাইজর (কৃষি)",14],["সুপারভাইজার (মিল্ক)",14],["সহকারী কৃষি সুপারভাইজর",14],["মেশিন সপ অপারেটর",14],["মিল্ক ইনস্পেক্টর",14],["ডেইরী টেকনিশিয়ান",16],["ল্যাবরেটরি এসিসটেন্ট",16],["ড্রাইভার (লরি, ট্রাক, ট্রলি)",16],["জেনারেটর চালক",16],["ড্রাইভার (পাম্প/ কম্ব/ হার্ভেস্টার/ বুল ডোজার)",16],["পাম্প চালক",16],["সহকারী ষ্টোর কিপার",16],["বয়লার ম্যান",16],["মিল্ক রেকর্ডার",16],["ফিটার কাম ওয়েল্ডার",17],["প্লাউমান",18],["ইলেকট্রিশিয়ান",18],["প্রধান গোয়ালা",19],["দপ্তরী",19],["ষ্টোর এটেনডেন্ট",20],["বয়লার রুম এটেনডেন্ট",20],["ডেইরী এটেনডেন্ট",20],["বুল এটেনডেন্ট",20],["সিক এ্যানিমাল এটেনডেন্ট",20],["ম্যাটারনিটি স্টল এটেনডেন্ট",20],["কাফবয়",20],["গোয়ালা",20],["ফার্ম এটেনডেন্ট",20],["মিল্ক ডেলিভারী বয়",20],["ওয়াচম্যান",20],["রেশন রুম এটেনডেন্ট",20],["ডেলিভারী বয়",20],["পশুসম্পদ কর্মকর্তা (নন ক্যাডার)",9],["ফোরম্যান",10],["ট্রাক ড্রাইভার",15],["মেকানিক কাম মেশিন অপারেটর",16],["জীপ ড্রাইভার",16],["মিল এটেনডেন্ট",20],["ওয়েম্যান",20],["মালি",20],["ফিল্ড এসিসটেন্ট (ফডার প্রোডাকশন)",14],["কৃষি সুপারভাইজর",14],["ট্রাক্টর ড্রাইভার",15],["ড্রাইভার (মিল্ক ভ্যান এন্ড পাম্প)",16],["মিল্ক ভ্যান ড্রাইভার",16],["পিক আপ ভ্যান ড্রাইভার",16],["মিল্কম্যান",20],["ম্যানেজার (নন ক্যাডার পদ)",6],["বায়ার ওভারশিয়ার",12],["সহকারী এগ্রিকালচার ওভারশিয়ার",14],["ফিল্ড এসিসটেন্ট (ঘাস)",14],["হেড ক্লার্ক কাম একাউন্টেন্ট",14],["ক্লার্ক কাম টাইপিস্ট",16],["সহকারী গুদাম রক্ষক",16],["ইলেকট্রিশিয়ান কাম মেকানিক",16],["ট্রাক্টর ড্রাইভার",16],["বুলকার্ট ড্রাইভার",20],["প্লাউম্যান",20],["ট্রাক্টর হেলপার",20],["বায়ার ক্লিনার",20],["গ্রেজার",20],["ম্যানেজার (নন ক্যাডার)",7],["পশুপালন কর্মকর্তা (নন ক্যাডার)",9],["ফিল্ড এসিসটেন্ট (বায়ার)",14],["ফিল্ড এসিসটেন্ট (ফডার)",14],["উচ্চমান সহকারী কাম ক্যাশিয়ার",14],["ড্রাইভার",15],["ট্রাক্টর চালক",15],["প্লাম্বার",20],["সিক এনিমেল এটেনডেন্ট",20],["গরুর গাড়ী চালক",20],["মিল্ক রেকর্ডার",20],["রেশন রুম সহকারী",20],["এনিমেল প্রোডাকশন অফিসার (নন ক্যাডার)",9],["ভান্ডার রক্ষক",14],["ট্রাক্টর ড্রাইভার (ভারী)",15],["মেকানিক্স (জেনারেল)",16],["মিল্ক রেকর্ড কিপার",16],["ল্যাবরেটরি এসিস্টেন্ট",16],["ইলেকট্রিশিয়ান কাম ডিপটিউওয়েল অপারেটর",18],["প্লাম্বার",18],["প্যাডক এন্ড কাফ সেড এটেনডেন্ট",20],["গ্রাস কাটার",20],["মিল্কম্যান কাম বায়ার ক্লিনার",20],["ট্রাক হেলপার",20],["ছাগল এটেনডেন্ট",20],["গোট এটেনডেন্ট",20],["নৈশ প্রহরী কাম অফিস সহায়ক",20],["পশুসম্পদ কর্মকর্তা (নন ক্যাডার পদ)",9],["উল শেয়ারার কাম স্টোর কিপার",16],["শীপ এটেনডেন্ট",20],["ব্যবস্থাপক (নন ক্যাডার)",7],["সহকারী ব্যস্থাপক (নন ক্যাডার)",9],["প্রধান সহকারী কাম হিসাব রক্ষক",14],["কম্পাউন্ডার",15],["মিল্ক রেকর্ডার",17],["ক্যাশপিয়ন",20],["পিগ এটেনডেন্ট",20],["সহযোগী অধ্যাপক (ক্যাডার পদ)",5],["সহকারী অধ্যাপক (এনাটমি, ফিজিওলজি, প্যাথলজি ও প্যারাসাইটোলজি, ফার্মাকোলজি, মাইক্রোবায়োলজি, পোল্ট্রি সায়েন্স, নিউট্রিশন, থেরিওজেনোলজি ইত্যাদি) (ক্যাডার পদ)",6],["প্রভাষক (এনাটমি, ফিজিওলজি, প্যাথলজি ও প্যারাসাইটোলজি, ফার্মাকোলজি, মাইক্রোবায়োলজি, পোল্ট্রি সায়েন্স, নিউট্রিশন, থেরিওজেনোলজি ইত্যাদি) (ক্যাডার পদ)",9],["ফিজিক্যাল ইন্সট্রাকটর (নন ক্যাডার পদ)",9],["রিসার্চ অফিসার (ক্যাডার পদ)",9],["হোস্টেল সুপারভাইজার",13],["লাইব্রেরী এটেনডেন্ট",20],["সহকারী অধ্যাপক (ক্যাডার পদ)",6],["প্রভাষক (ক্যাডার পদ)",9],["ফিজিক্যাল ইন্সট্রাক্টর (নন ক্যাডার পদ)",9],["ল্যাবরেটরী টেকনিশিয়ান (উচ্চতর স্কেল)",14],["ভেটিরিনারি টেকনিশয়ান (রেডিওগ্রাফী, প্যাথলজি, মাইক্রোবায়োলজি, সনোলজি, প্যারাসাইটোলজি)",14],["হাসপাতাল এটেনডেন্ট",20],["ইনস্ট্রাক্টর (নন ক্যাডার)",8],["লাইভস্টক অফিসার (নন ক্যাডার)",9],["ইনস্ট্রাক্টর (নন ক্যাডার)",9],["ফিজিক্যাল ইন্সট্রাক্টর (নন ক্যাডার)",9],["ভেটেরিনারি ফিল্ড এসিসটেন্ট",14],["ডেইরী এটেনডেন্ট",19],["প্রভাষক (এনাটমি, ফিজিওলজি, প্যাথলজি ও প্যারাসাইটোলজি, ফার্মাকোলজি, মাইক্রোবায়োলজি, পোল্ট্রি সায়েন্স, ডেইরী সায়েন্স, নিউট্রিশন, থেরিওজেনোলজি) (ক্যাডার পদ)",9],["পাম্প চালক",17],["ইনসেমিনেটর",18],["অধ্যক্ষ (ক্যাডার পদ)",3],["প্রিন্সিপাল (ক্যাডার পদ)",4],["চীফ ইনস্ট্রাকটর (ক্যাডার পদ)",5],["সিনিয়র ইনস্ট্রাকটর (ক্যাডার পদ)",6],["ইনস্ট্রাকটর (লাইভস্টক) নন ক্যাডার পদ",9],["ইনস্ট্রাকটর (সায়েন্স) নন ক্যাডার পদ",9],["ইনস্ট্রাকটর (হিউম্যানিটিস) নন ক্যাডার পদ",9],["সহকারী প্রোগ্রামার (নন ক্যাডার পদ)",9],["জুনিয়র ইনস্ট্রাকটর",10],["লাইব্রেরিয়ান",10],["ডেমনস্ট্রেটর",11],["প্রশাসনিক কর্মকর্তা",11],["ফিজিক্যাল ইন্সট্রাক্টর (নন ক্যাডার পদ)",14],["ফিল্ড এসিসটেন্ট ( এ,আই)",14],["একাউনটেন্ট",14],["পাম্প অপারেটর",19],["প্রিন্সিপাল",4],["চীফ ইনস্ট্রাকটর",5],["সিনিয়র ইনস্ট্রাকটর",6],["এনিমেল প্রোডাকশন অফিসার",9],["ইনস্ট্রাকটর (লাইভস্টক)",9],["ইনস্ট্রাকটর (সায়েন্স) নন ক্যাডার",9],["ইনস্ট্রাকটর (হিউম্যানিটিস) নন ক্যাডার",9],["ফিজিক্যাল ইন্সট্রাক্টর (নন ক্যাডার)",14],["সিনিয়র ইনস্ট্রাকটর (হিউম্যানিটিস) (ক্যাডার পদ)",6],["সিনিয়র ইনস্ট্রাকটর (আর্টস) নন ক্যাডার",6],["ইনস্ট্রাকটর (লাইভস্টক) (ক্যাডার পদ)",9],["মেডিক্যাল অফিসার (নন ক্যাডার পদ)",9],["এসিসটেন্ট প্রোগ্রামার (নন ক্যাডার পদ)",9],["মেডিকেল এ্যাসিসটেন্ট",13],["অধ্যক্ষ (ক্যাডার পদ)",4],["লেকচারার (ক্যাডার পদ)",9],["ওভারশিয়ার",12],["মেডিকেল এসি্সটেন্ট",16],["ইলেকট্রিশিয়ান কাম পাম্প অপারেটর",17]],"O":[[0,25,"0:1,1:5,2:1,3:4,4:1,5:1,6:4,7:17,8:25,9:2,10:1,11:1,12:1,13:2,14:2,15:50,16:1,17:3,18:2,19:4,20:1,21:1,22:1,23:1,24:5,25:1,26:4,27:1,28:1,29:1,30:5,31:2,32:1,33:1,34:1,35:5,36:2,37:5,38:1,39:1,40:1,41:2,42:6,43:1,44:3,45:1,46:2,47:1,48:1,49:1,50:1,51:1,52:1,53:13,54:1,55:3,56:1,57:1,58:4,59:4,60:2,61:19,62:2",0],[0,25,"1:1,63:1,64:1,65:1,17:1,66:1,67:4,16:1,18:2,68:1,69:1,70:1,71:1,72:1,73:1,26:1,74:1,27:1,75:3,76:1,77:1,78:1,79:1,80:1,81:1,35:1,82:1,83:1,84:2,85:1,86:1,87:1,88:1,89:1,90:1,91:3,92:1,93:1,94:1,53:5,95:1,96:2,50:1,55:3,97:2,98:1,99:1,100:1,101:1,102:1,103:1,104:1,105:1,56:1,106:4,58:1,107:1,108:1,109:1,110:2,111:2,112:1,113:6,114:2,115:25,116:7,117:1,118:1,119:32,120:14,60:43,121:3,61:9,62:7,122:1,123:2,124:1",1],[0,50,"16:1,79:1,125:1,53:1,126:1,127:3,61:2,60:6",2],[0,25,"128:1,103:2,53:1,107:1,122:2",3],[0,8,"128:1,103:2,53:1,107:1,122:2",3],[0,13,"128:1,103:2,53:1,107:1,122:2",3],[0,52,"128:1,103:1,53:1,107:1",3],[0,52,"128:1,103:1,53:1,107:1",3],[0,49,"128:1,103:1,53:1,107:1",3],[0,47,"128:1,103:1,53:1,107:1",3],[0,61,"128:1,103:1,53:1,107:1",3],[0,40,"128:1,103:1,53:1,107:1",3],[0,11,"128:1,103:1,53:1,107:1",3],[0,2,"128:1,103:1,53:1,107:1",3],[0,9,"128:1,103:1,53:1,107:1",3],[0,18,"128:1,103:1,53:1,107:1",3],[0,10,"128:1,103:1,53:1,107:1",3],[0,5,"128:1,103:1,53:1,107:1",3],[0,61,"128:1,103:1,53:1,107:1",3],[0,13,"128:1,103:1,53:1,107:1",3],[0,25,"128:1,103:1,53:1,107:1",3],[0,47,"128:1,103:1,53:1,107:1",3],[0,51,"128:1,103:1,53:1,107:1",3],[0,61,"128:1,103:1,53:1,107:1",3],[0,61,"128:1,103:1,53:1",3],[0,60,"128:1,103:1,53:1",3],[0,16,"128:1,103:1,53:1",3],[0,25,"129:1,130:2,131:1,38:1,125:1,61:1",4],[1,25,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:2,60:1,62:1",5],[1,42,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,61:2,60:1",5],[1,13,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:1,60:1,62:1",5],[1,61,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:2,60:1,62:1",5],[1,58,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:2,60:1",5],[1,50,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:1",5],[1,1,"1:1,132:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:2,60:1,62:1",5],[1,38,"1:1,3:1,133:1,27:1,35:1,42:1,134:1,53:1,55:1,61:1,60:1,62:1",5],[1,25,"135:1,136:1,137:1,138:1,139:1,125:2,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,22,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,30,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,27,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,26,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,31,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,28,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,32,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,33,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,29,"135:1,136:1,137:1,138:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,23,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,24,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,21,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,140:1,61:1,60:1",6],[1,42,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,41,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,40,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,43,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,13,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,10,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,19,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,140:1,61:1,60:2",6],[1,12,"135:1,136:1,137:1,138:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,17,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,11,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,14,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,18,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,15,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,20,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,16,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,61,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,62,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,140:1,61:1,60:1",6],[1,63,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,141:1,61:1,60:2",6],[1,60,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,58,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,55,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,54,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,52,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,57,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,53,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,56,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,141:1,61:1,60:2",6],[1,59,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,50,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,44,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,45,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,48,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,51,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,47,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,46,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,49,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,60:1,61:1",6],[1,1,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,141:1,61:1,60:2",6],[1,5,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,61:1,60:2",6],[1,9,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:2,60:1",6],[1,8,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,3,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,6,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,4,"135:1,136:1,137:1,138:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,0,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,7,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,2,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,38,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:1",6],[1,39,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:1",6],[1,34,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,36,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,140:1,61:1,60:2",6],[1,35,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,37,"135:1,136:1,137:1,138:1,139:1,125:1,46:1,50:1,53:1,55:1,61:1,60:2",6],[1,25,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ধামরাই"],[1,25,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"সাভার"],[1,25,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কেরাণীগঞ্জ"],[1,25,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নবাবগঞ্জ"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রায়পুরা"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ফরিদপুর সদর"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মধুখালী"],[1,29,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মাদারীপুর সদর"],[1,32,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পাংশা"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কচুয়া"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"হাজীগঞ্জ"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রাঙ্গামাটি সদর"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কাউখালী"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কাপ্তাই"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বাঘাইছড়ি"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বিলাইছড়ি"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"জুরাইছড়ি"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নানিয়ারচর"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"খাগড়াছড়ি সদর"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দিঘীনালা"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মহালছড়ি"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বান্দরবান সদর"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নাইক্ষ্যংছড়ি"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রোয়াংছড়ি"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লামা"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নাটোর সদর"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"সিংড়া"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লালপুর"],[1,52,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গোমস্তাপুর"],[1,52,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নাচোল"],[1,52,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শিবগঞ্জ"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দিঘলিয়া"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বটিয়াঘাটা"],[1,2,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"আলমডাঙ্গা"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নাজিরপুর"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ভান্ডারিয়া"],[1,34,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নলছিটি"],[1,34,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রাজাপুর"],[1,25,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দোহার"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শ্রীনগর"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নরসিংদী সদর"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শিবপুর"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ভাঙ্গা"],[1,23,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কাশিয়ানী"],[1,16,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ছাগলনাইয়া"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পানছড়ি"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"আলীকদম"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শরীয়তপুর সদর"],[1,16,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ফেনী সদর"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রাজস্থলী"],[1,27,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"আড়াইহাজার"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পলাশ"],[1,27,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বন্দর"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মনোহরদী"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শাহরাস্তি"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মানিকছড়ি"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মাটিরাঙ্গা"],[1,24,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"ঘাটাইল"],[1,21,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"কিশোরগঞ্জ সদর"],[1,11,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"চান্দিনা"],[1,57,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"গাবতলী"],[1,8,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"ঝিকরগাছা"],[1,28,"142:1,16:1,143:1,86:1,144:2,145:1,53:1,107:1,61:1",7,"নগরকান্দা"],[1,23,"142:1,16:1,143:1,86:1,144:2,145:1,53:1,107:1,61:1",7,"টুংগীপাড়া"],[1,22,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"গাজীপুর সদর"],[1,22,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"শ্রীপুর"],[1,22,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"কাপাসিয়া"],[1,22,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কালিগঞ্জ"],[1,22,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"কালিয়াকৈর"],[1,27,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নারায়ণগঞ্জ সদর"],[1,27,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রূপগঞ্জ"],[1,27,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"সোনারগাঁ"],[1,30,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"মানিকগঞ্জ সদর"],[1,30,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"দৌলতপুর"],[1,30,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"হরিরামপুর"],[1,30,"142:1,16:1,143:1,86:1,144:9,145:1,51:1,107:1,61:1",7,"সাটুরিয়া"],[1,30,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ঘিওর"],[1,30,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"শিবালয়"],[1,30,"142:1,16:1,143:1,86:1,144:11,145:1,51:1,107:1,61:1",7,"সিঙ্গাইর"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মুন্সীগঞ্জ সদর"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"সিরাজদিখান"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,53:1,107:1,61:1",7,"লৌহজং"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গজারিয়া"],[1,31,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"টংগীবাড়ি"],[1,26,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বেলাবো"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"সদরপুর"],[1,28,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"সালথা"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"আলফাডাঙ্গা"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বোয়ালমারী"],[1,28,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চরভদ্রাসন"],[1,23,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গোপালগঞ্জ সদর"],[1,29,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রাজৈর"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চাঁদপুর সদর"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"থানচি"],[1,23,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"কোটালীপাড়া"],[1,32,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"বালিয়াকান্দি"],[1,23,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,53:1,107:1,61:1",7,"মুকসুদপুর"],[1,29,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শিবচর"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নড়িয়া"],[1,29,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"কালকিনি"],[1,32,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,53:1,107:1,61:1",7,"রাজবাড়ী সদর"],[1,32,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1",7,"কালুখালী"],[1,32,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গোয়ালন্দ"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"জাজিরা"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"গোসাইরহাট"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ভেদরগঞ্জ"],[1,33,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ডামুড্যা"],[1,24,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"টাঙ্গাইল সদর"],[1,24,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বাসাইল"],[1,21,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"হোসেনপুর"],[1,24,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"ভুয়াপুর"],[1,24,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"গোপালপুর"],[1,21,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"তাড়াইল"],[1,24,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"নাগরপুর"],[1,24,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"মধুপুর"],[1,24,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ধনবাড়ি"],[1,24,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"মির্জাপুর"],[1,24,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"দেলদুয়ার"],[1,24,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সখিপুর"],[1,24,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"কালিহাতী"],[1,21,"142:1,16:1,143:1,86:1,144:9,145:1,51:1,107:1,61:1",7,"ইটনা"],[1,21,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"পাকুন্দিয়া"],[1,21,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ভৈরব"],[1,21,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"কটিয়াদী"],[1,21,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"কুলিয়ারচর"],[1,21,"142:1,16:1,143:1,86:1,144:11,145:1,51:1,107:1,61:1",7,"করিমগঞ্জ"],[1,21,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"বাজিতপুর"],[1,21,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"অষ্টগ্রাম"],[1,21,"142:1,16:1,143:1,86:1,144:7,145:1,51:1,107:1,61:1",7,"মিঠামইন"],[1,21,"142:1,16:1,143:1,86:1,144:7,145:1,51:1,107:1,61:1",7,"নিকলী"],[1,42,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,51:1,107:1,61:1",7,"ময়মনসিংহ সদর"],[1,42,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"গৌরীপুর"],[1,42,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"ফুলবাড়ীয়া"],[1,42,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"ভালুকা"],[1,42,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ধোবাউড়া"],[1,42,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"ত্রিশাল"],[1,42,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"মুক্তাগাছা"],[1,42,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"ফুলপুর"],[1,42,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1",7,"তারাকান্দা"],[1,42,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"হালুয়াঘাট"],[1,42,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"ঈশ্বরগঞ্জ"],[1,42,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"গফরগাঁও"],[1,42,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"নান্দাইল"],[1,40,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"জামালপুর সদর"],[1,40,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"ইসলামপুর"],[1,40,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সরিষাবাড়ী"],[1,40,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"দেওয়ানগঞ্জ"],[1,40,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"মেলান্দহ"],[1,40,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মাদারগঞ্জ"],[1,40,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বকশীগঞ্জ"],[1,43,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"শেরপুর সদর"],[1,43,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"নালিতাবাড়ী"],[1,43,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"নকলা"],[1,43,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"শ্রীবর্দী"],[1,43,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ঝিনাইগাতী"],[1,41,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"নেত্রকোণা সদর"],[1,41,"142:1,16:1,143:1,144:7,145:1,53:1,107:1,61:1",7,"বারহাট্টা"],[1,41,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"দুর্গাপুর"],[1,41,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"কেন্দুয়া"],[1,41,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"আটপাড়া"],[1,41,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মদন"],[1,41,"142:1,16:1,143:1,86:1,144:6,145:1,51:1,107:1,61:1",7,"খালিয়াজুরী"],[1,41,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কলমাকান্দা"],[1,41,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মোহনগঞ্জ"],[1,41,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"পূর্বধলা"],[1,13,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"হাটহাজারী"],[1,13,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"বাঁশখালী"],[1,13,"142:1,16:1,143:1,86:1,144:5,145:1,53:1",7,"কর্ণফুলী"],[1,13,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"রাঙ্গুনিয়া"],[1,13,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সীতাকুন্ড"],[1,13,"142:1,16:1,143:1,86:1,144:20,145:1,53:1,107:1,61:1",7,"পটিয়া"],[1,13,"142:1,16:1,143:1,86:1,144:13,53:1,107:1,61:1",7,"সন্দ্বীপ"],[1,13,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"বোয়ালখালী"],[1,13,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"আনোয়ারা"],[1,13,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"চন্দনাইশ"],[1,13,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"সাতকানিয়া"],[1,13,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"লোহাগাড়া"],[1,13,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"মীরসরাই"],[1,13,"142:1,16:1,143:1,86:1,144:16,145:1,53:1,107:1,61:1",7,"ফটিকছড়ি"],[1,13,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"রাউজান"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কক্সবাজার সদর"],[1,10,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"পেকুয়া"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চকোরিয়া"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"উখিয়া"],[1,10,"142:1,16:1,143:1,144:3,145:1,53:1,107:1,61:1",7,"কুতুবদিয়া"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মহেশখালী"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রামু"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রামগড়"],[1,10,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"টেকনাফ"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বরকল"],[1,19,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লংগদু"],[1,12,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1",7,"গুইমারা"],[1,12,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লক্ষীছড়ি"],[1,17,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রুমা"],[1,11,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,51:1,107:1,61:1",7,"আদর্শ সদর"],[1,11,"142:2,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"সদর দক্ষিণ"],[1,11,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বুড়িচং"],[1,11,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মেঘনা"],[1,11,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"মনোহরগঞ্জ"],[1,11,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"তিতাস"],[1,11,"142:1,16:1,143:1,86:1,144:7,145:1,53:1",7,"লালমাই"],[1,11,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"দাউদকান্দি"],[1,11,"142:1,16:1,143:1,86:1,144:20,145:1,53:1,107:1,61:1",7,"মুরাদনগর"],[1,11,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"দেবিদ্বার"],[1,11,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"চৌদ্দগ্রাম"],[1,11,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"লাকসাম"],[1,11,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ব্রাহ্মণপাড়া"],[1,11,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"হোমনা"],[1,11,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"বরুড়া"],[1,11,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"নাঙ্গলকোট"],[1,18,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"ব্রাহ্মণবাড়িয়া সদর"],[1,18,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"কসবা"],[1,18,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"নাসিরনগর"],[1,18,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"বাঞ্ছারামপুর"],[1,18,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"সরাইল"],[1,18,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"আশুগঞ্জ"],[1,18,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1",7,"বিজয়নগর"],[1,18,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"আখাউড়া"],[1,18,"142:1,16:1,143:1,86:1,144:21,145:1,53:1,107:1,61:1",7,"নবীনগর"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"হাইমচর"],[1,14,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"মতলব উত্তর"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মতলব দক্ষিণ"],[1,14,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ফরিদগঞ্জ"],[1,15,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"নোয়াখালী সদর"],[1,15,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সুবর্ণচর"],[1,15,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কবিরহাট"],[1,15,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"সোনাইমুড়ী"],[1,15,"142:1,16:1,143:1,86:1,144:16,145:1,53:1,107:1,61:1",7,"বেগমগঞ্জ"],[1,15,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"হাতিয়া"],[1,15,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"সেনবাগ"],[1,15,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"কোম্পানীগঞ্জ"],[1,15,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"চাটখিল"],[1,16,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"সোনাগাজী"],[1,16,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"ফুলগাজী"],[1,16,"142:1,16:1,143:1,144:3,145:1,53:1,107:1,61:1",7,"পরশুরাম"],[1,16,"142:1,16:1,143:1,144:3,145:1,53:1,107:1,61:1",7,"দাগনভূঞা"],[1,20,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লক্ষ্মীপুর সদর"],[1,20,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রায়পুরা"],[1,20,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রামগতি"],[1,20,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"রামগঞ্জ"],[1,20,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"কমলনগর"],[1,61,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"সিলেট সদর"],[1,61,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বালাগঞ্জ"],[1,61,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"দক্ষিণ সুরমা"],[1,61,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1",7,"ওসমানীনগর"],[1,61,"142:1,16:1,143:1,144:9,145:1,53:1,107:1,61:1",7,"বিয়ানীবাজার"],[1,61,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বিশ্বনাথ"],[1,61,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"কোম্পানীগঞ্জ"],[1,61,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"ফেঞ্চুগঞ্জ"],[1,61,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"গোয়াইনঘাট"],[1,61,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"গোলাপগঞ্জ"],[1,61,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"জৈন্তাপুর"],[1,61,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"কানাইঘাট"],[1,61,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"জকিগঞ্জ"],[1,60,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মৌলভীবাজার সদর"],[1,60,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"জুড়ি"],[1,60,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বড়লেখা"],[1,60,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কমলগঞ্জ"],[1,60,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কুলাউড়া"],[1,60,"142:1,16:1,143:1,86:1,144:3,53:1,107:1,61:1",7,"রাজনগর"],[1,60,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শ্রীমঙ্গল"],[1,63,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"হবিগঞ্জ সদর"],[1,63,"142:1,16:1,143:1,86:1,144:3,145:1,53:1",7,"শায়েস্তাগঞ্জ"],[1,63,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"নবীগঞ্জ"],[1,63,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বাহুবল"],[1,63,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"আজমিরিগঞ্জ"],[1,63,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"বানিয়াচং"],[1,63,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"লাখাই"],[1,63,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"চুনারুঘাট"],[1,63,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"মাধবপুর"],[1,62,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সুনামগঞ্জ সদর"],[1,62,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"দক্ষিণ সুনামগঞ্জ"],[1,62,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"বিশ্বম্ভরপুর"],[1,62,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"ছাতক"],[1,62,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"জগন্নাথপুর"],[1,62,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"দোয়ারাবাজার"],[1,62,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"তাহিরপুর"],[1,62,"142:1,16:1,143:1,144:9,145:1,53:1,107:1,61:1",7,"ধর্মপাশা"],[1,62,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"জামালগঞ্জ"],[1,62,"142:1,16:1,86:1,144:4,145:1,53:1,107:1,61:1",7,"শাল্লা"],[1,62,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"দিরাই"],[1,58,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"তানোর"],[1,58,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"মোহনপুর"],[1,58,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"দুর্গাপুর"],[1,58,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"পবা"],[1,58,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"বাগমারা"],[1,58,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"গোদাগাড়ী"],[1,58,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"পুঠিয়া"],[1,58,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বাঘা"],[1,58,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"চারঘাট"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বড়াইগ্রাম"],[1,55,"142:1,16:1,143:1,86:1,144:1,145:1,53:1",7,"নলডাঙ্গা"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বাগাতিপাড়া"],[1,55,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গুরুদাসপুর"],[1,52,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চাঁপাইনবাবগঞ্জ সদর"],[1,52,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ভোলাহাট"],[1,54,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"নওগাঁ সদর"],[1,54,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"রাণীনগর"],[1,54,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"পোরশা"],[1,54,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"সাপাহার"],[1,54,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"মহাদেবপুর"],[1,54,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বদলগাছী"],[1,54,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"আত্রাই"],[1,54,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"মান্দা"],[1,54,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"নিয়ামতপুর"],[1,54,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"পত্নিতলা"],[1,54,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ধামইরহাট"],[1,57,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"বগুড়া সদর"],[1,57,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"দুপচাচিঁয়া"],[1,57,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"শাজাহানপুর"],[1,57,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"শিবগঞ্জ"],[1,57,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"সোনাতলা"],[1,57,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"আদমদিঘি"],[1,57,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"কাহালু"],[1,57,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"শেরপুর"],[1,57,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"ধুনট"],[1,57,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"সারিয়াকান্দি"],[1,57,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"নন্দিগ্রাম"],[1,53,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"জয়পুরহাট সদর"],[1,53,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"আক্কেলপুর"],[1,53,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"কালাই"],[1,53,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"ক্ষেতলাল"],[1,53,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"পাঁচবিবি"],[1,56,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"পাবনা সদর"],[1,56,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"সাঁথিয়া"],[1,56,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"চাটমোহর"],[1,56,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"সুজানগর"],[1,56,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ঈশ্বরদী"],[1,56,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"ভাঙ্গুড়া"],[1,56,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"বেড়া"],[1,56,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"আটঘরিয়া"],[1,56,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"ফরিদপুর"],[1,59,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"সিরাজগঞ্জ সদর"],[1,59,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"চৌহালি"],[1,59,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"শাহজাদপুর"],[1,59,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"রায়গঞ্জ"],[1,59,"142:1,16:1,143:1,86:1,144:4,145:1,53:1,107:1,61:1",7,"কামারখন্দ"],[1,59,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"তাড়াশ"],[1,59,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"কাজীপুর"],[1,59,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বেলকুচি"],[1,59,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"উল্লাপাড়া"],[1,50,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"রংপুর সদর"],[1,50,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"তারাগঞ্জ"],[1,50,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"গংগাচড়া"],[1,50,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"পীরগঞ্জ"],[1,50,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"কাউনিয়া"],[1,50,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"মিঠাপুকুর"],[1,50,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"বদরগঞ্জ"],[1,50,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"পীরগাছা"],[1,45,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"গাইবান্ধা সদর"],[1,45,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"সাদুল্লাপুর"],[1,45,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"পলাশবাড়ী"],[1,45,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ফুলছড়ি"],[1,45,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"গোবিন্দগঞ্জ"],[1,45,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"সাঘাটা"],[1,45,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"সুন্দরগঞ্জ"],[1,44,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কুড়িগ্রাম সদর"],[1,44,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"নাগেশ্বরী"],[1,44,"142:1,16:1,143:1,144:9,145:1,53:1,107:1,61:1",7,"ভুরুঙ্গামারী"],[1,44,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"ফুলবাড়ী"],[1,44,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"রাজারহাট"],[1,44,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"উলিপুর"],[1,44,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"চিলমারী"],[1,44,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"রৌমারী"],[1,44,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"চর রাজিবপুর"],[1,51,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"লালমনিরহাট সদর"],[1,51,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কালীগঞ্জ"],[1,51,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"হাতীবান্ধা"],[1,51,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"পাটগ্রাম"],[1,51,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"আদিতমারী"],[1,48,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"নীলফামারী সদর"],[1,48,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"সৈয়দপুর"],[1,48,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"ডোমার"],[1,48,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"ডিমলা"],[1,48,"142:1,16:1,143:1,86:1,144:11,145:1,51:1,107:1,61:1",7,"জলঢাকা"],[1,48,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"কিশোরগঞ্জ"],[1,47,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"দিনাজপুর সদর"],[1,47,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"কাহারোল"],[1,47,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ফুলবাড়ী"],[1,47,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"হাকিমপুর"],[1,47,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"খানসামা"],[1,47,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"বিরল"],[1,47,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"চিরিরবন্দর"],[1,47,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"বীরগঞ্জ"],[1,47,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"বিরামপুর"],[1,47,"142:1,16:1,143:1,86:1,144:4,145:1,53:1,107:1,61:1",7,"ঘোড়াঘাট"],[1,47,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"নবাবগঞ্জ"],[1,47,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বোচাগঞ্জ"],[1,47,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"পার্বতীপুর"],[1,46,"142:1,16:1,143:1,86:1,144:21,145:1,53:1,107:1,61:1",7,"ঠাকুরগাঁও সদর"],[1,46,"142:1,16:1,143:1,86:1,144:10,51:1,107:1,61:1",7,"পীরগঞ্জ"],[1,46,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"রাণীশংকৈল"],[1,46,"142:1,16:1,143:1,86:1,144:6,145:1,51:1,107:1,61:1",7,"হরিপুর"],[1,46,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"বালিয়াডাঙ্গী"],[1,49,"142:1,16:1,143:1,86:1,144:10,145:1,51:1,107:1,61:1",7,"পঞ্চগড় সদর"],[1,49,"142:1,16:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"দেবীগঞ্জ"],[1,49,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"বোদা"],[1,49,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"আটোয়ারী"],[1,49,"142:1,16:1,143:1,86:1,144:8,51:1,107:1,61:1",7,"তেতুলিয়া"],[1,1,"142:1,16:1,143:1,86:1,144:2,145:1,53:1,107:1,61:1",7,"রূপসা"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ফুলতলা"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পাইকগাছা"],[1,1,"142:1,16:1,143:1,86:1,144:2,145:1,53:1,107:1,61:1",7,"তেরখাদা"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ডুমুরিয়া"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দাকোপ"],[1,1,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কয়রা"],[1,9,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"সাতক্ষীরা সদর"],[1,9,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"আশাশুনি"],[1,9,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"কলারোয়া"],[1,9,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"দেবহাটা"],[1,9,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"শ্যামনগর"],[1,9,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"তালা"],[1,9,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"কালিগঞ্জ"],[1,5,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"বাগেরহাট সদর"],[1,5,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"ফকিরহাট"],[1,5,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মোল্লাহাট"],[1,5,"142:1,16:1,143:1,86:1,144:4,145:1,51:1,107:1,61:1",7,"শরণখোলা"],[1,5,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"রামপাল"],[1,5,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"মোড়েলগঞ্জ"],[1,5,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"কচুয়া"],[1,5,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"মোংলা"],[1,5,"142:1,16:1,143:1,86:1,144:7,145:1,51:1,107:1,61:1",7,"চিতলমারী"],[1,8,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"যশোর সদর"],[1,8,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"শার্শা"],[1,8,"142:1,16:1,143:1,86:1,144:17,145:1,53:1,107:1,61:1",7,"মণিরামপুর"],[1,8,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"চৌগাছা"],[1,8,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"কেশবপুর"],[1,8,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"বাঘারপাড়া"],[1,8,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"অভয়নগর"],[1,4,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নড়াইল সদর"],[1,4,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লোহাগড়া"],[1,4,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"কালিয়া"],[1,6,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মাগুরা সদর"],[1,6,"142:1,16:1,143:1,86:1,144:2,145:1,51:1,107:1,61:1",7,"শালিখা"],[1,6,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"শ্রীপুর"],[1,3,"142:1,16:1,143:1,86:1,144:15,145:1,53:1,107:1,61:1",7,"ঝিনাইদহ সদর"],[1,3,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"কালীগঞ্জ"],[1,3,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"কোটচাঁদপুর"],[1,3,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"হরিণাকুন্ডু"],[1,3,"142:1,16:1,143:1,86:1,144:11,145:1,53:1,107:1,61:1",7,"মহেশপুর"],[1,3,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"শৈলকুপা"],[1,0,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"কুষ্টিয়া সদর"],[1,0,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"মিরপুর"],[1,0,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"কুমারখালী"],[1,0,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"খোকসা"],[1,0,"142:1,16:1,143:1,86:1,144:13,145:1,53:1,107:1,61:1",7,"দৌলতপুর"],[1,0,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"ভেড়ামারা"],[1,7,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মেহেরপুর সদর"],[1,6,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মহম্মদপুর"],[1,7,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"মুজিবনগর"],[1,7,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"গাংনী"],[1,2,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চুয়াডাঙ্গা সদর"],[1,2,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দামুড়হুদা"],[1,2,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"জীবননগর"],[1,38,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"গৌরনদী"],[1,38,"142:1,16:1,143:1,86:1,144:8,145:1,53:1,107:1,61:1",7,"বানারীপাড়া"],[1,38,"142:1,16:1,143:1,86:1,144:10,145:1,53:1,107:1,61:1",7,"বরিশাল সদর"],[1,38,"142:1,16:1,143:1,144:14,145:1,53:1,107:1,61:1",7,"বাকেরগঞ্জ"],[1,38,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"বাবুগঞ্জ"],[1,38,"142:1,16:1,143:1,86:1,144:9,145:1,53:1,107:1,61:1",7,"উজিরপুর"],[1,38,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"আগৈলঝড়া"],[1,38,"142:1,16:1,143:1,86:1,144:17,145:1,53:1,61:1",7,"মেহেন্দিগঞ্জ"],[1,38,"142:1,16:1,143:1,86:1,144:7,145:1,53:1,107:1,61:1",7,"মুলাদী"],[1,38,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"হিজলা"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"ভোলা সদর"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"দৌলতখান"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বোরহান উদ্দিন"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"চরফ্যাশন"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,61:1",7,"মনপুরা"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"তজুমদ্দিন"],[1,39,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"লালমোহন"],[1,34,"142:1,16:1,143:1,86:1,144:3,145:1,51:1,107:1,61:1",7,"ঝালকাঠি সদর"],[1,34,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কাঠালিয়া"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পিরোজপুর সদর"],[1,36,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1,61:1",7,"ইন্দুরকানী"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"কাউখালী"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"নেছারাবাদ"],[1,36,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"মঠবাড়ীয়া"],[1,35,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"পটুয়াখালী সদর"],[1,35,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"গলাচিপা"],[1,35,"142:1,16:1,143:1,86:1,144:14,145:1,53:1,107:1,61:1",7,"বাউফল"],[1,35,"142:1,16:1,143:1,86:1,144:12,145:1,53:1,107:1,61:1",7,"কলাপাড়া"],[1,35,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"দশমিনা"],[1,35,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"দুমকি"],[1,35,"142:1,16:1,143:1,86:1,144:5,145:1,53:1,107:1,61:1",7,"রাঙ্গাবালী"],[1,35,"142:1,16:1,143:1,86:1,144:6,145:1,53:1,107:1,61:1",7,"মির্জাগঞ্জ"],[1,37,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বরগুনা সদর"],[1,37,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"আমতলী"],[1,37,"142:1,16:1,143:1,86:1,144:1,145:1,53:1,107:1",7,"তালতলী"],[1,37,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বেতাগী"],[1,37,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"বামনা"],[1,37,"142:1,16:1,143:1,86:1,144:3,145:1,53:1,107:1,61:1",7,"পাথরঘাটা"],[1,25,"16:1,144:1,61:1",8],[1,25,"16:1,144:1,61:1",8],[1,25,"16:1,144:1,61:1",8],[1,13,"16:1,144:1,61:1",8],[1,13,"16:1,144:1,61:1",8],[1,13,"16:1,144:1,61:1",8],[1,58,"16:1,144:1,61:1",8],[1,1,"16:1,144:1,61:1",8],[1,25,"16:1,144:1,61:2",8],[0,24,"16:1,138:1,79:0,61:1",9],[0,25,"18:1,146:1,144:3,53:1,61:1",10],[0,25,"1:1,147:1,64:1,148:1,65:1,17:1,18:2,149:1,38:1,42:1,134:1,48:1,150:3,53:5,55:2,151:2,152:2,153:1,58:1,140:1,154:1,62:2,61:2",11],[0,25,"3:1,65:1,16:2,155:2,18:2,156:1,157:1,158:2,159:2,37:1,145:4,160:1,161:2,162:1,53:1,55:1,163:1,164:5,140:3,122:2,165:5",12],[0,58,"3:1,65:1,18:2,158:2,159:2,161:2,162:1,53:1",12],[0,13,"3:1,18:1,16:1,53:1,161:1,162:1,61:1",13],[0,28,"3:1,18:1,16:1,53:1,161:1,162:1",13],[0,1,"18:1,161:1",14],[0,57,"18:1,161:1",14],[0,61,"18:1,161:1",14],[0,50,"18:1,161:1",14],[0,38,"18:1,161:1",14],[1,25,"3:1,166:1,18:1,145:27,134:1,167:1,42:1,164:1,165:2,60:1",15],[1,28,"3:1,166:1,18:1,168:1,145:15,167:1,42:1,164:1,165:2,60:1,169:1",15],[1,42,"3:1,166:1,18:1,168:1,145:24,134:1,167:1,42:1,164:5,122:1,165:1,60:1,169:1",15],[1,40,"3:1,166:1,18:1,145:14,134:1,167:1,42:1,164:2,122:1,165:1,60:1,169:1",15],[1,24,"3:1,166:1,18:1,168:1,145:25,134:1,167:1,42:1,164:2,122:1,165:1,60:1,169:1",15],[1,11,"3:1,166:1,18:1,145:22,134:1,167:1,42:1,164:2,165:2,60:1,169:1",15],[1,61,"3:1,166:1,18:1,168:1,145:6,134:1,167:1,42:1,164:1,165:2,60:1,169:1",15],[1,13,"3:1,166:1,18:1,168:1,145:17,134:1,167:1,42:1,165:2,60:1",15],[1,17,"3:1,166:1,18:1,145:3,42:1,165:2,60:1",15],[1,12,"3:1,166:1,18:1,145:1,134:1,167:1,42:1,165:2,60:1",15],[1,15,"3:1,166:1,18:1,168:1,145:13,134:1,167:1,42:1,164:1,165:2,60:1,169:1",15],[1,57,"3:1,166:1,18:1,168:1,145:25,134:1,167:1,42:1,164:2,165:2,60:1,169:1",15],[1,50,"3:1,166:1,18:1,168:1,145:11,134:1,167:1,42:1,164:1,165:1,60:1",15],[1,46,"3:1,166:1,18:1,168:1,145:9,167:1,42:1,164:2,165:1,60:1,169:1",15],[1,58,"3:1,166:1,18:1,145:6,134:1,167:1,42:1,164:2,165:1,60:1,169:1",15],[1,56,"3:1,166:1,18:1,168:1,145:11,134:1,167:1,42:1,164:3,60:1,169:1",15],[1,1,"3:1,166:1,18:1,168:1,145:5,134:1,167:1,42:1,164:3,165:2,60:1,169:1",15],[1,0,"3:1,166:1,18:1,168:1,145:8,134:1,167:1,42:1,165:2,60:1,169:1",15],[1,8,"3:1,166:1,18:1,168:1,145:9,134:1,167:1,42:1,164:1,165:1,60:1",15],[1,38,"3:1,166:1,18:1,145:8,134:1,167:1,42:1,164:1,165:2,60:1",15],[1,35,"3:1,166:1,18:1,168:1,145:2,134:1,167:1,42:1,164:1,122:1,165:2,169:1",15],[1,30,"3:1,170:1,18:1,145:10,42:1",15],[1,26,"3:1,170:1,18:1,145:8,42:1",15],[1,32,"3:1,170:1,18:1,145:8,42:1",15],[1,21,"3:1,170:1,18:1,145:8,42:1",15],[1,47,"3:1,170:1,18:1,145:8,42:1",15],[1,27,"3:1,170:1,18:1,145:6,42:1",15],[1,59,"3:1,170:1,18:1,145:6,42:1",15],[1,18,"3:1,170:1,18:1,145:5,42:1",15],[1,54,"3:1,170:1,18:1,145:5,42:1",15],[1,22,"3:1,170:1,18:1,145:4,42:1",15],[1,29,"3:1,170:1,18:1,145:4,42:1",15],[1,41,"3:1,170:1,18:1,145:4,42:1",15],[1,44,"3:1,170:1,18:1,145:3,42:1",15],[1,6,"3:1,170:1,18:1,145:3,42:1",15],[1,31,"3:1,170:1,18:1,145:2,42:1",15],[1,10,"3:1,170:1,18:1,145:2,42:1",15],[1,63,"3:1,170:1,18:1,145:2,42:1",15],[1,23,"3:1,170:1,18:1,145:1,42:1",15],[1,48,"3:1,170:1,18:1,145:1,42:1",15],[1,2,"3:1,170:1,18:1,145:1,42:1",15],[1,36,"3:1,170:1,18:1,145:1,42:1",15],[1,16,"3:1,170:1,145:12,42:1",15],[1,43,"3:1,170:1,145:11,42:1",15],[1,14,"3:1,170:1,145:11,42:1",15],[1,20,"3:1,170:1,145:9,42:1",15],[1,45,"3:1,170:1,145:8,42:1",15],[1,53,"3:1,170:1,145:6,42:1",15],[1,9,"3:1,170:1,145:6,42:1",15],[1,49,"3:1,170:1,145:5,42:1",15],[1,3,"3:1,170:1,145:5,42:1",15],[1,55,"3:1,170:1,145:4,42:1",15],[1,52,"3:1,170:1,145:3,42:1",15],[1,5,"3:1,170:1,145:2,42:1",15],[1,33,"3:1,170:1,145:1,42:1",15],[1,19,"3:1,170:1,145:1,42:1",15],[1,62,"3:1,170:1,145:1,42:1",15],[1,60,"3:1,170:1,145:1,42:1",15],[1,51,"3:1,170:1,145:1,42:1",15],[1,4,"3:1,170:1,145:1,42:1",15],[1,7,"3:1,170:1,145:1,42:1",15],[1,39,"3:1,170:1,145:1,42:1",15],[1,34,"3:1,170:1,145:1,42:1",15],[1,37,"3:1,170:1,145:1,42:1",15],[0,25,"1:1,171:1,172:2,16:4,173:3,174:1,175:1,176:1,177:2,178:1,179:1,180:1,181:1,182:1,183:1,86:6,125:1,184:1,134:1,53:1,185:1,55:2,186:1,107:2,140:1,187:3,188:1,120:1,62:1,60:2,61:2,121:1",16],[1,25,"171:1,189:1,190:1,53:1,61:1",17],[1,22,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,30,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,27,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,31,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,26,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,21,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,42,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,40,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,15,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,20,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,18,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,61,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,59,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,50,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,47,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,46,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,3,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,28,"171:1,190:1,53:1,55:1,61:1",17],[1,33,"171:1,190:1,53:1,55:1,61:1",17],[1,23,"171:1,190:1,53:1,55:1,61:1",17],[1,54,"171:1,190:1,53:1,55:1,61:1",17],[1,56,"171:1,190:1,53:1,55:1,61:1",17],[1,1,"171:1,190:1,53:1,55:1,61:1",17],[1,9,"171:1,190:1,53:1,55:1,61:1",17],[1,4,"171:1,190:1,53:1,55:1,61:1",17],[1,0,"171:1,190:1,53:1,55:1,61:1",17],[1,2,"171:1,190:1,53:1,55:1,61:1",17],[1,29,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,41,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,13,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,16,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,63,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,34,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,52,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,44,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,45,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,49,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,8,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,6,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,38,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,39,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,43,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,62,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,51,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,7,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,37,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,24,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,60,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,53,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,32,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,58,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,14,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,10,"171:1,190:1,53:1,61:1",17],[1,19,"171:1,189:1,190:1,53:1,55:1,61:1",17],[1,12,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,17,"171:1,189:1,190:1,53:1,61:1",17],[1,11,"171:1,189:1,190:1,53:1,55:1,187:1,61:1",17],[1,55,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,57,"171:1,189:1,190:1,53:1,55:1,107:1,187:1,61:1",17],[1,48,"171:1,189:1,190:1,53:1,187:1,61:1",17],[1,5,"171:1,190:1,53:1,55:1,187:1,61:1",17],[1,36,"171:1,190:1,53:1,55:1,61:1",17],[1,35,"171:1,189:1,190:1,53:1,61:1",17],[0,25,"1:1,191:1,192:2,38:1,193:1,91:1,194:2,99:2,55:2,59:4,62:1,60:2,61:1",18],[0,25,"195:1,196:5,64:20,197:1,65:14,18:46,198:1,199:1,35:1,37:2,125:1,200:4,53:15,201:1,161:47,202:2,55:5,152:8,153:12,203:4,204:1,205:30,141:2,206:1,207:1,60:1,61:3,62:3",19],[0,11,"208:1,65:1,209:3,210:5,211:2,125:1,134:1,161:5,201:1,212:1,141:2,206:1,61:1,60:2",20],[0,25,"64:1,18:2,161:2,152:4,205:2,187:1,60:1,61:1",21],[0,30,"213:1,65:1,18:3,200:5,53:1,161:2,55:1,152:2,205:1,141:1,61:1,60:1,62:1",22],[0,38,"213:1,65:1,18:3,200:5,53:1,161:2,55:1,152:2,205:1,141:1,61:1,62:1",22],[0,53,"213:1,65:1,18:3,200:5,53:1,161:2,55:1,152:2,205:1,141:1,61:1,60:1,62:1",22],[0,16,"213:1,65:1,18:3,200:3,53:1,161:2,55:1,152:1,153:1,205:1,141:1,61:1,60:1,62:1",22],[0,61,"213:1,65:1,18:1,200:5,214:3,53:1,61:1",22],[0,45,"213:1,65:1,18:1,200:4,214:1,53:1,62:1,61:1",22],[0,59,"213:3,65:9,161:3,61:1",22],[0,13,"213:3,65:9,161:3,61:1",22],[0,8,"213:3,65:9,161:3,61:1",22],[0,23,"215:1,216:1,217:2,218:2,219:1,86:1,103:2,53:1,201:1,220:1,107:1,205:1,61:1,62:2,60:2",23],[0,25,"1:1,3:1,221:1,222:1,223:1,208:1,224:1,225:4,168:1,27:1,38:1,226:4,42:1,134:1,139:1,53:2,227:1,55:2,126:1,228:4,229:12,230:2,60:3,61:2,62:1",24],[0,13,"3:1,231:1,232:1,233:1,234:1,235:1,226:2,139:1,134:1,42:1,53:1,55:1,236:1,52:1,237:4,229:4,230:2,238:1,228:3,60:2,61:1,62:1",25],[0,58,"3:1,231:1,232:1,233:1,234:1,235:1,226:2,139:1,134:1,42:1,53:1,55:1,52:1,237:4,229:4,230:2,238:1,60:2,61:1,62:2",25],[0,25,"3:1,233:1,239:2,226:3,139:1,134:1,53:1,55:1,52:1,229:7,230:2,60:2,61:1,62:1",26],[0,50,"3:1,233:1,239:2,226:2,139:1,134:1,53:1,55:1,52:1,229:7,240:3,230:2,228:3,60:2,61:1,62:1",26],[0,53,"3:1,233:1,239:2,226:2,139:1,134:1,53:1,55:1,52:1,229:6,230:2,60:2,61:1,62:1",26],[0,61,"3:1,233:1,239:2,226:2,139:1,134:1,53:1,55:1,52:1,229:5,230:2,61:1,60:2",26],[0,8,"3:1,233:1,239:2,226:2,139:1,134:1,53:1,55:1,52:1,229:6,240:4,230:2,228:3,60:2,61:1,62:1",26],[0,11,"3:1,233:1,239:2,226:2,139:1,134:1,53:1,55:1,52:1,229:3,240:3,230:2,60:2,61:1,62:1",26],[0,13,"3:1,233:1,239:2,226:2,134:1,53:1,52:1,229:4,230:2,60:2,61:1,62:1",26],[0,38,"3:1,233:1,239:2,226:2,134:1,53:1,55:1,52:1,229:4,240:2,230:2,60:2,61:1,62:1",26],[0,57,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:3,230:2,240:4,60:2,62:1,61:1",26],[0,29,"241:1,239:1,226:2,53:1,55:1,52:1,229:1,230:1,60:2,61:1,62:2",26],[0,28,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,240:3,60:2,62:1,61:1",26],[0,32,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,60:2,61:1,62:1",26],[0,59,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,60:2,61:1,62:1",26],[0,24,"241:1,239:1,226:2,139:1,53:1,52:1,229:1,230:1,240:3,60:2,62:1,61:1",26],[0,15,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,240:1,60:2,62:1,61:1",26],[0,19,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,240:1,60:2,62:1,61:1",26],[0,46,"241:1,239:1,226:2,139:1,53:1,55:1,52:1,229:1,230:1,60:2,61:1,62:1",26],[0,21,"241:1,239:1,226:2,139:1,53:1,55:2,52:1,229:2,230:1,60:2,61:1,62:1",26],[0,2,"241:1,239:1,226:2,53:1,55:1,52:1,229:1,230:1,240:1,61:1,62:1",26],[0,56,"241:1,239:1,226:2,139:1,53:1,52:1,229:1,230:1,240:3,60:2,62:1,61:1",26],[0,47,"241:1,239:1,242:1,226:2,139:1,53:1,55:1,52:1,229:2,240:3,60:2,62:1,61:1",26],[0,0,"241:1,239:1,226:3,53:1,55:1,52:1,229:2,60:2,61:1,62:1",26],[0,35,"241:1,239:1,242:1,226:2,139:1,53:1,52:1,229:2,240:2,60:1,62:1,61:1",26],[0,30,"241:1,239:1,242:1,226:2,139:1,53:1,229:2,60:1,61:1",26],[0,44,"241:1,239:1,242:1,226:3,53:1,229:3,60:1,61:1",26],[0,52,"241:1,239:1,242:1,226:1,139:1,53:1,229:2,60:1,61:1",26],[0,9,"241:1,239:1,242:1,226:2,139:1,53:1,229:2,60:1,61:1",26],[0,5,"241:1,239:1,242:1,226:2,139:1,53:1,229:2,60:1,61:1",26],[0,23,"241:1,239:1,242:1,226:2,139:1,53:1,229:2,60:1,61:1",26],[0,40,"241:1,239:1,242:1,226:2,139:1,53:1,229:2,60:1,61:1",26],[0,27,"3:1,239:2,226:2,139:1,50:1,53:1,55:1,52:1,230:2,229:2,60:2,62:1,61:1",27],[0,1,"3:1,208:1,239:2,226:2,139:1,46:1,53:1,55:1,52:1,229:7,230:2,60:2,62:1,61:1",28],[0,54,"3:1,239:1,226:1,134:1,46:1,53:1,212:1,240:5,230:1,60:1,62:1,61:1",28],[0,16,"3:1,239:1,226:1,134:1,46:1,53:1,212:1,240:5,230:1,62:1,61:1",28],[0,38,"243:1,208:1,239:1,226:1,134:1,53:1",29],[0,19,"208:1,239:1,234:1,226:1,134:1,53:1",29],[0,62,"208:1,239:1,226:1,134:1,53:1",29],[0,42,"208:1,239:1,234:1,226:1,134:1,53:1",29],[0,41,"208:1,239:1,234:1,226:1,134:1,53:1",29],[0,6,"208:1,239:1,234:1,226:1,134:1,53:1",29],[0,63,"208:1,239:1,226:1,134:1,53:1",29],[0,23,"208:1,239:1,226:1,134:1,53:1",29],[0,21,"208:1,239:1,226:1,134:1,53:1",29],[0,48,"208:1,239:1,226:1,134:1,53:1",29],[0,59,"208:1,239:1,226:1,134:1,53:1",29],[0,39,"208:1,239:1,226:1,134:1,53:1",29],[0,5,"208:1,239:1,226:1,134:1,53:1",29],[0,18,"208:1,239:1,226:1,134:1,53:1",29],[0,29,"244:1,239:1,226:1,134:1",29],[0,35,"244:1,239:1,226:1,134:1",29],[0,44,"244:1,239:1,134:1,53:1",29],[0,34,"234:1,226:1,53:1",30],[0,25,"1:1,245:1,246:1,247:1,248:1,249:1,250:1,251:2,18:5,16:4,252:1,253:1,26:1,254:1,255:3,256:2,257:4,258:3,259:1,159:1,37:1,38:1,42:2,86:2,145:1,134:3,260:1,261:2,262:2,263:2,264:2,265:4,47:1,53:3,266:2,99:1,267:3,268:22,55:1,100:1,220:1,202:4,269:2,270:16,271:1,272:2,273:1,274:5,275:1,276:1,277:2,111:1,126:3,107:2,278:1,279:1,280:3,141:1,281:1,282:6,283:4,284:2,285:2,286:8,287:73,288:2,289:1,290:1,291:1,292:10,238:1,60:12,62:20,61:4,120:4",31],[0,25,"293:1,294:1,134:2,46:1,295:2,53:2,296:1,297:1,298:1,61:2,299:1,300:1,62:1,60:2",32],[0,61,"3:1,166:1,251:1,16:1,168:1,145:2,86:1,301:1,302:1,42:1,134:1,46:1,295:1,303:1,53:1,274:1,304:1,55:1,305:1,52:1,306:1,126:1,282:4,283:1,187:1,307:9,289:1,60:2,288:1,123:3,291:1,61:1,62:1",33],[0,58,"3:1,308:1,166:1,168:1,309:1,145:1,86:1,310:1,311:16,301:1,312:1,46:2,134:1,50:1,53:1,313:1,274:1,314:1,55:1,315:1,316:2,305:1,271:1,107:1,317:1,283:4,207:1,318:2,287:14,319:1,60:3,320:1,291:1,321:4,61:1,62:2",34],[0,28,"3:1,166:1,322:1,323:1,168:1,145:1,324:1,86:1,325:2,301:1,326:1,46:1,134:1,327:1,328:1,50:1,53:1,314:1,52:1,271:3,107:2,329:1,283:2,330:1,318:2,331:1,287:6,332:1,60:4,333:1,321:2,61:1,62:2",35],[0,13,"3:1,166:1,334:1,145:1,190:2,325:2,125:1,40:1,335:1,134:1,336:1,337:1,338:2,236:1,306:1,339:1,107:1,340:1,341:1,342:3,343:11,344:12,345:1,60:4,280:1,61:1,62:1",36],[0,38,"3:1,166:1,334:1,145:1,190:2,325:2,125:1,40:1,335:1,134:1,336:1,337:1,338:2,236:1,306:1,107:1,340:1,341:1,342:3,343:11,344:12,345:1,60:6,123:1,61:1,62:1",36],[0,57,"3:1,166:1,334:1,145:1,190:2,325:2,125:1,40:1,335:1,134:1,336:1,337:1,338:2,236:1,306:1,339:1,107:1,340:1,341:1,342:3,343:8,344:11,345:1,60:3,280:1,61:1,62:1",36],[0,25,"16:1,86:1,190:1,134:2,53:1,55:1,346:6,347:1,348:3,61:1",37],[0,58,"16:1,349:1,86:1,190:1,134:1,53:1,346:5,348:3",37],[0,61,"16:1,349:1,86:1,134:1,53:1,346:5,347:1,348:3",37],[0,2,"16:1,349:1,86:1,190:1,134:1,53:1,346:5,348:3",37],[0,3,"16:1,86:1,134:1,53:1,346:3,347:1,348:2",37],[0,13,"16:1,190:1,134:1",37],[0,38,"16:1,190:1,134:1",37],[0,16,"208:1,16:1,134:1,53:1,350:1,60:1,351:6,61:1",38],[0,58,"208:3,16:3,134:3,61:3",39],[0,57,"208:3,16:3,134:3,61:3",39],[0,5,"208:3,16:3,134:3,61:3",39],[0,5,"208:1,352:1,353:1,251:1,310:1,354:1,355:1,303:1,50:1,53:1,55:1,272:1,315:1,101:1,356:2,107:1,318:1,187:9,283:3,357:1,61:1,287:6,291:2,320:2,321:4,317:1,62:1,60:4",40],[0,24,"208:2,251:2,190:2,354:2,272:2",40],[0,25,"208:2,251:2,190:2,354:2,272:2",40],[0,19,"208:1,251:1,134:1,53:1,99:1,358:6,61:1,60:1",41],[0,25,"1:1,359:3,360:6,361:10,362:1,363:1,35:1,364:1,38:1,42:1,44:1,46:1,53:1,55:3,365:1,61:3,290:3,120:2,62:1",42],[0,42,"1:1,359:1,366:2,367:4,368:1,16:1,36:1,35:1,42:1,86:1,369:1,134:1,370:1,53:1,55:2,107:1,187:1,371:1,61:1,60:2,120:2,62:1",43],[0,2,"1:1,359:1,366:2,372:1,367:4,16:2,373:1,374:1,375:1,36:2,35:1,376:1,86:1,190:1,42:1,134:1,266:1,53:1,55:5,202:1,52:1,271:1,107:2,377:1,283:1,187:2,60:3,120:2,61:1,371:2,229:2,62:2",44],[0,61,"1:1,359:1,366:2,378:10,16:1,375:1,35:1,369:1,86:1,42:1,134:1,103:1,53:1,55:2,379:1,380:1,107:1,290:1,120:1,62:1",45],[0,45,"381:1,382:1,383:1,384:8,16:2,251:1,385:12,386:2,387:1,388:1,378:9,389:6,390:1,391:7,392:1,37:1,35:1,393:1,86:1,190:1,394:1,395:1,184:1,42:1,369:1,134:1,53:2,271:1,55:1,380:1,107:1,277:1,341:1,396:1,187:1,61:1,62:2,290:1,120:1",46],[0,23,"397:1,398:1,399:8,218:1,400:1,401:12,402:2,403:1,21:1,389:6,390:1,391:7,392:1,37:1,404:1,190:1,394:1,395:1,184:1,53:1,277:1,341:1,396:1",46],[0,18,"397:1,398:1,399:8,218:1,400:1,401:12,402:2,403:1,21:1,389:6,390:1,391:7,392:1,37:1,404:1,190:1,394:1,395:1,184:1,53:1,277:1,341:1,396:1",46],[0,1,"381:1,383:1,405:4,406:1,407:6,386:2,387:2,408:1,368:1,409:1,389:6,391:2,410:1,37:1,395:1,46:1",47],[0,41,"381:1,383:1,405:4,406:1,407:6,386:2,387:2,408:1,368:1,409:1,389:6,391:2,410:1,37:1,395:1,46:1",46],[0,23,"411:1,366:2,412:12,413:2,134:1,53:2,414:1,415:1,341:1",48],[1,13,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,10,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,10,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-২"],[1,20,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,11,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,29,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,42,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,57,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,46,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"],[1,46,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-২"],[1,62,"16:1,53:1,61:1,107:1,142:1,144:3",49,"নাম নেই-১"]],"T":["প্রাণিসম্পদ অধিদপ্তর","বাংলাদেশ জাতীয় চিড়িয়াখানা","রংপুর চিড়িয়াখানা","প্রাণিসম্পদ কোয়রেন্টাইন স্টেশন","কোয়ালিটি কন্ট্রোল ল্যাবরেটরি ফর লাইভস্টক এন্ড লাইভস্টক প্রোডাক্টস","বিভাগীয় প্রাণিসম্পদ দপ্তর","জেলা প্রাণিসম্পদ দপ্তর","উপজেলা প্রাণিসম্পদ দপ্তর ও ভেটেরিনারি হাসপাতাল","মেট্রো প্রাণিসম্পদ দপ্তর","পীর শাহজামান ভেটেরিনারি হাসপাতাল","প্রাণিক্রয়","কৃত্রিম প্রজনন দপ্তর","কৃত্রিম প্রজনন ল্যাবরেটরী","কৃত্রিম প্রজনন ল্যাবরেটরী কাম বুল স্টেশন","বুল কাফ রেয়ারিং ইউনিট কাম মিনি ল্যাব","জেলা কৃত্রিম প্রজনন কেন্দ্র","কেন্দ্রীয় ভেটেরিনারি হাসপাতাল","জেলা ভেটেরিনারি হাসপাতাল","প্রাণিসম্পদ ঔষধাগার","প্রাণিসম্পদ গবেষণা প্রতিষ্ঠান","বায়োলজিক্স এন্ড এপ্লাইড রিসার্চ","সেন্ট্রাল ডিজিজ ইনভেস্টিগেশন ল্যাবরেটরী (সিডিআইএল)","এফডিআইএল","রোগ অনুসন্ধান গবেষণাগার","কেন্দ্রীয় মুরগি খামার","আঞ্চলিক মুরগি খামার","সরকারী মুরগি প্রজনন ও উন্নয়ন খামার","কেন্দ্রীয় হাঁস প্রজনন খামার","আঞ্চলিক হাঁস প্রজনন খামার","হ্যাচারীসহ আঞ্চলিক হাঁস প্রজনন খামার","ডাক রিয়ারিং ইউনিট","কেন্দ্রীয় গো প্রজনন ও দুগ্ধ খামার","পশুখাদ্য কারখানা","জেলা দুগ্ধ খামার","রাজশাহী দুগ্ধ ও গবাদি উন্নয়ন খামার","দুগ্ধ ও গবাদিজাত উন্নয়ন খামার","দুগ্ধ ও গবাদিপশু উন্নয়ন খামার","সরকারী ছাগল উন্নয়ন খামার","জেলা শীপ (ভেড়া) ফার্ম","ভেড়া উন্নয়ন খামার","মহিষ প্রজনন ও উন্নয়ন খামার","শুকর উন্নয়ন খামার","বিসিএস লাইভস্টক একাডেমি","ভেটেরিনারি ট্রেনিং ইনস্টিটিউট","ভেটেরিনারি ট্রেনিং ইনস্টিটিউট আলমডাঙ্গা","লাইভস্টক ট্রেনিং ইনস্টিটিউট","ইনস্টিটিউট অব লাইভস্টক সায়েন্স এন্ড টেকনোলজি","ইনস্টিটিউট অব লাইভস্টক সায়েন্স এন্ড টেকনোলজি ডুমুরিয়া","জাতীয় প্রাণিসম্পদ ও পোল্ট্রি ব্যবস্থাপনা ইনস্টিটিউট","ULO"]};
-var X132S = { mode: 'grade', gs: X150_upTo(9), lvl: 'div', div: '', dist: '', upz: '', field: false, q: '', picks: {}, open: false };
+var X132S = { mode: 'grade', gs: X150_upTo(9), lvl: 'div', div: '', dist: '', upz: '', field: false, q: '', cd: '', picks: {}, open: false };
 /* ১.৫.০: কোন গ্রেডে পদ আছে (যে গ্রেড এই তথ্যে নেই, সেটি বাছা যায় না) */
 function X150_has(g) { return X132_D.G.some(function (p) { return p[1] === g; }); }
 function X150_upTo(n) { var o = {}; for (var g = 1; g <= n; g++) if (X150_has(g)) o[g] = 1; return o; }
@@ -8917,6 +8982,21 @@ function X150_sum() {
   var rows = Object.keys(S.picks).map(function (k) { var p = X132_D.G[+k]; tot += c[k] || 0; return { idx: +k, name: p[0], g: p[1], n: c[k] || 0 }; }).sort(function (a, b) { return a.g - b.g || b.n - a.n || a.name.localeCompare(b.name, 'bn'); });
   return { rows: rows, tot: tot };
 }
+/* ১.৫.২: পদের ধরন উৎসের নামেই লেখা ("ক্যাডার পদ" / "নন ক্যাডার")। ১০ম থেকে ২০তম গ্রেড ক্যাডারভুক্ত নয়; ১.৫.৩: ৯ম ও তদুর্ধ্বে কিছু লেখা না থাকলে ক্যাডার (থেরিওজেনোলজিস্ট, ভেটেরিনারি সার্জন ও লাইভস্টক ইনস্টিটিউটের পদ) */
+var X152_N = { c: 'ক্যাডার', n: 'নন-ক্যাডার', u: 'ধরন লেখা নেই' }, X152_O = { c: 0, n: 1, u: 2 };
+function X152_t(p) { return /নন[\s-]*ক্যাডার/.test(p[0]) ? 'n' : /ক্যাডার/.test(p[0]) ? 'c' : p[1] >= 10 ? 'n' : 'c'; }
+function X152_ok(p) { return !X132S.cd || X152_t(p) === X132S.cd; }
+function X152_html() {
+  var c = { c: 0, n: 0, u: 0 }, S = X132S;
+  X132_D.O.forEach(function (o) { if (X150_in(o)) String(o[2]).split(',').forEach(function (x) { if (!x) return; var a = x.split(':'), p = X132_D.G[+a[0]]; if (S.gs[p[1]]) c[X152_t(p)] += +a[1]; }); });
+  return '<div class="x150-gs"><b>পদের ধরন:</b>' + [['', 'সব', c.c + c.n + c.u], ['c', X152_N.c, c.c], ['n', X152_N.n, c.n]].concat(c.u || S.cd === 'u' ? [['u', X152_N.u, c.u]] : []).map(function (x) {
+    return '<button type="button" class="choice small' + (S.cd === x[0] ? ' on' : '') + '" data-x152="' + x[0] + '">' + x[1] + ' <small>' + bn(x[2]) + '</small></button>'; }).join('') + '</div>';
+}
+/** এলাকার শিরোনামে: ক্যাডার ও নন-ক্যাডারের আলাদা যোগফল */
+function X152_sub(rows) {
+  var c = {}; rows.forEach(function (r) { c[r.t] = (c[r.t] || 0) + r.n; });
+  return Object.keys(c).length < 2 ? '' : ['c', 'n', 'u'].filter(function (k) { return c[k]; }).map(function (k) { return X152_N[k] + ' ' + bn(c[k]); }).join(', ');
+}
 function X132_ord(g) { g = +g; var m = { 1: '১ম', 2: '২য়', 3: '৩য়', 4: '৪র্থ', 5: '৫ম', 6: '৬ষ্ঠ', 7: '৭ম', 8: '৮ম', 9: '৯ম', 10: '১০ম' }; return (m[g] || (TO_bnDigits(String(g)) + 'তম')) + ' গ্রেড'; }
 function X132_lvl() { var S = X132S; return S.dist ? (S.upz || S.lvl === 'upz' ? 'upz' : 'dist') : S.lvl; }
 function X132_calc(pick) {
@@ -8927,30 +9007,30 @@ function X132_calc(pick) {
     var key = S.mode === 'grade' ? '' : lv === 'div' ? dv : lv === 'upz' ? di[0] + '|' + (o[4] || '') : di[0];
     String(o[2]).split(',').forEach(function (x) {
       if (!x) return; var a = x.split(':'), p = D.G[+a[0]], n = +a[1];
-      if (pick ? !S.picks[a[0]] : !S.gs[p[1]]) return;
+      if (pick ? !S.picks[a[0]] : !S.gs[p[1]] || !X152_ok(p)) return;
       if (qk && bnKey(p[0]).indexOf(qk) < 0) return;
       if (S.mode === 'grade') { all[a[0]] = (all[a[0]] || 0) + n; var dd = det[a[0]] || (det[a[0]] = {}), q2 = dd[o[3]] || (dd[o[3]] = { n: 0, k: 0 }); q2.n += n; q2.k++; }
       else { if (!grp[key]) { grp[key] = {}; order.push({ key: key, div: dv, dist: di[0], di: o[1], upz: lv === 'upz' ? o[4] || '' : '' }); } grp[key][a[0]] = (grp[key][a[0]] || 0) + n; }
     });
   });
   var rowsOf = function (m) {
-    return Object.keys(m).map(function (k) { var p = D.G[+k]; return { name: p[0], g: p[1], n: m[k], idx: +k }; });
+    return Object.keys(m).map(function (k) { var p = D.G[+k]; return { name: p[0], g: p[1], n: m[k], idx: +k, t: X152_t(p) }; });
   }, groups = [];
   if (S.mode === 'grade') {
     var rs = rowsOf(all), gs = {};
     rs.forEach(function (r) {
       r.det = Object.keys(det[r.idx] || {}).map(function (t) { var q = det[r.idx][t]; return { t: D.T[+t], n: q.n, k: q.k }; }).sort(function (a, b) { return b.n - a.n || a.t.localeCompare(b.t, 'bn'); });
-      (gs[r.g] = gs[r.g] || []).push(r);
+      var gk = r.g * 10 + X152_O[r.t]; (gs[gk] = gs[gk] || []).push(r);
     });
-    Object.keys(gs).map(Number).sort(function (a, b) { return a - b; }).forEach(function (g) {
-      var l = gs[g].sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, 'bn'); });
-      groups.push({ title: X132_ord(g), g: g, rows: l, tot: l.reduce(function (a, r) { return a + r.n; }, 0) });
+    Object.keys(gs).map(Number).sort(function (a, b) { return a - b; }).forEach(function (gk) {
+      var g = Math.floor(gk / 10), l = gs[gk].sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, 'bn'); });
+      groups.push({ title: X132_ord(g) + (g < 10 ? ': ' + X152_N[l[0].t] : ''), g: g, rows: l, tot: l.reduce(function (a, r) { return a + r.n; }, 0) });
     });
   } else {
     order.sort(function (a, b) { return lv === 'div' ? D.dv.indexOf(a.div) - D.dv.indexOf(b.div) : a.di - b.di || (a.upz ? 1 : 0) - (b.upz ? 1 : 0) || a.upz.localeCompare(b.upz, 'bn'); });
     order.forEach(function (o) {
-      var l = rowsOf(grp[o.key]).sort(function (a, b) { return a.g - b.g || b.n - a.n || a.name.localeCompare(b.name, 'bn'); });
-      groups.push({ title: lv === 'div' ? o.div + ' বিভাগ' : lv === 'upz' ? (o.upz ? X150_un(o.upz) : X150_OTH) + ', ' + o.dist : o.dist + ' জেলা', sub: lv === 'div' ? '' : o.div + ' বিভাগ', div: o.div, dist: lv === 'div' ? '' : o.dist, upz: lv === 'upz' ? o.upz || X150_OTH : '', rows: l, tot: l.reduce(function (a, r) { return a + r.n; }, 0) });
+      var l = rowsOf(grp[o.key]).sort(function (a, b) { return a.g - b.g || X152_O[a.t] - X152_O[b.t] || b.n - a.n || a.name.localeCompare(b.name, 'bn'); });
+      groups.push({ title: lv === 'div' ? o.div + ' বিভাগ' : lv === 'upz' ? (o.upz ? X150_un(o.upz) : X150_OTH) + ', ' + o.dist : o.dist + ' জেলা', sub: [lv === 'div' ? '' : o.div + ' বিভাগ', pick ? '' : X152_sub(l)].filter(Boolean).join(' | '), div: o.div, dist: lv === 'div' ? '' : o.dist, upz: lv === 'upz' ? o.upz || X150_OTH : '', rows: l, tot: l.reduce(function (a, r) { return a + r.n; }, 0) });
     });
   }
   var tot = groups.reduce(function (a, g) { return a + g.tot; }, 0), kinds = groups.reduce(function (a, g) { return a + g.rows.length; }, 0);
@@ -8962,6 +9042,7 @@ function X132_scopeText(pick) {
   if (S.field) a.push('শুধু মাঠ পর্যায়ের দপ্তর');
   if (pick) { a.push('বাছা ' + bn(Object.keys(S.picks).length) + 'টি পদ'); return a.join(' | '); }
   a.push(pr > 0 ? ('১ম থেকে ' + X132_ord(pr)) : pr === 0 ? 'সব গ্রেড' : !gl.length ? 'কোনো গ্রেড বাছা নেই' : 'গ্রেড: ' + gl.map(function (g) { return X132_ord(g).replace(' গ্রেড', ''); }).join(', '));
+  if (S.cd) a.push(S.cd === 'u' ? X152_N.u : 'শুধু ' + X152_N[S.cd] + ' পদ');
   if (S.q) a.push('পদ: ' + S.q);
   return a.join(' | ');
 }
@@ -8969,7 +9050,7 @@ function X132_title(pick) { return (X132S.mode === 'grade' ? (pick ? '' : 'গ�
 /** গ্রেডের টিক: প্রতিটির পাশে এখনকার এলাকায় পদসংখ্যা */
 function X150_gradeHtml() {
   var c = {}, D = X132_D, h = '';
-  D.O.forEach(function (o) { if (X150_in(o)) String(o[2]).split(',').forEach(function (x) { if (!x) return; var a = x.split(':'), g = D.G[+a[0]][1]; c[g] = (c[g] || 0) + +a[1]; }); });
+  D.O.forEach(function (o) { if (X150_in(o)) String(o[2]).split(',').forEach(function (x) { if (!x) return; var a = x.split(':'), g = D.G[+a[0]][1]; if (X152_ok(D.G[+a[0]])) c[g] = (c[g] || 0) + +a[1]; }); });
   for (var g = 1; g <= 20; g++) {
     var has = X150_has(g), on = !!X132S.gs[g];
     h += '<label class="x150-g' + (on ? ' on' : '') + (has ? '' : ' no') + '"><input type="checkbox" data-x150g="' + g + '"' + (on ? ' checked' : '') + (has ? '' : ' disabled') + '> ' + X132_ord(g).replace(' গ্রেড', '') + ' <small>' + (has ? bn(c[g] || 0) : 'তথ্য নেই') + '</small></label>';
@@ -9000,7 +9081,7 @@ function X132_html() {
     '<select data-x132f="div">' + optionList(divs, S.div, '— সারাদেশ (সব বিভাগ) —') + '</select>' +
     '<select data-x132f="dist">' + optionList(dists, S.dist, '— সব জেলা —') + '</select>' +
     (S.dist ? '<select data-x132f="upz"><option value="">— পুরো জেলা —</option>' + D.O.filter(function (o) { return o[4] && D.D[o[1]][0] === S.dist; }).map(function (o) { return o[4]; }).sort(function (a, b) { return a.localeCompare(b, 'bn'); }).map(function (u) { return '<option value="' + esc(u) + '"' + (u === S.upz ? ' selected' : '') + '>' + esc(X150_un(u)) + '</option>'; }).join('') + '</select>' : '') +
-    '<input data-x132q="1" placeholder="পদের নাম লিখে খুঁজুন" value="' + esc(S.q || '') + '" autocomplete="off" style="min-width:200px"></div>' + X150_gradeHtml() +
+    '<input data-x132q="1" placeholder="পদের নাম লিখে খুঁজুন" value="' + esc(S.q || '') + '" autocomplete="off" style="min-width:200px"></div>' + X152_html() + X150_gradeHtml() +
     '<div class="x114-row" style="margin-top:8px">' +
     (S.mode === 'area' && S.dist && !S.upz ? '<b>ভাগ করুন:</b><button type="button" class="choice small' + (S.lvl !== 'upz' ? ' on' : '') + '" data-x132l="dist">পুরো জেলা</button><button type="button" class="choice small' + (S.lvl === 'upz' ? ' on' : '') + '" data-x132l="upz">উপজেলা ধরে</button>' : '') +
     (S.mode === 'area' && !S.dist ? '<b>ভাগ করুন:</b><button type="button" class="choice small' + (S.lvl === 'div' ? ' on' : '') + '" data-x132l="div">বিভাগ ধরে</button><button type="button" class="choice small' + (S.lvl === 'dist' ? ' on' : '') + '" data-x132l="dist">জেলা ধরে</button><button type="button" class="choice small' + (S.lvl === 'upz' ? ' on' : '') + '" data-x132l="upz">উপজেলা ধরে</button>' : '') +
@@ -9021,11 +9102,11 @@ function X132_html() {
 }
 function X132_flat(R) {
   var gm = X132S.mode === 'grade', uz = !gm && X132_lvl() === 'upz', head, rows = [];
-  head = gm ? ['গ্রেড', 'পদবি', 'পদের মোট', 'দপ্তরের ধরন', 'দপ্তর সংখ্যা', 'পদ সংখ্যা'] : ['বিভাগ', 'জেলা'].concat(uz ? ['উপজেলা/দপ্তর'] : [], ['গ্রেড', 'পদবি', 'সংখ্যা']);
+  head = gm ? ['গ্রেড', 'ধরন', 'পদবি', 'পদের মোট', 'দপ্তরের ধরন', 'দপ্তর সংখ্যা', 'পদ সংখ্যা'] : ['বিভাগ', 'জেলা'].concat(uz ? ['উপজেলা/দপ্তর'] : [], ['গ্রেড', 'ধরন', 'পদবি', 'সংখ্যা']);
   R.groups.forEach(function (g) {
-    g.rows.forEach(function (r) { if (gm) r.det.forEach(function (d) { rows.push([X132_ord(g.g), r.name, r.n, d.t, d.k, d.n]); }); else rows.push([g.div, g.dist].concat(uz ? [g.upz] : [], [X132_ord(r.g), r.name, r.n])); });
+    g.rows.forEach(function (r) { if (gm) r.det.forEach(function (d) { rows.push([X132_ord(g.g), X152_N[r.t], r.name, r.n, d.t, d.k, d.n]); }); else rows.push([g.div, g.dist].concat(uz ? [g.upz] : [], [X132_ord(r.g), X152_N[r.t], r.name, r.n])); });
   });
-  if (rows.length) rows.push(head.map(function (x, i) { return i === head.length - 1 ? R.tot : i === (gm ? 1 : head.length - 2) ? 'সর্বমোট' : ''; }));
+  if (rows.length) rows.push(head.map(function (x, i) { return i === head.length - 1 ? R.tot : i === (gm ? 2 : head.length - 2) ? 'সর্বমোট' : ''; }));
   return { head: head, rows: rows };
 }
 function X132_xlsxBlob(head, rows, sheet) {
@@ -9094,6 +9175,7 @@ function X150_download(kind) {
 document.addEventListener('click', function (e) {
   var t = e.target, S = X132S, b, k; if (!t.closest || !t.closest('#x114Org')) return;
   if ((b = t.closest('[data-x150all]'))) { S.gs = b.getAttribute('data-x150all') === '1' ? X150_upTo(20) : {}; X114_renderOrg(); return; }
+  if ((b = t.closest('[data-x152]'))) { S.cd = b.getAttribute('data-x152'); X114_renderOrg(); return; }
   if ((b = t.closest('[data-x150dl]'))) { X150_download(b.getAttribute('data-x150dl')); return; }
   if (t.closest('[data-x150clr]')) { S.picks = {}; S.open = false; X150_refresh(); return; }
   if (t.closest('[data-x150open]')) { S.open = !S.open; X150_refresh(); return; }
@@ -9850,6 +9932,343 @@ document.addEventListener('change', function (e) {
   var on = $('.tab.on'), k = on && (on.id === 'tab-letter' ? X147.L : on.id === 'tab-order' ? X147.T : null); if (!k) return;
   var o = X147_load(); X147_a(o, k).p = clone(LT_parts()); X147_put(o);
 });
+</script>
+<script>
+/* ===== ১.৫.৫: বিসিএস অতিরিক্ত পদ চাহিদার পত্র (ফরওয়ার্ডিং, যৌক্তিকতা, ক ও খ গ্রুপের ছক) ===== */
+var X155 = (function () {
+  var BD = '০১২৩৪৫৬৭৮৯';
+  function bn(n, pad) { var s = String(Math.abs(n)); if (pad && s.length < 2) s = '0' + s; s = s.replace(/\d/g, function (d) { return BD[d]; }); return (n < 0 ? '-' : '') + s; }
+  var W = ('শূন্য এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোলো সতেরো আঠারো উনিশ বিশ একুশ বাইশ তেইশ চব্বিশ পঁচিশ ছাব্বিশ সাতাশ আটাশ ঊনত্রিশ ত্রিশ ' +
+    'একত্রিশ বত্রিশ তেত্রিশ চৌত্রিশ পঁয়ত্রিশ ছত্রিশ সাঁইত্রিশ আটত্রিশ ঊনচল্লিশ চল্লিশ একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ পঞ্চাশ ' +
+    'একান্ন বায়ান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট ষাট একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর সত্তর ' +
+    'একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি আটাশি ঊননব্বই নব্বই ' +
+    'একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই একশত').split(' ');
+  function words(n) { return (n >= 0 && n <= 100) ? W[n] : ''; }
+  function tk(n) { return bn(n, true) + 'টি'; }
+  function has(v) { return v !== undefined && v !== null && v !== '' && !isNaN(+v); }
+  function num(v) { return has(v) ? +v : 0; }
+  function lbl(a, b) { var n = a - b; return n >= 0 ? 'অবশিষ্ট শূন্য পদ (' + bn(a) + '-' + bn(b) + ')=' + tk(n) : 'অতিরিক্ত প্রাপ্ত পদ (' + bn(b) + '-' + bn(a) + ')=' + tk(-n); }
+  var STAGES = [['join', 'যোগদান', 'যোগদান'], ['appt', 'নিয়োগ প্রাপ্ত', 'নিয়োগপ্রাপ্ত'], ['gaz', 'গেজেট প্রকাশিত', 'গেজেটভুক্ত'], ['passed', 'চূড়ান্ত পরীক্ষায় উত্তীর্ণ', 'চূড়ান্ত উত্তীর্ণ']];
+  var NAME = { A: 'ক গ্রুপ (ভেটেরিনারি সার্জন/সমমান)', B: 'খ গ্রুপ (অ্যানিমেল প্রোডাকশন অফিসার/সমমান)' };
+
+  function one(d) {
+    d = d || {};
+    var o = { base: num(d.adv) + num(d.inc), lines: [] }, stage = null;
+    for (var i = 0; i < STAGES.length; i++) if (has(d[STAGES[i][0]])) { stage = STAGES[i]; break; }
+    o.stage = stage; o.stageVal = stage ? +d[stage[0]] : null;
+    o.rel = (stage && stage[0] === 'join' && has(d.rel)) ? +d.rel : null;
+    o.eff = stage ? (o.rel !== null ? o.stageVal - o.rel : o.stageVal) : o.base;
+    o.effLabel = o.rel !== null ? 'বর্তমানে আছেন' : (stage ? stage[2] : 'প্রস্তাবিত');
+    o.rem = (stage && o.base > 0) ? o.base - o.eff : null;
+    if (has(d.adv)) o.lines.push({ t: 'বিজ্ঞাপিত ' + tk(+d.adv) });
+    if (has(d.inc)) o.lines.push({ t: 'পদ বৃদ্ধির জন্য প্রস্তাব করা হয়েছে ' + tk(+d.inc) });
+    if (has(d.inc) && has(d.adv)) o.lines.push({ t: 'মোট প্রস্তাবিত ' + tk(o.base) });
+    if (stage) o.lines.push({ t: stage[1] + ' ' + tk(o.stageVal) });          /* যোগদান থাকলে মাঝের ধাপ আসে না: শুধু সবচেয়ে এগোনো ধাপ */
+    if (o.rel !== null) { o.lines.push({ t: 'অব্যাহতি ' + tk(o.rel) }); o.lines.push({ t: 'বর্তমানে আছেন (' + bn(o.stageVal) + '-' + bn(o.rel) + ')=' + tk(o.eff) }); }
+    if (o.rem !== null && o.rem !== 0) o.lines.push({ t: lbl(o.base, o.eff), b: true });
+    return o;
+  }
+  function calc(S, g) {
+    var c = { items: {}, filledBcs: 0 };
+    c.approvedTotal = num(g.approved) + num(g.extra);
+    c.vacancy = c.approvedTotal - num(g.working);
+    (S.bcsNos || []).forEach(function (no) { var it = one((g.bcs || {})[no]); c.items[no] = it; it.active = it.base > 0 || !!it.stage; c.filledBcs += it.eff; });
+    c.prop = S.isNew ? 0 : num(g.prop); c.demand = num(g.demand);
+    c.filled = c.filledBcs + c.prop;
+    c.curVac = c.vacancy - c.filled;
+    c.reserve = c.curVac - c.demand;
+    c.tot52 = c.prop + c.demand;
+    c.propWord = S.adv ? 'বিজ্ঞাপিত' : 'ইতোমধ্যে প্রস্তাবিত';
+    c.targetLines = (!S.isNew && has(g.prop)) ? [{ t: c.propWord + ' ' + tk(c.prop) }] : [];      /* ১০ নম্বর ঘরে শুধু এটুকু; বৃদ্ধির সংখ্যা শুধু ১২ নম্বরে */
+    return c;
+  }
+  function filledExpr(S, c) { var p = (S.bcsNos || []).filter(function (no) { return c.items[no].active; }).map(function (no) { return bn(c.items[no].eff); }); if (c.prop) p.push(bn(c.prop)); return '(' + p.join('+') + ')=' + tk(c.filled); }
+  function remarks(S, g, c) {
+    var parts = (S.bcsNos || []).filter(function (no) { return c.items[no].active; }).map(function (no) { var it = c.items[no]; return bn(no) + 'তম বিসিএস এ ' + it.effLabel + ' ' + tk(it.eff); });
+    if (c.prop) parts.push(bn(S.target) + 'তম বিসিএস এ ' + c.propWord + ' ' + tk(c.prop));
+    var t = '১। বর্তমানে শূন্য পদের সংখ্যা ' + tk(c.vacancy) + '।' + (parts.length ? ' তন্মধ্যে ' + parts.join(', ') + ' ' + filledExpr(S, c) + ' পদ নিয়োগের প্রক্রিয়াধীন/প্রস্তাবিত রয়েছে।' : '') +
+      ' পূরণযোগ্য শূন্য পদ (' + bn(c.vacancy) + '-' + bn(c.filled) + ')=' + tk(c.curVac) + '।';
+    var t2 = '', t3 = '';
+    if (c.demand) t2 = S.isNew ? '২। ' + bn(S.target) + 'তম বিসিএস এ ' + tk(c.demand) + ' পদে নিয়োগের চাহিদা প্রস্তাব করা হলো।' : '২। ' + bn(S.target) + 'তম বিসিএস এ আরও ' + tk(c.demand) + ' পদ বৃদ্ধির প্রস্তাব করা হলো' + (c.prop ? '; মোট (' + bn(c.prop) + '+' + bn(c.demand) + ')=' + tk(c.tot52) : '') + '।';
+    if (c.reserve > 0) t3 = '৩। অবশিষ্ট ' + tk(c.reserve) + ' পদ ' + nxt(S) + ' এর জন্য সংরক্ষণ করা হলো।';
+    return [t, t2, t3].filter(function (x) { return x; });
+  }
+  function groupPara(S, g, c, label) {
+    var t = label + ': ' + 'অনুমোদিত প্রবেশ পদ ' + tk(c.approvedTotal) + (num(g.extra) ? ' (' + bn(num(g.approved)) + '+' + bn(num(g.extra)) + ')' : '') +
+      ', কর্মরত ' + bn(num(g.working)) + ' জন, শূন্য পদ ' + tk(c.vacancy) + '।';
+    var vac = (S.bcsNos || []).filter(function (no) { var it = c.items[no]; return it.active && it.rem !== null && it.rem > 0; });
+    if (vac.length) {
+      var nos = vac.map(function (no) { return bn(no) + 'তম'; }), cnt = vac.map(function (no) { return tk(c.items[no].rem); });
+      var join = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' ও ' + a[a.length - 1] : a[0]; };
+      t += ' ' + join(nos) + ' বিসিএস এ প্রস্তাবিত পদের বিপরীতে ' + (vac.length > 1 ? 'যথাক্রমে ' : '') + join(cnt) + ' পদ অপূর্ণ রয়েছে।';
+    }
+    var fw = 'প্রক্রিয়াধীন' + (c.prop ? ' ও ইতোমধ্যে ' + (S.adv ? 'বিজ্ঞাপিত' : 'প্রস্তাবিত') : '');
+    t += (c.filled > 0 ? ' ' + fw + ' ' + tk(c.filled) + ' পদ বাদে' : '') + ' পূরণযোগ্য শূন্য পদ ' + tk(c.curVac) + '।';
+    if (c.demand) t += S.isNew ? ' এর মধ্যে ' + tk(c.demand) + ' পদে নিয়োগের চাহিদা প্রস্তাব করা প্রয়োজন।' : ' এর মধ্যে ' + tk(c.demand) + ' পদ বৃদ্ধি করা প্রয়োজন।';
+    return t;
+  }
+  function all(S) {
+    var a = calc(S, S.A), b = calc(S, S.B), n = a.demand + b.demand;
+    return { a: a, b: b, extra: n, extraWords: words(n), reserve: a.reserve + b.reserve,
+      title: 'বিসিএস (পশুসম্পদ) ক্যাডারে বাংলাদেশ সিভিল সার্ভিস নিয়োগ পরীক্ষার আওতায় ' + bn(S.target) + 'তম বিসিএস এর মাধ্যমে ' + (S.isNew ? '' : 'অতিরিক্ত ') + bn(n) + '(' + words(n) + ')টি পদ' + (S.isNew ? 'ে নিয়োগের চাহিদার' : ' বৃদ্ধির') + ' যৌক্তিকতাঃ',
+      subject: bn(S.target) + 'তম বিসিএস (পশুসম্পদ) ক্যাডারে ' + (S.isNew ? bn(n) + '(' + words(n) + ')টি পদে নিয়োগের চাহিদা সংক্রান্ত।' : 'অতিরিক্ত ' + bn(n) + '(' + words(n) + ')টি পদ বৃদ্ধি সংক্রান্ত।') };
+  }
+  function forwarding(S, R) {
+    var T = bn(S.target) + 'তম বিসিএস', pw = S.adv ? 'বিজ্ঞাপিত' : 'প্রস্তাবিত';
+    var p1 = 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, ' + T + ' (পশুসম্পদ) ক্যাডারে ইতোপূর্বে ক গ্রুপে ' + tk(R.a.prop) + ' ও খ গ্রুপে ' + tk(R.b.prop) + ' সহ মোট ' + bn(R.a.prop + R.b.prop) + 'টি পদ ' + pw + ' হয়েছে।';
+    var p2 = 'পরবর্তীতে বিভিন্ন বিসিএস এর নিয়োগ কার্যক্রমের হালনাগাদ তথ্য বিবেচনায় বর্তমানে ক গ্রুপে ' + tk(R.a.curVac) + ' ও খ গ্রুপে ' + tk(R.b.curVac) + ' পদ পূরণযোগ্য শূন্য রয়েছে। এর মধ্য হতে ক গ্রুপে ' + tk(R.a.demand) + ' ও খ গ্রুপে ' + tk(R.b.demand) +
+      ' সহ সর্বমোট ' + bn(R.extra) + '(' + R.extraWords + ')টি পদ ' + T + ' এ বৃদ্ধির প্রস্তাব করা হলো' + (R.reserve > 0 ? '; অবশিষ্ট ' + bn(R.reserve) + 'টি পদ ' + nxt(S) + ' এর জন্য সংরক্ষিত থাকবে।' : '।');
+    var p3 = 'এমতাবস্থায়, ' + T + ' এ ইতোপূর্বে ' + pw + ' পদের অতিরিক্ত ' + bn(R.extra) + '(' + R.extraWords + ')টি পদ বৃদ্ধির প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য অনুরোধ করা হলো।';
+    if (S.isNew) {
+      var q2 = 'উপর্যুক্ত বিষয়ের প্রেক্ষিতে জানানো যাচ্ছে যে, বিভিন্ন বিসিএস এর নিয়োগ কার্যক্রমের হালনাগাদ তথ্য বিবেচনায় বর্তমানে ক গ্রুপে ' + tk(R.a.curVac) + ' ও খ গ্রুপে ' + tk(R.b.curVac) + ' পদ পূরণযোগ্য শূন্য রয়েছে। এর মধ্য হতে ক গ্রুপে ' + tk(R.a.demand) + ' ও খ গ্রুপে ' + tk(R.b.demand) +
+        ' সহ সর্বমোট ' + bn(R.extra) + '(' + R.extraWords + ')টি পদে ' + T + ' এ নিয়োগের চাহিদা প্রস্তাব করা হলো' + (R.reserve > 0 ? '; অবশিষ্ট ' + bn(R.reserve) + 'টি পদ ' + nxt(S) + ' এর জন্য সংরক্ষিত থাকবে।' : '।');
+      var q3 = 'এমতাবস্থায়, ' + T + ' এ ' + bn(R.extra) + '(' + R.extraWords + ')টি পদে নিয়োগের চাহিদা অনুমোদনের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য অনুরোধ করা হলো।';
+      return [q2, q3];
+    }
+    return [p1, p2, p3];
+  }
+  function sumPara(S, R) {
+    var res = R.reserve > 0 ? ' অবশিষ্ট ' + bn(R.reserve) + 'টি পদ ' + nxt(S) + ' এর জন্য সংরক্ষিত থাকবে।' : '';
+    if (S.isNew) return 'এমতাবস্থায়, ' + bn(S.target) + 'তম বিসিএস এ ক গ্রুপে ' + tk(R.a.demand) + ' ও খ গ্রুপে ' + tk(R.b.demand) + ' সহ সর্বমোট ' + bn(R.extra) + '(' + R.extraWords + ')টি পদে নিয়োগের চাহিদা প্রস্তাব করা প্রয়োজন।' + res;
+    return 'এমতাবস্থায়, ' + bn(S.target) + 'তম বিসিএস এ ক গ্রুপে ' + tk(R.a.demand) + ' ও খ গ্রুপে ' + tk(R.b.demand) + ' সহ সর্বমোট ' + bn(R.extra) + '(' + R.extraWords + ')টি পদ বৃদ্ধি করা প্রয়োজন।' + res;
+  }
+  function headers(S) {
+    var k = (S.bcsNos || []).length + (S.isNew ? 0 : 1), h = ['ক্যাডার নিয়ন্ত্রণকারী মন্ত্রণালয়/ বিভাগের নাম', 'ক্যাডারের নাম', 'বিজ্ঞাপিতব্য প্রবেশ পদের নাম', 'অনুমোদিত প্রবেশ পদের সংখ্যা (কম্পোজিশন এন্ড ক্যাডার রুলস, ১৯৮০-এর সর্বশেষ সংশোধনী অনুসারে)',
+      'প্রবেশ/ ভিত্তিস্তরে বর্তমান কর্মরত কর্মকর্তার মোট সংখ্যা', 'প্রবেশ/ ভিত্তি স্তরে বর্তমান শূন্য পদের সংখ্যা'], nums = [];
+    (S.bcsNos || []).forEach(function (no, i) { h.push(bn(no) + 'তম বিসিএস পরীক্ষার মাধ্যমে নিয়োগের জন্য বিজ্ঞাপিত পদের সংখ্যা'); nums.push(bn(7 + i)); });
+    if (!S.isNew) { h.push(bn(S.target) + 'তম বিসিএস পরীক্ষার মাধ্যমে নিয়োগের জন্য ' + (S.adv ? 'বিজ্ঞাপিত' : 'ইতোমধ্যে প্রস্তাবিত') + ' পদের সংখ্যা'); nums.push(bn(6 + k)); }
+    h.push('প্রবেশ পর্যায়ে বর্তমানে পূরণযোগ্য শূন্য পদের সংখ্যা (নিয়োগের প্রক্রিয়াধীন সংখ্যা) ' + bn(7 + k) + '={৬-(' + nums.join('+') + ')}');
+    h.push(S.isNew ? '( ' + bn(S.target) + 'তম বিসিএস এর মাধ্যমে) পরীক্ষার মাধ্যমে নিয়োগের জন্য ক্যাডার নিয়ন্ত্রণকারী মন্ত্রণালয়/ বিভাগের প্রস্তাবিত চাহিদা' : '( ' + bn(S.target) + 'তম বিসিএস হিসাবে অতিরিক্ত অভিহিত হতে পারে) পরীক্ষার মাধ্যমে নিয়োগের জন্য ক্যাডার নিয়ন্ত্রণকারী মন্ত্রণালয়/ বিভাগের প্রস্তাবিত চাহিদা');
+    h.push('ক্যাডার সংশ্লিষ্ট মন্ত্রণালয় / বিভাগের চাহিদার পক্ষে যৌক্তিকতা/ মন্তব্য');
+    return h;
+  }
+  function widths(S, tot) {
+    tot = tot || 14674;
+    var k = (S.bcsNos || []).length + (S.isNew ? 0 : 1), fixed = [780, 800, 1750, 1000, 700, 700], tail = [1700, 1150];
+    var sum = fixed.concat(tail).reduce(function (x, y) { return x + y; }), bw = Math.max(800, Math.min(1000, Math.floor((tot - sum - 2200) / Math.max(k, 1))));
+    var w = fixed.slice(); for (var i = 0; i < k; i++) w.push(bw); w = w.concat(tail); w.push(tot - w.reduce(function (x, y) { return x + y; }));
+    return w;
+  }
+
+  /* ---------- ফর্মের তথ্য → হিসাবের তথ্য ---------- */
+  function nxt(S) { return S.reserveNo ? 'পরবর্তী ' + bn(S.reserveNo) + 'তম বিসিএস' : 'পরবর্তী বিসিএস'; }
+  function nv(x) {
+    if (x == null) return undefined;
+    var s = String(x).replace(/[০-৯]/g, function (c) { return String(c.charCodeAt(0) - 0x09E6); }).replace(/[,\s]/g, '');
+    return s === '' || isNaN(+s) ? undefined : +s;
+  }
+  function grp(v, P) {
+    var g = { approved: nv(v['approved' + P]), extra: nv(v['extra' + P]), working: nv(v['working' + P]), prop: nv(v['prop' + P]), demand: nv(v['demand' + P]), bcs: {}, posts: v['posts' + P] };
+    (v['bcs' + P] || []).forEach(function (r) {
+      var no = nv(r[0]); if (no === undefined) return;
+      g.bcs[no] = { adv: nv(r[1]), inc: nv(r[2]), passed: nv(r[3]), gaz: nv(r[4]), appt: nv(r[5]), join: nv(r[6]), rel: nv(r[7]) };
+    });
+    return g;
+  }
+  function mk(v) {
+    var A = grp(v, 'A'), B = grp(v, 'B'), seen = {}, nos = [];
+    [A, B].forEach(function (g) { Object.keys(g.bcs).forEach(function (k) { if (!seen[k]) { seen[k] = 1; nos.push(+k); } }); });
+    nos.sort(function (a, b) { return a - b; });
+    var t = nv(v.target) || 0, r = nv(v.reserveNo);
+    return { bcsNos: nos, target: t, reserveNo: r, adv: String(v.advStatus || '').indexOf('হয়েছে') === 0, isNew: String(v.kind || '').indexOf('নতুন') === 0, A: A, B: B };
+  }
+  return { bn: bn, tk: tk, words: words, has: has, num: num, calc: calc, all: all, remarks: remarks, groupPara: groupPara, forwarding: forwarding, sumPara: sumPara,
+    nxt: nxt, headers: headers, widths: widths, mk: mk, NAME: NAME };
+})();
+
+/* ---------- Word-এর ছক ---------- */
+function X155_P(t, o) {
+  o = o || {};
+  var ppr = '<w:widowControl w:val="0"/>';
+  if (o.bdr) ppr += '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="000000"/></w:pBdr>';
+  ppr += '<w:spacing w:before="' + (o.before == null ? 20 : o.before) + '" w:after="' + (o.after == null ? 20 : o.after) + '" w:line="' + (o.line || 240) + '" w:lineRule="auto"/>';
+  if (o.ind) ppr += '<w:ind w:left="' + o.ind + '"/>';
+  ppr += '<w:jc w:val="' + (o.jc || 'center') + '"/>' + TO_rPr(o);
+  var runs = t === '' || t == null ? '' : TO_run(String(t).replace(/([০-৯)])-([০-৯(])/g, '$1\uE000$2'), o);
+  runs = runs.replace(/\uE000/g, '</w:t><w:noBreakHyphen/><w:t xml:space="preserve">');
+  return '<w:p><w:pPr>' + ppr + '</w:pPr>' + runs + '</w:p>';
+}
+function X155_cell(w, lines, o) {
+  o = o || {};
+  var arr = [];
+  (Array.isArray(lines) ? lines : [lines]).forEach(function (l) {
+    l = typeof l === 'string' ? { t: l } : l;
+    var mm = /^(অবশিষ্ট শূন্য পদ|অতিরিক্ত প্রাপ্ত পদ) (\(.+)$/.exec(l.t || '');
+    if (mm) { arr.push({ t: mm[1], b: true, nb: true, sz: 15 }); arr.push({ t: mm[2], b: true, sz: 16 }); } else arr.push(l);
+  });
+  var x = arr.map(function (l, i) { return X155_P(l.t, { jc: o.jc, sz: l.sz || o.sz || 17, b: l.b, bdr: o.lines && i < arr.length - 1 && !l.nb }); }).join('');
+  return TO_tc(x, { w: w, vAlign: o.va || 'top' });
+}
+function X155_row(S, g, c, key, first, W, posts) {
+  var A = X155, N = W.length, cells = [];
+  var ex = X155.has(g.extra) && +g.extra;
+  cells.push(X155_cell(W[0], first ? 'মৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়/ প্রাণিসম্পদ অধিদপ্তর, ফার্মগেট, ঢাকা।' : ''));
+  cells.push(X155_cell(W[1], first ? 'বিসিএস (পশুসম্পদ)' : ''));
+  cells.push(X155_cell(W[2], String(posts || '').split(/\r?\n/).filter(function (s) { return s.trim(); }), { jc: 'left', sz: 16 }));
+  cells.push(X155_cell(W[3], ex ? [A.bn(+g.approved), '+ ' + A.bn(+g.extra), A.bn(c.approvedTotal)] : [A.bn(c.approvedTotal)]));
+  cells.push(X155_cell(W[4], A.bn(+g.working || 0)));
+  cells.push(X155_cell(W[5], A.bn(c.vacancy)));
+  S.bcsNos.forEach(function (no, i) { cells.push(X155_cell(W[6 + i], c.items[no].lines, { lines: true })); });
+  if (!S.isNew) cells.push(X155_cell(W[6 + S.bcsNos.length], c.targetLines, { lines: true }));
+  cells.push(X155_cell(N - 3, [{ t: '(' + A.bn(c.vacancy) + '-' + A.bn(c.filled) + ')=' + A.tk(c.curVac), sz: 16 },
+    { t: '(' + S.bcsNos.filter(function (no) { return c.items[no].active; }).map(function (no) { return A.bn(c.items[no].eff); }).concat(c.prop ? [A.bn(c.prop)] : []).join('+') + ')=' + A.tk(c.filled), sz: 16 }]));
+  cells.push(X155_cell(N - 2, { t: A.bn(c.demand), b: true }, { va: 'top' }));
+  cells.push(X155_cell(N - 1, A.remarks(S, g, c), { jc: 'left', sz: 15 }));
+  return TO_tr(cells, {});
+}
+function X155_tableXml(S, which, posts, sign) {
+  var A = X155, R = A.all(S), W = A.widths(S), H = A.headers(S), isA = which === 'A', g = isA ? S.A : S.B, c = isA ? R.a : R.b;
+  var title = A.bn(S.target) + ' তম বিসিএস (পশুসম্পদ) ক্যাডারের প্রবেশ/ ভিত্তি পদের সংখ্যার বিবরণী ছক ' + (S.isNew ? '' : '(অতিরিক্ত চাহিদা)') + ':';
+  var x = TO_p(title, { jc: 'center', b: true, sz: 24, after: 120 });
+  var head = TO_tr(H.map(function (h, i) { return X155_cell(W[i], h, { sz: 15, va: 'center' }); }), { header: true });
+  var nrow = TO_tr(W.map(function (w, i) { return X155_cell(w, A.bn(i + 1)); }), {});
+  var rows = [head, nrow, X155_row(S, g, c, which, isA, W, posts)];
+  if (!isA) {
+    var a = R.a, b = R.b, t = function (p, q) { return A.bn(p + q); };
+    var v = [null, null, { t: 'সর্বমোট=', jc: 'right' }, t(a.approvedTotal, b.approvedTotal), t(A.num(S.A.working), A.num(S.B.working)), t(a.vacancy, b.vacancy)];
+    S.bcsNos.forEach(function (no) { v.push(t(a.items[no].eff, b.items[no].eff)); });
+    if (!S.isNew) v.push(t(a.prop, b.prop));
+    v.push(t(a.curVac, b.curVac), t(a.demand, b.demand), null);
+    rows.push(TO_tr(W.map(function (w, i) { return X155_cell(w, v[i] == null ? '' : (typeof v[i] === 'string' ? { t: v[i], b: true } : { t: v[i].t, b: true }), { jc: v[i] && v[i].jc }); }), {}));
+  }
+  x += TO_tbl(W, rows, { borders: true, cm: 50 }) + TO_p('', { after: 60 });
+  if (!isA) {
+    x += TO_p('উল্লেখ্য, ক এবং খ ক্যাটাগরির সকল পদে বিএসসি ভেট সায়েন্স এন্ড এএইচ ডিগ্রিধারীগণ নিয়োগ যোগ্য।', { jc: 'both', sz: 20, after: 200 });
+    x += sign;
+  }
+  return x;
+}
+function X155_signXml(m) {
+  var lines = [];
+  if (m.swa) lines.push('স্বাঃ/-');
+  if (String(m.signName || '').trim()) lines.push('(' + String(m.signName).replace(/^\(|\)$/g, '') + ')');
+  String(m.signDesig || '').split(/\r?\n/).concat(String(m.signExtra || '').split(/\r?\n/)).forEach(function (s) { if (s.trim()) lines.push(s.trim()); });
+  return TO_p('') + lines.map(function (l) { return X155_P(TO_bnDigits(l), { jc: 'center', ind: 10200, after: 0, before: 0, sz: 24 }); }).join('');
+}
+
+/* ---------- ফর্মের সারসংক্ষেপ (লিখতে লিখতে নিজে বদলায়) ---------- */
+function X155_box(kind, P) {
+  var v = LT_draft(X155_SUB), S = X155.mk(v), g = S[P], c = X155.calc(S, g), A = X155, name = A.NAME[P];
+  if (kind === 's') {
+    return '<b>' + name + '</b><br>অনুমোদিত ' + A.bn(c.approvedTotal) + (A.num(g.extra) ? ' (' + A.bn(A.num(g.approved)) + '+' + A.bn(A.num(g.extra)) + ')' : '') + ', কর্মরত ' + A.bn(A.num(g.working)) + ', শূন্য ' + A.bn(c.vacancy) +
+      '<br>নিয়োগ প্রক্রিয়াধীন/' + (S.adv ? 'বিজ্ঞাপিত' : 'প্রস্তাবিত') + ' ' + (S.bcsNos.length || c.prop ? '(' + S.bcsNos.filter(function (no) { return c.items[no].active; }).map(function (no) { return A.bn(c.items[no].eff); }).concat(c.prop ? [A.bn(c.prop)] : []).join('+') + ')=' : '') + A.bn(c.filled) +
+      '<br><b style="color:#0f5132">আপনার হাতে আছে (পূরণযোগ্য শূন্য): (' + A.bn(c.vacancy) + '-' + A.bn(c.filled) + ')=' + A.bn(c.curVac) + 'টি পদ</b>';
+  }
+  var warn = c.curVac < 0 ? '<br><b style="color:#b91c1c">সতর্কতা: হাতে থাকা পদ ঋণাত্মক; ওপরের সংখ্যাগুলো মিলিয়ে দেখুন।</b>' : c.demand > c.curVac ? '<br><b style="color:#b91c1c">সতর্কতা: চাহিদা (' + A.bn(c.demand) + ') হাতে থাকা পদের (' + A.bn(c.curVac) + ') চেয়ে বেশি।</b>' : '';
+  return '<b>' + name + '</b>: এবারের চাহিদা ' + A.bn(c.demand) + 'টি দিলে ' + A.nxt(S) + 'ের জন্য থাকে (' + A.bn(c.curVac) + '-' + A.bn(c.demand) + ')=<b>' + A.bn(c.reserve) + 'টি</b>' +
+    (!S.isNew && (c.prop || c.demand) ? '; ' + A.bn(S.target) + 'তম বিসিএসে মোট (' + A.bn(c.prop) + '+' + A.bn(c.demand) + ')=' + A.bn(c.tot52) + 'টি' : '') + warn;
+}
+function X155_sumUpdate() {
+  if (typeof X155_SUB === 'undefined' || LT_cur !== X155_SUB.id) return;
+  ['A', 'B'].forEach(function (P) {
+    ['s', 'r'].forEach(function (k) { var e = document.getElementById('x155' + k + P); if (e) { try { e.innerHTML = X155_box(k, P); } catch (er) { e.textContent = ''; } } });
+  });
+}
+
+/* ---------- পত্রের সংজ্ঞা ---------- */
+var X155_POSTS_A = 'ক) ভেটেরিনারি সার্জন/ সায়েন্টিফিক অফিসার (মিডিয়া এন্ড সিড কালচার/ ভেটেরিনারি পাবলিক হেল্থ এন্ড মাইক্রোবায়োলজি/ এন্ডোপ্যারাসাইট/ প্যাথলজি/ টক্সিকোলজি/ এক্টোপ্যারাসাইট/ রাণীক্ষেত ডিজিজ ভ্যাকসিন/ ডাকপ্লেগ/ ফুট এন্ড মাউথ ডিজিজ/ পিপিআর ভ্যাকসিন/ হিমোরেজিক সেপ্টিসেমিয়া ভ্যাকসিন/ ফাউল পক্স ভ্যাকসিন/ র্যাবিস ভ্যাকসিন/ এ্যানথ্রাক্স ভ্যাকসিন/ ব্লাক কোয়াটার ভ্যাকসিন/ কোয়ালিটি কন্ট্রোল অনুবিভাগ/ ফাউল কলেরা/ সেন্ট্রাল ডিজিজ ইনভেষ্টিগেশন ল্যাবরেটরি/ ফিল্ড ডিজিজ ইনভেষ্টিগেশন ল্যাবরেটরি/ জু রিসার্চ এডুকেশন এন্ড সার্ভে)/ ষ্টোর অফিসার/ লেকচারার (ভেটেরিনারি বিষয় সম্পর্কিত)/ (ভেটেরিনারি ট্রেনিং ইনস্টিটিউট/ লাইভস্টক ট্রেনিং ইনস্টিটিউট/ বিসিএস লাইভস্টক একাডেমি)/ সহকারী পরিচালক/ ইনস্ট্রাক্টর (লাইভস্টক)/ ভেটেরিনারি ক্লিনিক্যাল প্যাথলজিষ্ট/ রেডিওলজিষ্ট/ এনেসথেশিওলোজিস্ট।\nলিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদসহ';
+var X155_POSTS_B = 'খ) এ্যানিমেল প্রোডাকশন অফিসার/ এসিসটেন্ট পোল্ট্রি এক্সটেনশন অফিসার/ পোল্ট্রি ডেভেলপমেন্ট অফিসার/ এ্যানিমেল নিউট্রিশন অফিসার/ জু অফিসার/ অফিসার ইনচার্জ (জু মিউজিয়াম)/ সায়েন্টিফিক অফিসার (প্লানিং/ ক্যাটেল পারচেজ, ইমপ্রুভমেন্ট এন্ড মার্কেটিং/ সেন্ট্রাল ক্যাটেল ব্রিডিং এন্ড ডেইরি ফার্ম/ এ্যানিমেল ব্রিডিং/ এ্যানিমেল রিয়ারিং সেকশন/ এ্যানিমেল নিউট্রিশন সেকশন)/ পাবলিসিটি অফিসার/ লেকচারার (এ্যানিমেল হাজবেন্ড্রি বিষয় সম্পর্কিত)/ (ভেটেরিনারি ট্রেনিং ইনস্টিটিউট/ লাইভস্টক ট্রেনিং ইনস্টিটিউট/ বিসিএস লাইভস্টক একাডেমি)/ সহকারী পরিচালক/ ইনস্ট্রাক্টর (লাইভস্টক)/ রিসার্চ অফিসার।\nলিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদসহ';
+var X155_OLDPOSTS = ["ক) ভেটেরিনারি সার্জন/ সায়েন্টিফিক অফিসার (ফিশারীজ ও লাইভস্টক)/ রিসার্চ অফিসার/ ভেটেরিনারি সার্জন (ডেয়ারী)/ থেরিওজেনোলজিস্ট/ প্রভৃতি", "খ) অ্যানিমেল প্রোডাকশন অফিসার/ ডেইরি ডেভেলপমেন্ট অফিসার/ পোল্ট্রি ডেভেলপমেন্ট অফিসার/ ইনস্ট্রাক্টর (লাইভস্টক)/ প্রভৃতি", "ক) ভেটেরিনারি সার্জন/ সায়েন্টিফিক অফিসার (মিডিয়া এন্ড সিড কালচার/ ভেটেরিনারি পাবলিক হেলথ এন্ড মাইক্রোবায়োলজি/ এন্ডোপ্যারাসাইট/প্যাথলজি/ টক্সিকোলজি/ এক্টোপ্যারাসাইট/ রাণীক্ষেত ডিজিজ ভ্যাকসিন/ ডাকপ্লেগ/ ফুট এন্ড মাউথ ডিজিজ/ পিপিআর ভ্যাকসিন/ হিমোরেজিক সেপ্টিসেমিয়া ভ্যাকসিন /ফাউল পক্স ভ্যাকসিন/ র‍্যাবিস ভ্যাকসিন/ এনথ্রাক্স ভ্যাকসিন/ব্ল্যাক কোয়ার্টার ভ্যাকসিন/কোয়ালিটি কন্ট্রোল অনুবিভাগ/ ফাউল কলেরা/সেন্ট্রাল ডিজিজ ইনভেস্টিগেশন ল্যাবরেটরি/ ফিল্ড ডিজিজ ইনভেস্টিগেশন ল্যাবরেটরি/ জু রিসার্চ এডুকেশন এন্ড সার্ভে)/স্টোর অফিসার/ লেকচারার (ভেটেরিনারি বিষয় সম্পর্কিত)/(ভেটেরিনারি ট্রেনিং ইনস্টিটিউট/ লাইভস্টক ট্রেনিং ইনস্টিটিউট/ বিসিএস লাইভস্টক একাডেমি)/ সহকারী পরিচালক/ ইনস্ট্রাক্টর (লাইভস্টক)/ ভেটেরিনারি ক্লিনিক্যাল প্যাথলজিস্ট/ রেডিওলজিস্ট/এনেসথেশিওলোজিস্ট লিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদসহ", "খ) অ্যানিমেল প্রোডাকশন অফিসার/ অ্যাসিসটেন্ট পোল্ট্রি এক্সটেনশন অফিসার/পোল্ট্রি ডেভেলপমেন্ট অফিসার/ অ্যানিমেল নিউট্রিশন অফিসার/জু অফিসার/ অফিসার ইনচার্জ (জু মিউজিয়াম)/ সায়েন্টিফিক অফিসার (প্ল্যানিং/ ক্যাটেল পারচেজ, ইমপ্রুভমেন্ট এন্ড মার্কেটিং/ সেন্ট্রাল ক্যাটেল ব্রিডিং এন্ড ডেইরি ফার্ম/ অ্যানিমেল ব্রিডিং/ অ্যানিমেল রিয়ারিং সেকশন/ অ্যানিমেল নিউট্রিশন সেকশন)/ পাবলিসিটি অফিসার /লেকচারার (অ্যানিমেল হাজবেন্ড্রি বিষয় সম্পর্কিত)/ (ভেটেরিনারি ট্রেনিং ইনস্টিটিউট/ লাইভস্টক ট্রেনিং ইনস্টিটিউট/ বিসিএস লাইভস্টক একাডেমি)/ সহকারী পরিচালক/ইনস্ট্রাক্টর (লাইভস্টক)/ রিসার্চ অফিসার লিভ, ডেপুটেশন এন্ড ট্রেনিং রিজার্ভ পদসহ"];
+var X155_MODE = 'fwd';
+function X155_grpFields(P, label) {
+  var K = P === 'A' ? 'ক' : 'খ';
+  return [
+    { k: '_h' + P, t: 'x155', html: function () { return '<h3 class="x155h">' + esc(label) + '</h3>'; } },
+    { k: 'approved' + P, label: 'অনুমোদিত প্রবেশ পদ (' + K + ' গ্রুপ)', t: 'text', def: '' },
+    { k: 'extra' + P, label: 'এর সাথে যোগ: লিভ, ডেপুটেশন ও ট্রেনিং রিজার্ভ (ঐচ্ছিক)', t: 'text', def: '' },
+    { k: 'working' + P, label: 'বর্তমানে কর্মরত (সর্বশেষ বিসিএসের যোগদানের আগের সংখ্যা)', t: 'text', def: '' },
+    { k: 'bcs' + P, label: 'বিসিএস ধরে ধরে (ফাঁকা ঘর ছকে ও লেখায় আসবে না; যোগদান দিলে মাঝের ধাপ নিজে বাদ যাবে; ✕ দিয়ে বিসিএস বাদ, নিচের বোতামে যোগ, নম্বর বদলানো যাবে)', t: 'rows', noSearch: true, order: false, addLabel: '+ বিসিএস যোগ করুন',
+      cols: [{ h: 'বিসিএস', cw: '70px' }, { h: 'প্রাথমিক বিজ্ঞাপিত' }, { h: 'বৃদ্ধির প্রস্তাব' }, { h: 'চূড়ান্ত উত্তীর্ণ' }, { h: 'গেজেট' }, { h: 'নিয়োগপ্রাপ্ত' }, { h: 'যোগদান' }, { h: 'অব্যাহতি' }],
+      def: [['৪৬', '', '', '', '', '', '', ''], ['৪৭', '', '', '', '', '', '', ''], ['৫০', '', '', '', '', '', '', '']] },
+    { k: 'prop' + P, label: 'এই বিসিএসে ইতোমধ্যে প্রস্তাবিত/বিজ্ঞাপিত (' + K + ' গ্রুপ)', t: 'text', def: '', showIf: function (v) { return String(v.kind || '').indexOf('নতুন') !== 0; } },
+    { k: '_s' + P, t: 'x155', html: function () { return '<div class="x155box" id="x155s' + P + '"></div>'; } },
+    { k: 'demand' + P, label: 'এবারের চাহিদা: কত পদ চাওয়া হবে (' + K + ' গ্রুপ)', t: 'text', def: '' },
+    { k: '_r' + P, t: 'x155', html: function () { return '<div class="x155box" id="x155r' + P + '"></div>'; } }
+  ];
+}
+var X155_SUB = {
+  id: 'bcs-extra', name: 'বিসিএস অতিরিক্ত পদ চাহিদা (ফরওয়ার্ডিং, যৌক্তিকতা ও ছক)', sample: 'mix', signExtra: 'প্রাণিসম্পদ অধিদপ্তর, ঢাকা', isNew: true, copySuf: 'n1', docSepDef: false,
+  desc: 'দুই ধরন: পদ বৃদ্ধির আবেদন বা নতুন চাহিদা। বিসিএসভিত্তিক সংখ্যা দিলে হিসাব নিজে হয়; ফরওয়ার্ডিং পত্র, যৌক্তিকতা এবং ক ও খ গ্রুপের দুটি ছক (আড়াআড়ি পাতায়) তৈরি হয়',
+  docs: [{ k: 'fwd', name: 'ফরওয়ার্ডিং পত্র' }, { k: 'rat', name: 'যৌক্তিকতা' }, { k: 'tA', name: 'ক গ্রুপের ছক (আড়াআড়ি পাতা)' }, { k: 'tB', name: 'খ গ্রুপের ছক ও সর্বমোট (আড়াআড়ি পাতা)' }],
+  onField: function (v, k) { return k === 'kind'; },
+  migrate: function (d) {
+    /* ১.৫.৫/১.৫.৬-এর পুরোনো ডিফল্ট পদতালিকা হুবহু থাকলে পূর্ণ তালিকায় বদলায়; নিজের হাতে বদলানো লেখা ছোঁয় না */
+    [['postsA', X155_POSTS_A], ['postsB', X155_POSTS_B]].forEach(function (p) { if (typeof d[p[0]] === 'string' && X155_OLDPOSTS.indexOf(d[p[0]]) >= 0) d[p[0]] = p[1]; });
+  },
+  fields: [].concat([
+    { k: 'kind', label: 'পত্রের ধরন (বদলালে শিরোনাম, বিষয়, লেখা, ছক ও ঘরের নম্বর একসঙ্গে বদলায়)', t: 'select', opts: ['পদ বৃদ্ধির আবেদন (আগে প্রস্তাব গেছে, এখন আরও চাই)', 'নতুন চাহিদা (ওই বিসিএসে প্রথমবার কতজন লাগবে)'], def: 'পদ বৃদ্ধির আবেদন (আগে প্রস্তাব গেছে, এখন আরও চাই)' },
+    { k: 'target', label: 'যে বিসিএসে অতিরিক্ত পদ চাওয়া হচ্ছে (নম্বর)', t: 'text', def: '৫২' },
+    { k: 'reserveNo', label: 'পরের বিসিএসের নম্বর (সংরক্ষিত পদের জন্য; ফাঁকা রাখলে "পরবর্তী বিসিএস" লেখা হবে)', t: 'text', def: '' },
+    { k: 'advStatus', label: 'ওই বিসিএসের বিজ্ঞাপন হয়েছে কি?', t: 'select', opts: ['এখনো বিজ্ঞাপন হয়নি', 'বিজ্ঞাপন হয়েছে'], def: 'এখনো বিজ্ঞাপন হয়নি', showIf: function (v) { return String(v.kind || '').indexOf('নতুন') !== 0; } },
+    { k: '_n0', t: 'x155', html: function () { return '<p class="muted wide">নিচে প্রতি গ্রুপে সংখ্যা বসান। প্রতিটি বিসিএসে যে ধাপের সংখ্যা জানা আছে শুধু সেটাই দিন; যোগদান দিলে তার আগের ধাপগুলো লেখা থাকলেও ছক ও লেখায় আসবে না। অব্যাহতি দিলে "বর্তমানে আছেন = যোগদান − অব্যাহতি" ধরা হবে।</p>'; } }
+  ], X155_grpFields('A', X155.NAME.A), X155_grpFields('B', X155.NAME.B), [
+    { k: 'recipient', label: 'প্রাপক (ফরওয়ার্ডিং পত্র)', t: 'lines', def: 'সচিব\nমৎস্য ও প্রাণিসম্পদ মন্ত্রণালয়\nবাংলাদেশ সচিবালয়, ঢাকা।' },
+    { k: 'where', label: 'প্রাপক কোথায় বসবে', t: 'select', opts: ['স্বাক্ষরের নিচে', 'বিষয়ের আগে'], def: 'স্বাক্ষরের নিচে' },
+    { k: 'postsA', label: 'ছকের ৩ নম্বর ঘর: ক গ্রুপের পদের তালিকা (মূল ছকের মতো)', t: 'ta', rows: 3, def: X155_POSTS_A },
+    { k: 'tblSign', label: 'খ গ্রুপের ছকের নিচে ডিজির নাম-পদবি ছাপা হবে কি? (সাধারণত স্বাক্ষর ও সিল দেওয়া হয়)', t: 'select', opts: ['না (স্বাক্ষর ও সিলের ফাঁকা জায়গা থাকবে)', 'হ্যাঁ (নাম ও পদবি ছাপা হবে)'], def: 'না (স্বাক্ষর ও সিলের ফাঁকা জায়গা থাকবে)' },
+    { k: 'postsB', label: 'ছকের ৩ নম্বর ঘর: খ গ্রুপের পদের তালিকা (মূল ছকের মতো)', t: 'ta', rows: 3, def: X155_POSTS_B }
+  ]),
+  copies: [],
+  copiesFix: function (v, copies) { return (X136_mode === 'fwd' || X136_mode === 'form') ? copies : []; },
+  build: function (v) {
+    var m = X136_mode, S = X155.mk(v), R = X155.all(S);
+    if (m === 'rat') {
+      var b = [{ t: 'blank' }, { t: 'blank' }, { t: 'blank' }, { t: 'heading', text: R.title, jc: 'center', b: true }, { t: 'blank' }];
+      b.push({ t: 'para', text: 'বর্তমান সরকারের নির্বাচনী ইশতেহারে প্রাণিসম্পদ খাতকে রপ্তানীমুখীকরণ এবং ইউনিয়ন পর্যায়ে প্রাণিস্বাস্থ্য সেবা সম্প্রসারণের লক্ষ্যে পর্যাপ্ত প্রাণি চিকিৎসক নিয়োগের উল্লেখ রয়েছে। বিশাল জনগোষ্ঠীর পুষ্টি ও খাদ্য নিরাপত্তা বিধান এবং জনস্বাস্থ্য নিশ্চিতকরণ প্রাণিসম্পদ অধিদপ্তরের অন্যতম মৌলিক দায়িত্ব। সরকারের মধ্য ও দীর্ঘমেয়াদি পরিকল্পনাসমূহ বাস্তবায়নে প্রাণিসম্পদ অধিদপ্তরের প্রাতিষ্ঠানিক সক্ষমতা নিশ্চিত করা একান্ত জরুরী।' });
+      b.push({ t: 'para', text: X155.groupPara(S, S.A, R.a, X155.NAME.A) });
+      b.push({ t: 'para', text: X155.groupPara(S, S.B, R.b, X155.NAME.B) });
+      b.push({ t: 'para', text: X155.sumPara(S, R) });
+      return { noHead: true, blocks: b };
+    }
+    if (m === 'tA' || m === 'tB') {
+      var cm = LT_common(X155_SUB), sg = m === 'tB' ? (String(v.tblSign || '').indexOf('হ্যাঁ') === 0 ? X155_signXml(cm) : X155_P('', { before: 800, after: 0, sz: 20 })) : '';
+      return { noHead: true, noSign: true, land: true, blocks: [{ t: 'xml', xml: X155_tableXml(S, m === 'tA' ? 'A' : 'B', v[m === 'tA' ? 'postsA' : 'postsB'], sg) }] };
+    }
+    var blocks = X155.forwarding(S, R).map(function (t) { return { t: 'para', text: t }; });
+    blocks.push({ t: 'para', noIndent: true, text: 'সংযুক্তি: যৌক্তিকতা ও ছক (ক ও খ গ্রুপ) — ০৩ (তিন) পাতা।' });
+    return { recipient: LT_lines(v.recipient), recipientAfter: v.where !== 'বিষয়ের আগে', recipientNoLabel: true, subject: R.subject, subjectPlain: true, blocks: blocks };
+  }
+};
+(function () {
+  if (!X114_type('bcs')) LT_TYPES.push({ id: 'bcs', name: 'বিসিএস পদ চাহিদা', desc: 'বিসিএসভিত্তিক সংখ্যা দিলে অতিরিক্ত চাহিদার হিসাব, ফরওয়ার্ডিং, যৌক্তিকতা ও দুটি ছক', subs: [X155_SUB] });
+  if (typeof AU_LOOK !== 'undefined') AU_LOOK.bcs = { i: '📊', c: '#0f766e' };
+  LT_SAMPLE_MEMO['bcs-extra'] = '৩৩.০১.০০০০.১০১.১১.৫২৩(২)২৩-';
+  /* ফর্মে নিজস্ব ঘর (সারসংক্ষেপ ইত্যাদি) */
+  var _fh = LT_fieldHtml;
+  LT_fieldHtml = function (f, v) { return f.t === 'x155' ? f.html(v) : _fh(f, v); };
+  var _mf = LT_memoFillAll;
+  LT_memoFillAll = function () {
+    var st = LT_store(), was = !st._memo12; _mf();
+    if (was) { var d = '৩৩.০১.০০০০.০০০.১০১.১১.৫২৩(২)২৩-', o = LT_SAMPLE_MEMO['bcs-extra']; if (st.memos['bcs-extra'] === d) st.memos['bcs-extra'] = o; var mm = st.meta['bcs-extra']; if (mm && mm.memo === d) mm.memo = o; }
+  };
+  var _lc = LT_common;
+  LT_common = function (sub) {
+    var m = _lc(sub);
+    if (sub && sub.id === 'bcs-extra' && !m._m158) {
+      m._m158 = 1;
+      var od = '৩৩.০১.০০০০.০০০.১০১.১১.৫২৩(২)২৩-', nd = LT_SAMPLE_MEMO['bcs-extra'], st0 = LT_store();
+      if (m.memo === od) m.memo = nd;
+      if (st0.memos['bcs-extra'] === od) st0.memos['bcs-extra'] = nd;
+      if (m._d155 && !String(m.signExtra || '').trim()) m.signExtra = X155_SUB.signExtra;
+    }
+    if (sub && sub.id === 'bcs-extra' && !m._d155) { m._d155 = 1; if (!m.date) { var n = new Date(); m.date = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); } }
+    return m;
+  };
+  /* ডক-মোড: ফর্মের "form" মানে ফরওয়ার্ডিং */
+  var _dl = X136_docLetter;
+  X136_docLetter = function (subId, k) {
+    var L = _dl(subId, k);
+    if (subId === X155_SUB.id && k !== 'fwd') { L.copies = []; L.info = []; L.sign2 = []; L.sign2Name = ''; }
+    return L;
+  };
+  var _w = LT_work;
+  LT_work = function () { var w = _w(); if (!DB.settings.x155) { DB.settings.x155 = 1; w['bcs-extra'] = true; saveSoon(); } return w; };
+  var _lr = LT_liveRender;
+  LT_liveRender = function () { _lr(); try { X155_sumUpdate(); } catch (e) { } };
+  var _rl = LT_renderLetter;
+  LT_renderLetter = function () { _rl(); try { X155_sumUpdate(); } catch (e) { } };
+})();
+
 </script>
 </body>
 </html>
