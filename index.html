@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doptor-Potro-DLS v1.6.3 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
+<title>Doptor-Potro-DLS v1.6.4 — দাপ্তরিক পত্র, প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</title>
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#1e40af">
 <link rel="icon" href="dls-icon-192.png">
@@ -686,7 +686,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
   <div class="brand"><h1>দাপ্তরিক পত্র</h1><small>প্রশাসন শাখা, প্রাণিসম্পদ অধিদপ্তর</small></div>
   <span class="hdr-sp"></span><span id="auWho" class="au-who"></span>
   <button id="auLogout" hidden>লগআউট</button>
-  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৬.৩</small>
+  <small class="au-ver" title="এই ফাইলের সংস্করণ">সংস্করণ ১.৬.৪</small>
 </header>
 <div id="backupNag">তালিকায় পরিবর্তন হয়েছে কিন্তু কোনো ব্যাকআপ নেওয়া হয়নি। "সেটিংস → ব্যাকআপ ও ইমপোর্ট" থেকে ব্যাকআপ নিন।</div>
 <nav class="tabs">
@@ -900,7 +900,7 @@ document.addEventListener('DOMContentLoaded', function () { window.__AU_SRC = '<
     <div id="auErr" class="au-err"></div>
     <button class="primary au-go" type="submit">প্রবেশ করুন</button>
     <div class="au-themes" id="auLoginThemes"></div>
-    <div class="au-foot">Doptor-Potro-DLS | সংস্করণ ১.৬.৩ | নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
+    <div class="au-foot">Doptor-Potro-DLS | সংস্করণ ১.৬.৪ | নমুনা লগইন: আইডি ও পাসওয়ার্ড এই কম্পিউটারেই রাখা থাকে</div>
   </form>
 </div>
 
@@ -2236,7 +2236,7 @@ var DEFAULT_LOGO = { ext: "jpg", w: 170, h: 193, b64: "/9j/4AAQSkZJRgABAQEA3ADcA
 /* app.js — বদলি অফিস আদেশ অ্যাপ (অফলাইন)। তথ্য এই কম্পিউটারের ব্রাউজারে (localStorage) থাকে। */
 
 var STORE_KEY = 'dls_bodli_adesh_app_v1';
-var APP_VER = '1.6.3';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
+var APP_VER = '1.6.4';   // সংস্করণ নম্বর: প্রতিবার নতুন ফাইল দিলে বাড়ানো হয়
 var DB = null;
 
 /* ---------------- সাধারণ সহায়ক ---------------- */
@@ -10312,7 +10312,7 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
         if (have.indexOf(p.email.toLowerCase()) < 0) o[11] = (o[11] ? o[11] + ',' : '') + p.email; }
     });
   } catch (e) { }
-  APP_VER = '1.6.3';
+  APP_VER = '1.6.4';
   var KEY = 'dls_offwp_v162';
   var KIND = ['', 'সংযুক্তি', 'প্রেষণে', 'লিয়েনে'];
   function ov() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -10429,11 +10429,20 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
     var Q = qm(C.q); if (!Q) return [];
     return X114_offs().filter(function (x) { var w = X162_wp(x.i); return w && w.o < 0 && offMatch(x, Q); }).slice(0, 30);
   }
+  function catHtml() {
+    var D = X114_D, org = X114_org(), ix = idx(), cnt = {}, ofc = {};
+    org.forEach(function (o, i) { cnt[o[1]] = (cnt[o[1]] || 0) + 1; ofc[o[1]] = (ofc[o[1]] || 0) + (ix[i] || []).length + exOf(i).length; });
+    return '<div class="card"><div class="x114-row"><input data-x162q="1" placeholder="দপ্তরের নাম, কর্মকর্তার নাম, মোবাইল নম্বর বা ইমেইল লিখে খুঁজুন" value="' + esc(C.q) + '" autocomplete="off" style="min-width:300px;flex:1"></div>' +
+      '<p class="muted" style="margin-bottom:6px">ক্যাটাগরি বাছুন। ভেতরে ঢুকলে দপ্তর, দাপ্তরিক নম্বর-ইমেইল ও কর্মরত কর্মকর্তাদের যোগাযোগ পাবেন।</p><div class="x162-cats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px">' +
+      D.gen.map(function (g, k) { return cnt[k] ? '<button type="button" class="choice" data-x162cat="' + k + '" style="text-align:left;padding:10px"><b>' + esc(g[0]) + '</b><br><span class="muted">' + bn(cnt[k]) + 'টি দপ্তর' + (ofc[k] ? ' | ' + bn(ofc[k]) + ' জন কর্মকর্তা' : '') + '</span></button>' : ''; }).join('') +
+      '</div><div style="margin-top:10px"><button type="button" class="small" data-x162cat="all">সব দপ্তর একসাথে দেখুন</button></div></div>';
+  }
   function contHtml() {
+    if (!C.q && C.gen < 0 && !C.div && !C.dist && !C.all) return catHtml();
     var D = X114_D, R = rows(), org = X114_org(), ix = idx();
     var divs = X132_D.dv.slice().sort(function (a, b) { return a.localeCompare(b, 'bn'); });
     var dists = X132_D.D.filter(function (d) { return !C.div || X132_D.dv[d[1]] === C.div; }).map(function (d) { return d[0]; }).sort(function (a, b) { return a.localeCompare(b, 'bn'); });
-    var h = '<div class="card"><div class="x114-row"><input data-x162q="1" placeholder="দপ্তরের নাম, কর্মকর্তার নাম, মোবাইল নম্বর বা ইমেইল লিখে খুঁজুন" value="' + esc(C.q) + '" autocomplete="off" style="min-width:300px;flex:1">' +
+    var h = '<div class="card"><div class="x114-row"><button type="button" class="small" data-x162cat="back">← ক্যাটাগরি</button><input data-x162q="1" placeholder="দপ্তরের নাম, কর্মকর্তার নাম, মোবাইল নম্বর বা ইমেইল লিখে খুঁজুন" value="' + esc(C.q) + '" autocomplete="off" style="min-width:300px;flex:1">' +
       '<select data-x162f="gen"><option value="-1">— সব ধরনের দপ্তর —</option>' + D.gen.map(function (g, k) { return '<option value="' + k + '"' + (C.gen === k ? ' selected' : '') + '>' + esc(g[0]) + '</option>'; }).join('') + '</select>' +
       '<select data-x162f="div">' + optionList(divs, C.div, '— সব বিভাগ —') + '</select><select data-x162f="dist">' + optionList(dists, C.dist, '— সব জেলা —') + '</select></div>' +
       '<div class="x114-row" style="margin-top:8px"><b>' + bn(R.length) + 'টি দপ্তর</b><span class="muted">দপ্তরের নামে চাপ দিলে ভেতরে দাপ্তরিক নম্বর-ইমেইল এবং কর্মরত ও সংযুক্ত কর্মকর্তাদের ব্যক্তিগত মোবাইল-ইমেইল দেখা যাবে।</span><span style="flex:1"></span><button type="button" class="primary small" data-x133dl="w">Word-এ নামান (দাপ্তরিক নম্বর)</button><button type="button" class="small" data-x133dl="c">Excel (CSV)</button></div></div>';
@@ -10450,6 +10459,8 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
   }
   X133_html = contHtml;
   document.addEventListener('click', function (e) {
+    var ct = e.target.closest && e.target.closest('#x114Org [data-x162cat]');
+    if (ct) { var v = ct.getAttribute('data-x162cat'); if (v === 'back') { C.gen = -1; C.div = ''; C.dist = ''; C.q = ''; C.all = false; } else if (v === 'all') C.all = true; else { C.gen = +v; C.all = false; } C.limit = 80; X114_renderOrg(); return; }
     var b = e.target.closest && e.target.closest('#x114Org [data-x162o],#x114Org [data-x162m]'); if (!b) return;
     if (b.hasAttribute('data-x162m')) C.limit += 200;
     else { X114S.view = 'off'; X114S.oi = +b.getAttribute('data-x162o'); X114S.oq = ''; }
@@ -10477,23 +10488,55 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
   function nb(n) { return TO_bnDigits(String(n)); }
 
   /* ---------- শূন্য পদের পরিসংখ্যান ---------- */
+  function nd(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/[\s,।\-–.]/g, '').replace(/ী/g, 'ি').replace(/ূ/g, 'ু'); }
+  var GMAP = null;
+  function gradeGuess(desig) {       /* ex-কর্মকর্তার গ্রেড নেই: একই পদবির অ্যাপের কর্মকর্তারা প্রায় সবাই এক গ্রেডে থাকলে সেটি (অনুমান, আলাদা চিহ্নিত) */
+    if (!GMAP) {
+      var c = {}; X114_offs().forEach(function (x) { var g = GNUM[String(x.grade).charAt(0)]; if (!g) return; var k = nd(x.desig); (c[k] = c[k] || {})[g] = ((c[k] || {})[g] || 0) + 1; });
+      GMAP = {}; Object.keys(c).forEach(function (k) { var t = 0, m = 0, mg = 0; Object.keys(c[k]).forEach(function (g) { t += c[k][g]; if (c[k][g] > m) { m = c[k][g]; mg = +g; } }); if (t >= 3 && m / t >= 0.9) GMAP[k] = mg; });
+    }
+    return GMAP[nd(desig)] || 0;
+  }
+  var CACHE = null;
   function compute() {
-    var org = X114_org(), offs = X114_offs(), fill = {}, other = { n: 0, byG: {} }, nowp = 0, att = {};
+    if (CACHE) return CACHE;
+    var org = X114_org(), offs = X114_offs(), at = {}, att = {}, un = [], atl = [], T = {}, SG = [3, 5, 6, 9];
+    SG.forEach(function (g) { T[g] = 0; });
     offs.forEach(function (x) {
-      var w = X162_wp(x.i), g = GNUM[String(x.grade).charAt(0)];
-      if (!w) { nowp++; return; }
-      if (w.o < 0) { other.n++; other.byG[x.grade] = (other.byG[x.grade] || 0) + 1; return; }
-      if (w.k) { att[w.o] = (att[w.o] || 0) + 1; return; }       /* সংযুক্তি/প্রেষণ/লিয়েন পদ পূরণ ধরা হয় না */
-      if (!g) return;
-      var f = fill[w.o] || (fill[w.o] = {}); f[g] = (f[g] || 0) + 1;
+      var g = GNUM[String(x.grade).charAt(0)]; if (SG.indexOf(g) < 0) return; T[g]++;
+      var w = X162_wp(x.i);
+      if (!w || w.o < 0) { un.push({ x: x, g: g, w: w }); return; }
+      if (w.k) { att[w.o] = (att[w.o] || 0) + 1; atl.push({ x: x, g: g, w: w }); return; }
+      (at[w.o] = at[w.o] || []).push({ g: g, d: w.d || x.desig, sure: 1, n: x.name });
+    });
+    var guessN = {}, noGrade = [];
+    (X162_D.ex || []).forEach(function (e) {
+      if (e[5] < 0 || e[6]) return;
+      var g = gradeGuess(e[2]); if (!g) { noGrade.push(e); return; }
+      (at[e[5]] = at[e[5]] || []).push({ g: g, d: e[2], sure: 0, n: e[0] }); guessN[g] = (guessN[g] || 0) + 1;
     });
     var rows = org.map(function (o, i) {
-      var san = {}, wk = fill[i] || {};
-      X114_posts(o).forEach(function (p) { if (GNUM && [3, 4, 5, 6, 9].indexOf(+p.grade) >= 0) san[+p.grade] = (san[+p.grade] || 0) + p.n; });
-      return { i: i, o: o, san: san, wk: wk, att: att[i] || 0 };
+      var san = {}, wk = {}, vac = {}, over = {}, posts = X114_posts(o);
+      posts.forEach(function (p) { if (SG.indexOf(+p.grade) >= 0) san[+p.grade] = (san[+p.grade] || 0) + p.n; });
+      var list = at[i] || [], vp = [];
+      SG.forEach(function (g) {
+        var pl = posts.filter(function (p) { return +p.grade === g; }).map(function (p) { return { name: p.name, left: p.n, n: p.n }; });
+        var os = list.filter(function (q) { return q.g === g; }); wk[g] = os.length;
+        var rest = [];
+        os.forEach(function (q) { var k = nd(q.d), hit = null; pl.forEach(function (p) { if (!hit && p.left > 0) { var pn = nd(p.name); if (pn === k || pn.indexOf(k) >= 0 || (k.length > 5 && k.indexOf(pn) >= 0)) hit = p; } }); if (hit) hit.left--; else rest.push(q); });
+        rest.forEach(function (q) { var best = null; pl.forEach(function (p) { if (p.left > 0 && (!best || p.left > best.left)) best = p; }); if (best) best.left--; });
+        var v = 0; pl.forEach(function (p) { if (p.left > 0) { v += p.left; vp.push({ i: i, g: g, post: p.name, v: p.left }); } });
+        vac[g] = v; over[g] = Math.max(0, os.length - (san[g] || 0));
+      });
+      return { i: i, o: o, san: san, wk: wk, vac: vac, over: over, att: att[i] || 0, vp: vp };
     });
-    return { rows: rows, other: other, nowp: nowp, total: offs.length };
+    var N = {};
+    SG.forEach(function (g) { N[g] = { S: 0, T: T[g], P: 0, G: guessN[g] || 0, A: atl.filter(function (q) { return q.g === g; }).length, U: un.filter(function (q) { return q.g === g; }).length, V: 0, O: 0 }; });
+    rows.forEach(function (r) { SG.forEach(function (g) { N[g].S += r.san[g] || 0; N[g].P += r.wk[g] || 0; N[g].V += r.vac[g] || 0; N[g].O += r.over[g] || 0; }); });
+    CACHE = { rows: rows, un: un, atl: atl, N: N, noGrade: noGrade };
+    return CACHE;
   }
+  setInterval(function () { CACHE = null; GMAP = null; }, 4000);   /* কর্মস্থল বদলালে পরের হিসাবে নতুন সংখ্যা */
   function key(r) {
     var o = r.o, L = V.lvl;
     if (L === 'office') return o[0];
@@ -10502,55 +10545,90 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
     if (L === 'div') return o[2] ? o[2] : null;
     return 'সারা দেশ';
   }
+  function inScope(r) { if (V.div && r.o[2] !== V.div) return false; if (V.dist && r.o[3] !== V.dist) return false; return true; }
   function grouped() {
     var C = compute(), q = bnKey(V.q || ''), map = {}, order = [];
     C.rows.forEach(function (r) {
-      if (V.div && r.o[2] !== V.div) return; if (V.dist && r.o[3] !== V.dist) return;
+      if (!inScope(r)) return;
       var k = key(r); if (k == null) return;
       if (q && bnKey(k + ' ' + r.o[0]).indexOf(q) < 0) return;
-      var g = map[k]; if (!g) { g = map[k] = { k: k, san: {}, wk: {}, att: 0, n: 0, i: r.i }; order.push(g); }
-      [3, 4, 5, 6, 9].forEach(function (n) { g.san[n] = (g.san[n] || 0) + (r.san[n] || 0); g.wk[n] = (g.wk[n] || 0) + (r.wk[n] || 0); });
+      var g = map[k]; if (!g) { g = map[k] = { k: k, san: {}, wk: {}, vac: {}, over: {}, att: 0, n: 0, i: r.i }; order.push(g); }
+      [3, 5, 6, 9].forEach(function (n) { g.san[n] = (g.san[n] || 0) + (r.san[n] || 0); g.wk[n] = (g.wk[n] || 0) + (r.wk[n] || 0); g.vac[n] = (g.vac[n] || 0) + (r.vac[n] || 0); g.over[n] = (g.over[n] || 0) + (r.over[n] || 0); });
       g.att += r.att; g.n++;
     });
-    order = order.filter(function (g) { return [3, 4, 5, 6, 9].some(function (n) { return g.san[n]; }) || g.att; });
+    order = order.filter(function (g) { return [3, 5, 6, 9].some(function (n) { return g.san[n]; }) || g.att; });
     return { C: C, list: order };
   }
-  function cell(s, w) {
+  function cell(g, n, ex) {
+    var s = g.san[n] || 0, w = g.wk[n] || 0, v = g.vac[n] || 0, o = g.over[n] || 0;
     if (!s && !w) return '<td class="muted">—</td>';
-    var d = s - w;
-    return '<td>' + (d > 0 ? '<b>' + nb(d) + '</b>' : d < 0 ? '<span class="muted">অতিরিক্ত ' + nb(-d) + '</span>' : '০') + '<br><small class="muted">অনু. ' + nb(s) + ' | কর্ম. ' + nb(w) + '</small></td>';
+    return '<td>' + (v ? '<button type="button" class="linkish" data-x162vl="' + n + '|' + esc(g.k) + '"><b>' + nb(v) + '</b></button>' : '০') + '<br><small class="muted">অনু. ' + nb(s) + ' | কর্ম. ' + nb(w) + (o ? ' | অতিরিক্ত ' + nb(o) : '') + '</small></td>';
+  }
+  function vlist(n, k) {   /* শূন্য পদের পূর্ণ তালিকা: n গ্রেড, k = এলাকা/দপ্তরের নাম (খালি = বর্তমান ছাঁকনির সব) */
+    var C = compute(), out = [], all = k === '*'; if (all) k = '';
+    C.rows.forEach(function (r) { if (!all && !inScope(r)) return; if (k && key(r) !== k) return; r.vp.forEach(function (p) { if (p.g === n) out.push({ r: r, p: p }); }); });
+    return out;
+  }
+  function listHtml() {
+    var L = V.list; if (!L) return '';
+    var n = L.g, C = compute(), h = '<div class="card x162-list"><h3 style="margin-top:0">' + GRL[n] + ' গ্রেডের ' + (L.t === 'u' ? 'কর্মস্থল-অজানা কর্মকর্তা' : L.t === 'a' ? 'সংযুক্তি/প্রেষণ/লিয়েনের কর্মকর্তা' : 'শূন্য পদ') + (L.k && L.k !== '*' ? ' — ' + esc(L.k) : '') + '</h3>';
+    if (L.t === 'u' || L.t === 'a') {
+      var A = (L.t === 'u' ? C.un : C.atl).filter(function (q) { return q.g === n; });
+      h += '<p class="muted">মোট ' + nb(A.length) + ' জন। ' + (L.t === 'u' ? 'এঁদের কর্মস্থল তালিকায় নেই বা দপ্তরের সঙ্গে মেলেনি, তাই কোনো দপ্তরের পদ পূরণ ধরা হয়নি। এঁদের কেউ কোনো পদে থাকলে সেই দপ্তরের শূন্য সংখ্যা কমবে।' : 'এঁরা মূল পদে না থেকে সংযুক্তি/প্রেষণ/লিয়েনে আছেন বলে কোনো দপ্তরের পদ পূরণ ধরা হয়নি।') + '</p><div class="x114-tbl"><table class="list"><thead><tr><th>ক্রম</th><th>নাম</th><th>পরিচিতি</th><th>তালিকার কর্মস্থল-লেখা</th><th></th></tr></thead><tbody>' +
+        A.map(function (q, i) { return '<tr><td>' + nb(i + 1) + '</td><td><b>' + esc(q.x.name) + '</b></td><td>' + esc((q.x.grad ? 'গ্রেডেশন ' + TO_bnDigits(q.x.grad) : q.x.batch ? TO_bnDigits(q.x.batch) + 'তম ব্যাচ' : '') + ' | ' + q.x.desig) + '</td><td class="muted">' + esc(q.w ? X162_wpText(q.w) : 'কর্মস্থল জানা নেই') + '</td><td><button type="button" class="small" data-x162e="' + q.x.i + '">কর্মস্থল বদলান</button></td></tr>'; }).join('') + '</tbody></table></div>';
+    } else {
+      var R = vlist(n, L.k), tot = R.reduce(function (a, x) { return a + x.p.v; }, 0), N = C.N[n];
+      h += '<p class="muted">মোট শূন্য ' + nb(tot) + 'টি। এটি "সর্বোচ্চ" শূন্য: অনুমোদিত পদ − যাঁদের কর্মস্থল জানা। কর্মস্থল-অজানা ' + nb(N.U) + ' জন ' + GRL[n] + ' গ্রেডের কর্মকর্তা আছেন (<button type="button" class="linkish" data-x162vl2="u|' + n + '">তালিকা দেখুন</button>); তাঁরা কোনো খালি পদে বসে থাকলে ততটা কমবে।</p>' +
+        '<div class="x114-tbl"><table class="list"><thead><tr><th>ক্রম</th><th>দপ্তর</th><th>এলাকা</th><th>পদ</th><th>শূন্য</th></tr></thead><tbody>' +
+        R.map(function (x, i) { return '<tr><td>' + nb(i + 1) + '</td><td><button type="button" class="linkish" data-x162o="' + x.r.i + '">' + esc(x.r.o[0]) + '</button></td><td class="muted">' + esc([x.r.o[4], x.r.o[3]].filter(Boolean).join(', ')) + '</td><td>' + esc(x.p.post) + '</td><td>' + nb(x.p.v) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    return h + '<div class="lt-opts" style="margin-top:8px"><button type="button" class="small primary" data-x162w="vlist">এই তালিকা Word</button><button type="button" class="small" data-x162vx="1">বন্ধ করুন</button></div></div>';
+  }
+  var GRL = { 3: '৩য়', 5: '৫ম', 6: '৬ষ্ঠ', 9: '৯ম' };
+  function summaryHtml() {
+    var C = compute(), N = C.N;
+    return '<div class="card"><h2>সারা দেশ: গ্রেডভিত্তিক মিলকরণ</h2><p class="muted">অ্যাপের অফিসার তালিকার কর্মকর্তাদের নিজ গ্রেড ধরে। "কর্মস্থল অজানা" মানে তাঁর কর্মস্থল আজকের তালিকা থেকে কোনো দপ্তরে বসানো যায়নি। নম্বরে চাপলে পূর্ণ তালিকা।</p><div class="x114-tbl"><table class="list"><thead><tr><th>গ্রেড</th><th>অনুমোদিত পদ</th><th>অ্যাপে কর্মকর্তা</th><th>দপ্তরে কর্মরত</th><th>সংযুক্তি/প্রেষণ/লিয়েন</th><th>কর্মস্থল অজানা</th><th>শূন্য (সর্বোচ্চ)</th><th>শূন্য (সর্বনিম্ন)</th></tr></thead><tbody>' +
+      [3, 5, 6, 9].map(function (g) {
+        var n = N[g], mn = Math.max(0, n.V - n.U);
+        return '<tr><td><b>' + GRL[g] + '</b></td><td>' + nb(n.S) + '</td><td>' + nb(n.T) + '</td><td>' + nb(n.P) + (n.G ? ' <small class="muted">(পদবি দেখে অনুমান ' + nb(n.G) + ')</small>' : '') + '</td><td>' + (n.A ? '<button type="button" class="linkish" data-x162vl2="a|' + g + '">' + nb(n.A) + '</button>' : '০') + '</td><td>' + (n.U ? '<button type="button" class="linkish" data-x162vl2="u|' + g + '">' + nb(n.U) + '</button>' : '০') + '</td><td><button type="button" class="linkish" data-x162vl="' + g + '|*"><b>' + nb(n.V) + '</b></button>' + (n.O ? '<br><small class="muted">অতিরিক্ত ' + nb(n.O) + '</small>' : '') + '</td><td>' + nb(mn) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="muted">অনুমোদিত পদের গ্রেড বাদ দিয়ে ৪র্থ ও ৯ম-এর পরের গ্রেড ধরা হয়নি।' + (C.noGrade.length ? ' গ্রেড অনুমান করা যায়নি এমন ' + nb(C.noGrade.length) + ' জন (অ্যাপের তালিকায় নেই) কোনো হিসাবে ধরা হয়নি।' : '') + '</p></div>';
   }
   function vacHtml() {
-    var G = grouped(), L = G.list, C = G.C, D = X114_D;
+    var G = grouped(), L = G.list, C = G.C;
     var grs = V.gr ? GR.filter(function (g) { return String(g[1]) === V.gr; }) : GR;
     var divs = {}, dists = {};
     X114_org().forEach(function (o) { if (o[2]) divs[o[2]] = 1; if (o[3] && (!V.div || o[2] === V.div)) dists[o[3]] = 1; });
     var sel = function (k, arr, cur, all) { return '<select data-x162v="' + k + '"><option value="">' + all + '</option>' + arr.map(function (a) { return '<option value="' + esc(a[0]) + '"' + (a[0] === cur ? ' selected' : '') + '>' + esc(a[1]) + '</option>'; }).join('') + '</select>'; };
-    var tot = {}; grs.forEach(function (g) { tot[g[1]] = { s: 0, w: 0 }; });
-    L.forEach(function (g) { grs.forEach(function (x) { tot[x[1]].s += g.san[x[1]] || 0; tot[x[1]].w += g.wk[x[1]] || 0; }); });
-    var h = '<div class="card"><h2>শূন্য পদের পরিসংখ্যান (৯ম গ্রেড পর্যন্ত)</h2>' +
+    var tot = {}; grs.forEach(function (g) { tot[g[1]] = { san: {}, wk: {}, vac: {}, over: {}, k: '' }; tot[g[1]].san[g[1]] = 0; tot[g[1]].wk[g[1]] = 0; tot[g[1]].vac[g[1]] = 0; tot[g[1]].over[g[1]] = 0; });
+    L.forEach(function (g) { grs.forEach(function (x) { var t = tot[x[1]]; t.san[x[1]] += g.san[x[1]] || 0; t.wk[x[1]] += g.wk[x[1]] || 0; t.vac[x[1]] += g.vac[x[1]] || 0; t.over[x[1]] += g.over[x[1]] || 0; }); });
+    return summaryHtml() + listHtml() + '<div class="card"><h2>এলাকা ও দপ্তর ধরে শূন্য পদ</h2>' +
       '<div class="lt-opts">' + sel('lvl', [['office', 'দপ্তর ধরে'], ['upz', 'উপজেলা ধরে'], ['dist', 'জেলা ধরে'], ['div', 'বিভাগ ধরে'], ['all', 'সারা দেশ']], V.lvl, '').replace('<option value=""></option>', '') +
       sel('div', Object.keys(divs).sort(function (a, b) { return a.localeCompare(b, 'bn'); }).map(function (d) { return [d, d]; }), V.div, '— সব বিভাগ —') +
       sel('dist', Object.keys(dists).sort(function (a, b) { return a.localeCompare(b, 'bn'); }).map(function (d) { return [d, d]; }), V.dist, '— সব জেলা —') +
       sel('gr', GR.map(function (g) { return [String(g[1]), g[0] + ' গ্রেড']; }), V.gr, '— সব গ্রেড —') +
       '<input data-x162vq="1" placeholder="নাম খুঁজুন" value="' + esc(V.q) + '"><button type="button" class="small" data-x162vdl="1">CSV নামান</button><button type="button" class="small primary" data-x162w="vac">শূন্য পদ Word</button><button type="button" class="small primary" data-x162w="off">কর্মকর্তার তালিকা Word (এই ' + (V.dist ? 'জেলার' : V.div ? 'বিভাগের' : 'সারা দেশের') + ')</button></div>' +
-      '<p class="muted">শূন্য = অনুমোদিত পদ − কর্মরত (নিজ কর্মস্থলে থাকা কর্মকর্তা)। সংযুক্তি, প্রেষণ ও লিয়েনের কর্মকর্তা কোনো পদ পূরণ করেছেন ধরা হয় না। কর্মকর্তার নিজের গ্রেড ধরে হিসাব, পদের নাম মেলানো হয় না।</p>' +
-      (C.other.n || C.nowp ? '<div class="x162-warn" style="background:#fff8e1;padding:8px;border-radius:8px;margin:6px 0"><b>সতর্কতা:</b> ' + nb(C.other.n + C.nowp) + ' জন কর্মকর্তার কর্মস্থল কোনো দপ্তরের সঙ্গে মেলানো যায়নি (' + Object.keys(C.other.byG).map(function (g) { return g + ' গ্রেড ' + nb(C.other.byG[g]); }).join(', ') + (C.nowp ? '; কর্মস্থল অজানা ' + nb(C.nowp) : '') + '), তাই শূন্য সংখ্যা সম্ভাব্য কিছু বেশি দেখাতে পারে। কর্মস্থল বদলাতে দপ্তর বা "দাপ্তরিক যোগাযোগ" থেকে কর্মকর্তার "কর্মস্থল বদলান" চাপুন।</div>' : '') +
-      '</div><div class="x114-tbl"><table class="list"><thead><tr><th>' + ({ office: 'দপ্তর', upz: 'জেলা › উপজেলা', dist: 'জেলা', div: 'বিভাগ', all: '' }[V.lvl]) + '</th>' + grs.map(function (g) { return '<th>' + g[0] + ' গ্রেডে শূন্য</th>'; }).join('') + '<th>সংযুক্ত/প্রেষণ</th></tr></thead><tbody>' +
-      '<tr style="font-weight:700;background:#eef6ee"><td>মোট (' + nb(L.length) + ')</td>' + grs.map(function (g) { return cell(tot[g[1]].s, tot[g[1]].w); }).join('') + '<td></td></tr>' +
+      '<p class="muted">প্রতি ঘরে বড় সংখ্যা = শূন্য পদ (সর্বোচ্চ); চাপলে কোন কোন পদ শূন্য তার পূর্ণ তালিকা। সংযুক্তি, প্রেষণ ও লিয়েনের কর্মকর্তা কোনো পদ পূরণ করেননি ধরা হয়।</p></div>' +
+      '<div class="x114-tbl"><table class="list"><thead><tr><th>' + ({ office: 'দপ্তর', upz: 'জেলা › উপজেলা', dist: 'জেলা', div: 'বিভাগ', all: '' }[V.lvl]) + '</th>' + grs.map(function (g) { return '<th>' + g[0] + ' গ্রেডে শূন্য</th>'; }).join('') + '<th>সংযুক্ত/প্রেষণ</th></tr></thead><tbody>' +
+      '<tr style="font-weight:700;background:#eef6ee"><td>মোট (' + nb(L.length) + ')</td>' + grs.map(function (g) { return cell(tot[g[1]], g[1]); }).join('') + '<td></td></tr>' +
       L.slice(0, V.more).map(function (g) {
         return '<tr><td>' + (V.lvl === 'office' ? '<button type="button" class="linkish" data-x162o="' + g.i + '">' + esc(g.k) + '</button>' : esc(g.k) + (g.n > 1 ? ' <small class="muted">(' + nb(g.n) + 'টি দপ্তর)</small>' : '')) + '</td>' +
-          grs.map(function (x) { return cell(g.san[x[1]] || 0, g.wk[x[1]] || 0); }).join('') + '<td>' + (g.att ? nb(g.att) : '') + '</td></tr>'; }).join('') +
+          grs.map(function (x) { return cell(g, x[1]); }).join('') + '<td>' + (g.att ? nb(g.att) : '') + '</td></tr>'; }).join('') +
       '</tbody></table></div>' + (L.length > V.more ? '<button type="button" class="small" data-x162vmore="1">আরও দেখান</button>' : '');
-    return h;
   }
   function vacCsv() {
     var G = grouped(), head = [({ office: 'দপ্তর', upz: 'জেলা › উপজেলা', dist: 'জেলা', div: 'বিভাগ', all: 'এলাকা' }[V.lvl])];
     GR.forEach(function (g) { head.push(g[0] + ' অনুমোদিত', g[0] + ' কর্মরত', g[0] + ' শূন্য'); });
-    var rows = G.list.map(function (g) { var r = [g.k]; GR.forEach(function (x) { var s = g.san[x[1]] || 0, w = g.wk[x[1]] || 0; r.push(s, w, s - w); }); return r; });
-    X114_download && saveBlob(X114_csvBlob(head, rows), 'শূন্য-পদ-' + X114_stamp() + '.csv');
+    var rows = G.list.map(function (g) { var r = [g.k]; GR.forEach(function (x) { r.push(g.san[x[1]] || 0, g.wk[x[1]] || 0, g.vac[x[1]] || 0); }); return r; });
+    saveBlob(X114_csvBlob(head, rows), 'শূন্য-পদ-' + X114_stamp() + '.csv');
   }
   function saveBlob(b, n) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-x162vl],[data-x162vl2],[data-x162vx]'); if (!t) return;
+    if (t.hasAttribute('data-x162vx')) V.list = null;
+    else if (t.hasAttribute('data-x162vl')) { var a = t.getAttribute('data-x162vl').split('|'); V.list = { t: 'v', g: +a[0], k: a.slice(1).join('|') }; }
+    else { var b = t.getAttribute('data-x162vl2').split('|'); V.list = { t: b[0], g: +b[1], k: '' }; }
+    X114_renderOrg(); var c = document.querySelector('.x162-list'); if (c) c.scrollIntoView({ block: 'start' });
+  });
 
   /* ---------- প্রকল্পসমূহ ---------- */
   var ROLE = /^(উপ[\s-]*প্রকল্প পরিচালক|প্রকল্প পরিচালক|প্রকিউরমেন্ট অফিসার|চিফ টেকনিক্যাল কো-অর্ডিনেটর|প্রোগ্রাম কো-অর্ডিনেটর)/;
@@ -10751,9 +10829,13 @@ var X162_D = {"wp":{"0":["মহাপরিচালক (ভারপ্রা�
     var where = V.dist ? V.dist + ' জেলা' : V.div ? V.div + ' বিভাগ' : 'সারা দেশ';
     if (a === 'vac') {
       var G = grouped(), land = true, grs = V.gr ? GR.filter(function (g) { return String(g[1]) === V.gr; }) : GR;
-      var cols = [{ w: 4 }].concat(grs.map(function () { return { w: 1.6, jc: 'center' }; })), heads = [({ office: 'দপ্তর', upz: 'জেলা › উপজেলা', dist: 'জেলা', div: 'বিভাগ', all: 'এলাকা' }[V.lvl])].concat(grs.map(function (g) { return g[0] + ' গ্রেডে শূন্য (অনুমোদিত − কর্মরত)'; }));
-      var data = G.list.map(function (g) { return [g.k].concat(grs.map(function (x) { var s = g.san[x[1]] || 0, w = g.wk[x[1]] || 0; return s - w >= 0 ? nb(s - w) + ' (' + nb(s) + ' − ' + nb(w) + ')' : 'অতিরিক্ত ' + nb(w - s) + ' (' + nb(s) + ' − ' + nb(w) + ')'; })); });
+      var cols = [{ w: 4 }].concat(grs.map(function () { return { w: 1.6, jc: 'center' }; })), heads = [({ office: 'দপ্তর', upz: 'জেলা › উপজেলা', dist: 'জেলা', div: 'বিভাগ', all: 'এলাকা' }[V.lvl])].concat(grs.map(function (g) { return g[0] + ' গ্রেডে শূন্য (সর্বোচ্চ)'; }));
+      var data = G.list.map(function (g) { return [g.k].concat(grs.map(function (x) { var s = g.san[x[1]] || 0, w = g.wk[x[1]] || 0, v = g.vac[x[1]] || 0; return nb(v) + ' (অনু. ' + nb(s) + ', কর্ম. ' + nb(w) + ')'; })); });
       var t = 'শূন্য পদের পরিসংখ্যান — ' + where; fin(wdoc(t, 'সংযুক্তি, প্রেষণ ও লিয়েনের কর্মকর্তা পদ পূরণ ধরা হয়নি', cols, heads, data, land), t);
+    } else if (a === 'vlist') {
+      var Lq = V.list; if (!Lq) return; var tt = GRL[Lq.g] + ' গ্রেডের ' + (Lq.t === 'u' ? 'কর্মস্থল-অজানা কর্মকর্তা' : Lq.t === 'a' ? 'সংযুক্তি/প্রেষণ/লিয়েনের কর্মকর্তা' : 'শূন্য পদের তালিকা (সর্বোচ্চ)') + (Lq.k && Lq.k !== '*' ? ' — ' + Lq.k : '');
+      if (Lq.t === 'v') { var RR = vlist(Lq.g, Lq.k).map(function (x, i) { return [nb(i + 1), x.r.o[0], [x.r.o[4], x.r.o[3]].filter(Boolean).join(', '), x.p.post, nb(x.p.v)]; }); fin(wdoc(tt, 'মোট ' + nb(RR.length) + ' সারি; কর্মস্থল-অজানা কর্মকর্তা বসলে সংখ্যা কমতে পারে', [{ w: .6, jc: 'center' }, { w: 4 }, { w: 2 }, { w: 3 }, { w: .8, jc: 'center' }], ['ক্রম', 'দপ্তর', 'এলাকা', 'পদ', 'শূন্য'], RR, false), tt); }
+      else { var AA = (Lq.t === 'u' ? compute().un : compute().atl).filter(function (q) { return q.g === Lq.g; }).map(function (q, i) { return [nb(i + 1), q.x.name, q.x.grad ? TO_bnDigits(q.x.grad) : (q.x.batch ? TO_bnDigits(q.x.batch) + 'তম ব্যাচ' : ''), q.x.desig, q.w ? X162_wpText(q.w) : 'কর্মস্থল জানা নেই']; }); fin(wdoc(tt, 'মোট ' + nb(AA.length) + ' জন', [{ w: .6, jc: 'center' }, { w: 2.5 }, { w: 1.2 }, { w: 2.5 }, { w: 4 }], ['ক্রম', 'নাম', 'গ্রেডেশন/ব্যাচ', 'পদবি', 'কর্মস্থল-লেখা'], AA, false), tt); }
     } else if (a === 'off') {
       var rows = scopeOfficers(), t2 = 'কর্মকর্তার তালিকা — ' + where;
       if (!rows.length) { toast('এই এলাকায় বসানো কোনো কর্মকর্তা নেই', true); return; }
